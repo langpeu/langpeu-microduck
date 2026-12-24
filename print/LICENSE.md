@@ -17,6 +17,7 @@
 - 3MF에서 부품별 STL을 추출 (형상 변경 없음)
 - `servo_zero_jig`: 원본 `cad/calibration_plate.step`을 STL로 변환 (형상 변경 없음)
 - `foot_left`, `foot_right`, `sole_left`, `sole_right`: Pollen Robotics microduck_rl(커밋 `5cb94ac`)의 `foot`, `sole` 바깥면에 kryakva의 발목 결합부와 안쪽 살을 합침 (`tools/make_pollen_feet.py`)
+- `cable_guide`: Pollen Robotics Microduck의 케이블 가이드에서 생각을 빌려 새로 그림
 - `eva-shoe/`의 `shoe_left`, `shoe_right`: `foot`과 `sole`을 합치고 바닥을 2 mm 줄여 EVA 폼 자리로 만듦
 - `jaw_spacer`: `jaw_soft`를 4.8 mm 높이로 자름
 - `test_shoe_joint`: 신발 일부를 잘라 낸 시험편

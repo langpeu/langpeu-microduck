@@ -31,7 +31,7 @@ SET = {'hip': tree, 'yaw2roll': tree, 'ankle_left': tree, 'ankle_right': tree, '
 MAIN = [('1 아이보리 시험편 - 먼저 이것만', [('servo_zero_jig', 1), ('hip', 1), ('yaw2roll', 1)]),
         ('2 주황 시험편 - 먼저 이것만', [('ankle_left', 1), ('foot_left', 1)]),
         ('3 아이보리 다리', [('upper_leg_left', 1), ('upper_leg_right', 1), ('leg', 2), ('rigidity_plate', 2), ('hip', 1), ('yaw2roll', 1), ('bearing_roll', 2), ('ankle_axle', 2)]),
-        ('4 아이보리 몸통과 목', [('trunk_base', 1), ('left_shell', 1), ('right_shell', 1), ('power_support', 1), ('neck', 2), ('neck_pitch', 1), ('bearing_neck', 1), ('yaw_roll_motion', 1), ('motor_support', 1)]),
+        ('4 아이보리 몸통과 목', [('trunk_base', 1), ('left_shell', 1), ('right_shell', 1), ('power_support', 1), ('neck', 2), ('neck_pitch', 1), ('bearing_neck', 1), ('cable_guide', 1), ('yaw_roll_motion', 1), ('motor_support', 1)]),
         ('5 아이보리 머리', [('top_head_shell', 1), ('face_part', 1), ('zero_clamp', 1)]),
         ('6 주황 오른발', [('ankle_right', 1), ('foot_right', 1)]),
         ('7 주황 머리 아래와 부리', [('bottom_head_shell', 1), ('jaw', 1), ('jaw_spacer', 1), ('noenoeil', 1)])]
