@@ -26,12 +26,14 @@ SET = {'hip': tree, 'yaw2roll': tree, 'ankle_left': tree, 'ankle_right': tree, '
        'upper_leg_left': {'enable_support': '1'}, 'upper_leg_right': {'enable_support': '1'}, 'top_head_shell': {'enable_support': '1'},
        'left_shell': plate, 'right_shell': plate, 'bottom_head_shell': plate, 'power_support': plate, 'roller': plate, 'motor_support': grid,
        'shoe_left': {**grid, 'wall_loops': '3'}, 'shoe_right': {**grid, 'wall_loops': '3'}, 'test_shoe_joint': {**grid, 'wall_loops': '3'}}
-MAIN = [('1 시험편 - 먼저 이것만', [('test_shoe_joint', 1), ('servo_zero_jig', 1), ('ankle_left', 1), ('hip', 1), ('yaw2roll', 1)]),
-        ('2 다리', [('upper_leg_left', 1), ('upper_leg_right', 1), ('leg', 2), ('rigidity_plate', 2), ('hip', 1), ('yaw2roll', 1), ('bearing_roll', 2), ('ankle_right', 1), ('ankle_axle', 2)]),
-        ('3 신발 2켤레', [('shoe_left', 2), ('shoe_right', 2)]),
-        ('4 몸통과 목', [('trunk_base', 1), ('left_shell', 1), ('right_shell', 1), ('power_support', 1), ('neck', 2), ('neck_pitch', 1), ('bearing_neck', 1), ('yaw_roll_motion', 1), ('motor_support', 1)]),
-        ('5 머리 아래와 얼굴', [('bottom_head_shell', 1), ('face_part', 1), ('noenoeil', 1), ('zero_clamp', 1)]),
-        ('6 머리 위와 부리', [('top_head_shell', 1), ('jaw', 1), ('jaw_spacer', 1)])]
+# one colour per plate, so no colour changer is needed
+MAIN = [('1 아이보리 시험편 - 먼저 이것만', [('servo_zero_jig', 1), ('hip', 1), ('yaw2roll', 1)]),
+        ('2 주황 시험편 - 먼저 이것만', [('test_shoe_joint', 1), ('ankle_left', 1)]),
+        ('3 아이보리 다리', [('upper_leg_left', 1), ('upper_leg_right', 1), ('leg', 2), ('rigidity_plate', 2), ('hip', 1), ('yaw2roll', 1), ('bearing_roll', 2), ('ankle_axle', 2)]),
+        ('4 아이보리 몸통과 목', [('trunk_base', 1), ('left_shell', 1), ('right_shell', 1), ('power_support', 1), ('neck', 2), ('neck_pitch', 1), ('bearing_neck', 1), ('yaw_roll_motion', 1), ('motor_support', 1)]),
+        ('5 아이보리 머리', [('top_head_shell', 1), ('face_part', 1), ('zero_clamp', 1)]),
+        ('6 주황 신발과 발목', [('shoe_left', 2), ('shoe_right', 2), ('ankle_right', 1)]),
+        ('7 주황 머리 아래와 부리', [('bottom_head_shell', 1), ('jaw', 1), ('jaw_spacer', 1), ('noenoeil', 1)])]
 ROLL = [('롤러 (나중 옵션, 미검증)', [('roller', 2), ('wheel_oring', 4), ('bushing', 4)])]
 def pack(sizes, bed=256, gap=9):      # simple shelves, tallest first, centred on the plate
     order = sorted(range(len(sizes)), key=lambda i: -sizes[i][1]); rows = []; 
