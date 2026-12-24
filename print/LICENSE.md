@@ -15,6 +15,7 @@
 
 ## 변경한 것 (2026-12-24)
 - 3MF에서 부품별 STL을 추출 (형상 변경 없음)
+- `servo_zero_jig`: 원본 `cad/calibration_plate.step`을 STL로 변환 (형상 변경 없음)
 - `shoe_left`, `shoe_right`: `foot`과 `sole`을 합치고 바닥을 2 mm 줄여 EVA 폼 자리로 만듦
 - `jaw_spacer`: `jaw_soft`를 4.8 mm 높이로 자름
 - `test_shoe_joint`: 신발 일부를 잘라 낸 시험편

@@ -26,7 +26,7 @@ SET = {'hip': tree, 'yaw2roll': tree, 'ankle_left': tree, 'ankle_right': tree, '
        'upper_leg_left': {'enable_support': '1'}, 'upper_leg_right': {'enable_support': '1'}, 'top_head_shell': {'enable_support': '1'},
        'left_shell': plate, 'right_shell': plate, 'bottom_head_shell': plate, 'power_support': plate, 'roller': plate, 'motor_support': grid,
        'shoe_left': {**grid, 'wall_loops': '3'}, 'shoe_right': {**grid, 'wall_loops': '3'}, 'test_shoe_joint': {**grid, 'wall_loops': '3'}}
-MAIN = [('1 시험편 - 먼저 이것만', [('test_shoe_joint', 1), ('ankle_left', 1), ('hip', 1), ('yaw2roll', 1)]),
+MAIN = [('1 시험편 - 먼저 이것만', [('test_shoe_joint', 1), ('servo_zero_jig', 1), ('ankle_left', 1), ('hip', 1), ('yaw2roll', 1)]),
         ('2 다리', [('upper_leg_left', 1), ('upper_leg_right', 1), ('leg', 2), ('rigidity_plate', 2), ('hip', 1), ('yaw2roll', 1), ('bearing_roll', 2), ('ankle_right', 1), ('ankle_axle', 2)]),
         ('3 신발 2켤레', [('shoe_left', 2), ('shoe_right', 2)]),
         ('4 몸통과 목', [('trunk_base', 1), ('left_shell', 1), ('right_shell', 1), ('power_support', 1), ('neck', 2), ('neck_pitch', 1), ('bearing_neck', 1), ('yaw_roll_motion', 1), ('motor_support', 1)]),
