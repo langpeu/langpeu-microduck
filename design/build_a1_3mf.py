@@ -11,7 +11,8 @@ sys.argv = [sys.argv[0], sys.argv[1], str(here), str(W)]
 W.mkdir(parents=True, exist_ok=True)
 sp = importlib.util.spec_from_file_location('b', here.parent/'print/tools/build_a1_3mf.py'); b = importlib.util.module_from_spec(sp); sp.loader.exec_module(b)
 C = '{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}'
-EN = {'아랫부리':'beak_lower','머리 아래껍데기':'head_tray','머리 뼈대':'head_frame','목 받침':'neck_mount','배터리 거치대':'battery_dock','허벅지 바깥 커버':'thigh_cover','몸통 바닥판':'trunk_base','발':'foot','발목 축':'ankle_axle','윗부리':'beak_top','머리 윗껍데기':'head_top','몸통 껍데기':'body_shell','허벅지 안쪽판':'thigh_inner','신발 (EVA 밑창용)':'shoe','눈':'eye_ring','고개 브래킷':'neck_yoke','정강이':'shin','고관절 링크':'hip_link','얼굴':'face','머리 회전 케이지':'head_cage','고관절 회전 브래킷':'hip_yaw','고관절 베어링 링':'hip_ring','전원 스위치 받침 (교체용)':'switch_plate','배터리 플레이트 받침 (교체용)':'plate_mount','목 덮개':'neck_cover'}
+EN = {'머리 아래판과 윗부리':'head_tray','아랫부리':'beak_lower','머리 뼈대':'head_frame','몸통 바닥판':'trunk_base','가슴 커버':'chest','눈':'eye','눈 반짝이':'eye_glint','머리 회전 케이지':'head_cage','고개 브래킷':'neck_yoke','발목 축':'ankle_axle','몸통 커버':'body_cover','배터리 거치대':'battery_dock','목 받침':'neck_mount','허벅지 바깥틀':'thigh_frame','허벅지 덮개':'thigh_cap','허벅지 안쪽판':'thigh_inner','고관절 회전 브래킷':'hip_yaw','고관절 베어링 링':'hip_ring','목 덮개':'neck_cover','머리 덮개':'head_top','얼굴':'face','발':'foot','신발 (EVA 밑창용)':'shoe','배터리 플레이트 받침 (교체용)':'plate_mount','꼬리 열쇠 소켓 (교체용)':'tail_socket','전원 스위치 받침 (교체용)':'switch_plate','꼬리 열쇠':'tail_key','정강이':'shin','고관절 링크':'hip_link'}
+ORANGE, BLACK = {'head_tray','beak_lower','foot','shoe','tail_key'}, {'eye'}      # everything else is ivory
 parts = []
 for f in sorted(src.glob('*.3mf')):
     z = zipfile.ZipFile(f); cfg = {}
@@ -41,18 +42,19 @@ for nm, c, m in parts:
     m.export(S/f'{k}_x1_PLAplus.stl')
     b.SET[k] = {'wall_loops': c['wall_loops'], 'sparse_infill_density': c['sparse_infill_density'], 'enable_support': c.get('enable_support','0'), 'support_threshold_angle': '35'}
     L.append((k, m)); print(k, np.round(m.extents,1), 'watertight', m.is_watertight, 'bodies', m.body_count, b.SET[k]['wall_loops'], b.SET[k]['sparse_infill_density'], b.SET[k]['enable_support'])
-FIRST = ['foot_a','shoe_a','thigh_inner_a']           # fit test: print these alone first
-plates = [('1 시험편 - 먼저 이것만', [(k,1) for k in FIRST])]
-rest = sorted((x for x in L if x[0] not in FIRST), key=lambda x: -x[1].extents[0]*x[1].extents[1]); cur = []; no = 2
+def colour(k): q = re.sub('_[ab]$', '', k); return '주황' if q in ORANGE else '검정' if q in BLACK else '아이보리'
 def fits(names):
     try: b.pack([tuple(map(float, dict(L)[k].extents[:2])) for k in names]); return True
     except AssertionError: return False
-bins = []
-for k, m in rest:
-    for x in bins:
-        if fits(x+[k]): x.append(k); break
-    else: bins.append([k])
-plates += [(f'{i+2}번 판', [(k,1) for k in x]) for i, x in enumerate(bins)]
+FIRST = {'주황': ['foot_a', 'shoe_a'], '아이보리': ['thigh_inner_a', 'ankle_axle_a', 'neck_cover_a', 'neck_cover_b']}      # fit test: print these alone first
+plates = [(f'{i+1} {c} 시험편 - 먼저 이것만', [(k,1) for k in v]) for i, (c, v) in enumerate(FIRST.items())]
+for c in ('주황', '아이보리', '검정'):                     # one colour per plate, so no colour changer is needed
+    bins = []
+    for k, m in sorted((x for x in L if colour(x[0]) == c and x[0] not in sum(FIRST.values(), [])), key=lambda x: -x[1].extents[0]*x[1].extents[1]):
+        for x in bins:
+            if fits(x+[k]): x.append(k); break
+        else: bins.append([k])
+    for x in bins: plates.append((f'{len(plates)+1} {c}', [(k,1) for k in x]))
 print([(a, [k for k,_ in o]) for a, o in plates])
 if __name__ == '__main__':
     b.run(plates, 'stl', 'check_design.3mf'); b.run(plates, 'stl', 'langpeu_duck_A1_eSUN-PLAplus.3mf', False)
