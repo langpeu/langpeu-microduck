@@ -20,7 +20,8 @@ scp software/robotd-head-limit/bin/robotd software/robotd-head-limit/bin/robotct
 scp software/robotd-head-limit/robotd.toml duck@<Zero 주소>:/home/duck/duck-bench/
 ```
 
-- **세 파일은 꼭 함께 바꿉니다.** 원래 robotd는 새 설정 이름을 모르기 때문에 시작하지 않습니다.
+- **세 파일은 꼭 함께 바꿉니다.** 설정만 바꾸면 원래 robotd는 새 이름을 무시하고 **부리와 목에 최대 힘을 그대로 씁니다.** 멈추지 않고 경고만 남깁니다.
+- 시작한 뒤 `journalctl -u robotd | grep "no such keys"`를 봅니다. `head_torque_limit`이나 `mouth_torque_limit`이 나오면 옛 robotd가 돌고 있거나 이름을 잘못 쓴 것이니 바로 멈춥니다.
 - 로봇을 매달거나 눕힌 채 시작합니다. 힘을 켰다가 robotd를 멈춘 뒤, 전원을 끄지 말고 서보 콘솔에서 주소 48을 읽습니다. 다리는 1000, 30~33은 500, 34는 300이어야 합니다.
 - 부리가 닫힐 때 서보가 계속 밀면 `mouth_torque_limit`을 더 낮춥니다.
 
