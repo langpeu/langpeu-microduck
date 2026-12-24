@@ -11,7 +11,7 @@ sys.argv = [sys.argv[0], sys.argv[1], str(here), str(W)]
 W.mkdir(parents=True, exist_ok=True)
 sp = importlib.util.spec_from_file_location('b', here.parent/'print/tools/build_a1_3mf.py'); b = importlib.util.module_from_spec(sp); sp.loader.exec_module(b)
 C = '{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}'
-EN = {'아랫부리':'beak_lower','머리 아래껍데기':'head_tray','머리 뼈대':'head_frame','목 받침':'neck_mount','배터리 거치대':'battery_dock','허벅지 바깥 커버':'thigh_cover','몸통 바닥판':'trunk_base','발':'foot','발목 축':'ankle_axle','윗부리':'beak_top','머리 윗껍데기':'head_top','몸통 껍데기':'body_shell','허벅지 안쪽판':'thigh_inner','신발 (EVA 밑창용)':'shoe','눈':'eye_ring','고개 브래킷':'neck_yoke','정강이':'shin','고관절 링크':'hip_link','얼굴':'face','머리 회전 케이지':'head_cage','고관절 회전 브래킷':'hip_yaw','고관절 베어링 링':'hip_ring','전원 스위치 받침 (교체용)':'switch_plate','목 덮개':'neck_cover'}
+EN = {'아랫부리':'beak_lower','머리 아래껍데기':'head_tray','머리 뼈대':'head_frame','목 받침':'neck_mount','배터리 거치대':'battery_dock','허벅지 바깥 커버':'thigh_cover','몸통 바닥판':'trunk_base','발':'foot','발목 축':'ankle_axle','윗부리':'beak_top','머리 윗껍데기':'head_top','몸통 껍데기':'body_shell','허벅지 안쪽판':'thigh_inner','신발 (EVA 밑창용)':'shoe','눈':'eye_ring','고개 브래킷':'neck_yoke','정강이':'shin','고관절 링크':'hip_link','얼굴':'face','머리 회전 케이지':'head_cage','고관절 회전 브래킷':'hip_yaw','고관절 베어링 링':'hip_ring','전원 스위치 받침 (교체용)':'switch_plate','배터리 플레이트 받침 (교체용)':'plate_mount','목 덮개':'neck_cover'}
 parts = []
 for f in sorted(src.glob('*.3mf')):
     z = zipfile.ZipFile(f); cfg = {}
