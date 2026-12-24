@@ -203,7 +203,7 @@ python3 server.py --port /dev/ttyS2
 
 ## 7. 게임패드
 
-DualSense 기준입니다. 이 커널에는 드라이버가 없어 모듈을 설치합니다.
+DualSense 기준입니다. 다른 컨트롤러를 쓰기 전에 [게임패드 고르기](gamepad.md)를 보세요. 이 커널에는 드라이버가 없어 모듈을 설치합니다.
 
 ```bash
 cd /home/duck/zero

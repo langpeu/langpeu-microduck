@@ -2,6 +2,25 @@
 
 HD-1910 + Radxa Zero 3W 빌드에 필요한 원본 파일의 사본입니다. 설치 순서는 [docs/software-setup.md](../docs/software-setup.md)에 있습니다.
 
+## 구성
+
+Pollen이 공개한 Rust 프로그램에 kryakva의 수정 23개와 우리의 힘 제한 수정 1개를 얹어 씁니다.
+
+| 층 | 내용 | 언어 |
+|---|---|---|
+| 보드 | Radxa Zero 3W (RK3566, 2 GB) | |
+| 운영체제 | Armbian, 커널 6.1.115 | |
+| `robotd` | 1초에 50번 센서를 읽고 서보 15개에 명령 | Rust |
+| `padd` | 게임패드 조작을 로봇 명령으로 바꿈 | Rust |
+| `robotctl` | 상태 확인과 조작 명령 | Rust |
+| 정책 3개 | 걷기, 일어서기, 넘어짐 보호. 입력 61개, 관절 출력 14개 | ONNX |
+| 서보 콘솔 | 서보 번호, 영점, 각도 제한 (PC에서 실행) | Python |
+| 학습 | MuJoCo 시뮬레이션 | Python |
+
+부리는 정책이 아니라 `robotd`가 따로 움직입니다. Pollen 정품에 있는 휴대폰 앱 연결(`btd`), 영상 전송(`mediad`), 자동 업데이트(`updater`)는 이 설치 묶음에 없습니다.
+
+## 가져온 파일
+
 `kryakva/`의 파일은 [axsystemshq/kryakva](https://github.com/axsystemshq/kryakva) 커밋 `a355eb632341df482e93cb84758b2375af81cac8`에서 **수정 없이** 가져왔습니다(`SHA256SUMS`만 우리가 추가). 원본 LICENSE가 `software/`, `training/`, `hardware/`를 Apache-2.0으로 지정합니다. 저작권과 출처는 [LICENSE](kryakva/LICENSE)와 [NOTICE](kryakva/NOTICE)를 보세요. LICENSE에 나오는 CC BY-NC-SA 4.0은 원본의 `cad/`와 `print/`에 대한 것이고, 여기에는 그 폴더의 파일이 없습니다.
 
 | 폴더 | 내용 | 원본 위치 |
