@@ -162,6 +162,8 @@ sudo /home/duck/duck-bench/standalone/install.sh
 
 설정 파일은 `/home/duck/duck-bench/robotd.toml`입니다. 관절 방향, 게인(P 5, D 0), IMU 방향이 이 하드웨어에 맞춰져 있습니다. **배선과 조립을 원본대로 했다면 바꾸지 마세요.** 특히 게인을 올리면 정책이 학습된 조건에서 벗어나고 전류가 급증합니다.
 
+**시작하기 전에** [부리와 목의 힘을 낮춘 robotd](../software/robotd-head-limit/README.md)로 바꿉니다. 원래 것은 부리와 목에도 최대 힘을 씁니다.
+
 로봇을 **눕혀 두고** 손으로 시작해 봅니다. 시작하면 서보 15개의 토크가 풀립니다.
 
 ```bash
