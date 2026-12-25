@@ -6,7 +6,7 @@
 
 **A small two-legged duck robot you can print at home, designed to walk and to get back up when it falls.**
 
-*A home-printable build of Pollen Robotics' Microduck. Non-commercial.*
+*A home-printable build of Pollen Robotics' Microduck. The 3D files and media are non-commercial.*
 
 ![Servos](https://img.shields.io/badge/Servos-15_×_HD--1910-f28c1e?style=for-the-badge)
 ![Computer](https://img.shields.io/badge/Computer-Radxa_Zero_3W-25406e?style=for-the-badge)

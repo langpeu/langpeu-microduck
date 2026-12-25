@@ -4,11 +4,7 @@
 
 로봇 1대 기준입니다. 링크가 있는 상품은 2026-12-25에 알리익스프레스 한국 계정에서 직접 확인했습니다. 가격은 그날 본 1팩 가격이며, 배송비와 세금은 빠져 있습니다. 가격과 재고는 수시로 바뀝니다.
 
-<!--
-제휴 링크로 바꾼 뒤에만 아래 문구를 주석 밖으로 꺼내 이 자리에 두세요.
-
-> **광고:** 아래 링크로 구매하면 제가 알리익스프레스에서 수수료를 받습니다.
--->
+> **광고:** 아래 링크로 구매하면 제가 알리익스프레스에서 수수료를 받습니다. 구매 가격은 같습니다.
 
 > **주문 전 확인:** 한 상품 페이지에 여러 옵션이 섞여 있습니다. 표의 "고를 옵션"과 같은지 꼭 확인하세요.
 >
@@ -135,36 +131,37 @@
 
 <!--
 구매 링크는 모두 아래에 모여 있습니다.
-제휴 링크로 바꿀 때는 여기 주소만 바꾸면 위 표에 모두 반영됩니다. bom.md와 엑셀용 파일도 함께 바꾸세요.
+알리익스프레스 제휴 링크입니다. 서보만 제휴 대상이 아니어서 일반 링크입니다.
+링크를 바꿀 때는 여기 주소만 바꾸면 위 표에 모두 반영됩니다. bom.md와 엑셀용 파일도 함께 바꾸세요.
 -->
 
 [servo]: https://ko.aliexpress.com/item/1005013492992101.html
-[uc01]: https://ko.aliexpress.com/item/1005012587377344.html
-[imu]: https://ko.aliexpress.com/item/1005010052741524.html
-[ubec]: https://ko.aliexpress.com/item/4000032794193.html
-[radxa]: https://ko.aliexpress.com/item/1005011763879522.html
-[heatsink]: https://ko.aliexpress.com/item/1005010355513952.html
-[charger]: https://ko.aliexpress.com/item/1005012687213478.html
-[brg16]: https://ko.aliexpress.com/item/1005013551930159.html
-[brg10]: https://ko.aliexpress.com/item/1005007210872070.html
-[socket]: https://ko.aliexpress.com/item/1005008215348115.html
-[flat]: https://ko.aliexpress.com/item/1005008828481165.html
-[tapping]: https://ko.aliexpress.com/item/1005009295135993.html
-[insert30]: https://ko.aliexpress.com/item/1005008666672949.html
-[insert32]: https://ko.aliexpress.com/item/1005006838108683.html
-[wire16]: https://ko.aliexpress.com/item/1005007027554211.html
-[wire18]: https://ko.aliexpress.com/item/1005007946194578.html
-[wire24]: https://ko.aliexpress.com/item/1005012555092004.html
-[pinhdr]: https://ko.aliexpress.com/item/1005008783967126.html
-[dupont]: https://ko.aliexpress.com/item/1005010487181911.html
-[ferrule]: https://ko.aliexpress.com/item/1005012420235772.html
-[sleeve]: https://ko.aliexpress.com/item/1005001916062476.html
-[ties]: https://ko.aliexpress.com/item/1005009282483695.html
-[shrink]: https://ko.aliexpress.com/item/1005010499689325.html
-[thintape]: https://ko.aliexpress.com/item/32967372820.html
-[foamtape]: https://ko.aliexpress.com/item/1005007483857645.html
-[tpu]: https://ko.aliexpress.com/item/1005012663032030.html
-[pla]: https://ko.aliexpress.com/item/1005001298882187.html
-[camera]: https://ko.aliexpress.com/item/1005006991546297.html
-[speaker]: https://ko.aliexpress.com/item/1005007640238935.html
-[brg6]: https://ko.aliexpress.com/item/1005009361863742.html
+[uc01]: https://s.click.aliexpress.com/e/_c3WTxKLg
+[imu]: https://s.click.aliexpress.com/e/_c3MTra1y
+[ubec]: https://s.click.aliexpress.com/e/_c304e91u
+[radxa]: https://s.click.aliexpress.com/e/_c4nXsYvy
+[heatsink]: https://s.click.aliexpress.com/e/_c4TqyOHk
+[charger]: https://s.click.aliexpress.com/e/_c3Kd6D78
+[brg16]: https://s.click.aliexpress.com/e/_c3VYKuWq
+[brg10]: https://s.click.aliexpress.com/e/_c3e2g8Xu
+[socket]: https://s.click.aliexpress.com/e/_c3TxibsO
+[flat]: https://s.click.aliexpress.com/e/_c3bPIWLs
+[tapping]: https://s.click.aliexpress.com/e/_c4lkAUYE
+[insert30]: https://s.click.aliexpress.com/e/_c3DM8otk
+[insert32]: https://s.click.aliexpress.com/e/_c3m9UMaQ
+[wire16]: https://s.click.aliexpress.com/e/_c2I935n8
+[wire18]: https://s.click.aliexpress.com/e/_c2zpq95o
+[wire24]: https://s.click.aliexpress.com/e/_c2zgKYlc
+[pinhdr]: https://s.click.aliexpress.com/e/_c4320PHC
+[dupont]: https://s.click.aliexpress.com/e/_c3IuhY9M
+[ferrule]: https://s.click.aliexpress.com/e/_c4C25Hry
+[sleeve]: https://s.click.aliexpress.com/e/_c4EZkxPy
+[ties]: https://s.click.aliexpress.com/e/_c3xa65SK
+[shrink]: https://s.click.aliexpress.com/e/_c4lDPVZ0
+[thintape]: https://s.click.aliexpress.com/e/_c37MI61c
+[foamtape]: https://s.click.aliexpress.com/e/_c4KW7F0W
+[tpu]: https://s.click.aliexpress.com/e/_c3IQxNzs
+[pla]: https://s.click.aliexpress.com/e/_c4D26pS6
+[camera]: https://s.click.aliexpress.com/e/_c4mMHcg2
+[speaker]: https://s.click.aliexpress.com/e/_c3KrJou2
+[brg6]: https://s.click.aliexpress.com/e/_c4eCKFdC

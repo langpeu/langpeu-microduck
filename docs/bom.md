@@ -4,11 +4,7 @@
 
 For one robot. We checked every linked product on AliExpress on 2026-12-25 with a Korean account. Prices are per pack in Korean won as shown that day, without shipping or tax. Prices and stock change often, and options may be named differently in your country.
 
-<!--
-Only after switching to affiliate links, move the line below out of this comment and keep it here.
-
-> **Ad:** I earn a commission from AliExpress when you buy through the links below.
--->
+> **Ad:** I earn a commission from AliExpress when you buy through the links below. The price you pay stays the same.
 
 > **Before you order:** one product page often mixes several options. Make sure yours matches "Option to pick".
 >
@@ -135,36 +131,37 @@ Tools, battery safety, order of buying, the servo comparison and our earlier pri
 
 <!--
 All purchase links are collected below.
-To switch to affiliate links, change the addresses here and the tables above follow. Update bom.ko.md and the spreadsheet files too.
+These are AliExpress affiliate links, except the servo, which is not in the affiliate programme.
+To change a link, change the address here and the tables above follow. Update bom.ko.md and the spreadsheet files too.
 -->
 
 [servo]: https://www.aliexpress.com/item/1005013492992101.html
-[uc01]: https://www.aliexpress.com/item/1005012587377344.html
-[imu]: https://www.aliexpress.com/item/1005010052741524.html
-[ubec]: https://www.aliexpress.com/item/4000032794193.html
-[radxa]: https://www.aliexpress.com/item/1005011763879522.html
-[heatsink]: https://www.aliexpress.com/item/1005010355513952.html
-[charger]: https://www.aliexpress.com/item/1005012687213478.html
-[brg16]: https://www.aliexpress.com/item/1005013551930159.html
-[brg10]: https://www.aliexpress.com/item/1005007210872070.html
-[socket]: https://www.aliexpress.com/item/1005008215348115.html
-[flat]: https://www.aliexpress.com/item/1005008828481165.html
-[tapping]: https://www.aliexpress.com/item/1005009295135993.html
-[insert30]: https://www.aliexpress.com/item/1005008666672949.html
-[insert32]: https://www.aliexpress.com/item/1005006838108683.html
-[wire16]: https://www.aliexpress.com/item/1005007027554211.html
-[wire18]: https://www.aliexpress.com/item/1005007946194578.html
-[wire24]: https://www.aliexpress.com/item/1005012555092004.html
-[pinhdr]: https://www.aliexpress.com/item/1005008783967126.html
-[dupont]: https://www.aliexpress.com/item/1005010487181911.html
-[ferrule]: https://www.aliexpress.com/item/1005012420235772.html
-[sleeve]: https://www.aliexpress.com/item/1005001916062476.html
-[ties]: https://www.aliexpress.com/item/1005009282483695.html
-[shrink]: https://www.aliexpress.com/item/1005010499689325.html
-[thintape]: https://www.aliexpress.com/item/32967372820.html
-[foamtape]: https://www.aliexpress.com/item/1005007483857645.html
-[tpu]: https://www.aliexpress.com/item/1005012663032030.html
-[pla]: https://www.aliexpress.com/item/1005001298882187.html
-[camera]: https://www.aliexpress.com/item/1005006991546297.html
-[speaker]: https://www.aliexpress.com/item/1005007640238935.html
-[brg6]: https://www.aliexpress.com/item/1005009361863742.html
+[uc01]: https://s.click.aliexpress.com/e/_c3WTxKLg
+[imu]: https://s.click.aliexpress.com/e/_c3MTra1y
+[ubec]: https://s.click.aliexpress.com/e/_c304e91u
+[radxa]: https://s.click.aliexpress.com/e/_c4nXsYvy
+[heatsink]: https://s.click.aliexpress.com/e/_c4TqyOHk
+[charger]: https://s.click.aliexpress.com/e/_c3Kd6D78
+[brg16]: https://s.click.aliexpress.com/e/_c3VYKuWq
+[brg10]: https://s.click.aliexpress.com/e/_c3e2g8Xu
+[socket]: https://s.click.aliexpress.com/e/_c3TxibsO
+[flat]: https://s.click.aliexpress.com/e/_c3bPIWLs
+[tapping]: https://s.click.aliexpress.com/e/_c4lkAUYE
+[insert30]: https://s.click.aliexpress.com/e/_c3DM8otk
+[insert32]: https://s.click.aliexpress.com/e/_c3m9UMaQ
+[wire16]: https://s.click.aliexpress.com/e/_c2I935n8
+[wire18]: https://s.click.aliexpress.com/e/_c2zpq95o
+[wire24]: https://s.click.aliexpress.com/e/_c2zgKYlc
+[pinhdr]: https://s.click.aliexpress.com/e/_c4320PHC
+[dupont]: https://s.click.aliexpress.com/e/_c3IuhY9M
+[ferrule]: https://s.click.aliexpress.com/e/_c4C25Hry
+[sleeve]: https://s.click.aliexpress.com/e/_c4EZkxPy
+[ties]: https://s.click.aliexpress.com/e/_c3xa65SK
+[shrink]: https://s.click.aliexpress.com/e/_c4lDPVZ0
+[thintape]: https://s.click.aliexpress.com/e/_c37MI61c
+[foamtape]: https://s.click.aliexpress.com/e/_c4KW7F0W
+[tpu]: https://s.click.aliexpress.com/e/_c3IQxNzs
+[pla]: https://s.click.aliexpress.com/e/_c4D26pS6
+[camera]: https://s.click.aliexpress.com/e/_c4mMHcg2
+[speaker]: https://s.click.aliexpress.com/e/_c3KrJou2
+[brg6]: https://s.click.aliexpress.com/e/_c4eCKFdC

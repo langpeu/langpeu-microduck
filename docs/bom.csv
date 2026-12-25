@@ -1,51 +1,51 @@
 ﻿Group,Part,Needed,Option to pick / what to check,Order,Price per pack (KRW),Subtotal (KRW),Link
 Electronics,Feetech HD-1910-C001 servo,15,15pcs,1,348200,348200,https://www.aliexpress.com/item/1005013492992101.html
-Electronics,Fashionstar UC-01 servo bus board,1,TTL-USB Converter,1,14400,14400,https://www.aliexpress.com/item/1005012587377344.html
-Electronics,LSM6DSV16X IMU module (I2C),1,LSM6DSV16X,1,13450,13450,https://www.aliexpress.com/item/1005010052741524.html
-Electronics,"UBEC 5 V 3 A (input 5.5 to 26 V, 43x17x7 mm)",1,,1,2300,2300,https://www.aliexpress.com/item/4000032794193.html
-Electronics,"Radxa ZERO 3W 2GB, no eMMC, 40-pin header",1,2GB with GPIO,1,129800,129800,https://www.aliexpress.com/item/1005011763879522.html
-Electronics,Radxa Heatsink 5519A,1,Heatsink 5519A,1,9400,9400,https://www.aliexpress.com/item/1005010355513952.html
-Electronics,USB charger for NP-F550 (5 V input). Taken apart for its battery contacts,1,NP-F series,1,6870,6870,https://www.aliexpress.com/item/1005012687213478.html
-Bearings,"16x22x4 mm (ET2216-2RS, MR2216-2RS)",11 + 2 spare,pack of 2,7,5240,36680,https://www.aliexpress.com/item/1005013551930159.html
-Bearings,"10x15x3 mm (S6700, open)",3 + 1 spare,"S6700W3-OPEN 10x15x3, pack of 10",1,14250,14250,https://www.aliexpress.com/item/1005007210872070.html
-Screws and inserts,Socket head screw M2x4,32 + 6 spare,50pcs M2x4mm,1,2060,2060,https://www.aliexpress.com/item/1005008215348115.html
-Screws and inserts,Socket head screw M2x6,87 + 8 spare,50pcs M2x6mm,2,2520,5040,https://www.aliexpress.com/item/1005008215348115.html
-Screws and inserts,Socket head screw M2x8,7 + 3 spare,50pcs M2x8mm,1,2700,2700,https://www.aliexpress.com/item/1005008215348115.html
-Screws and inserts,Socket head screw M2x12,4 + 2 spare,50pcs M2x12mm,1,3020,3020,https://www.aliexpress.com/item/1005008215348115.html
-Screws and inserts,Socket head screw M2.5x6,4 + 2 spare,50pcs M2.5x6mm,1,2880,2880,https://www.aliexpress.com/item/1005008215348115.html
-Screws and inserts,Countersunk screw M2x6,2 + 4 spare,M2 (100pcs) + 6mm,1,2920,2920,https://www.aliexpress.com/item/1005008828481165.html
-Screws and inserts,Countersunk screw M2.5x6,2 + 1 spare,M2.5 (100pcs) + 6mm,1,3160,3160,https://www.aliexpress.com/item/1005008828481165.html
-Screws and inserts,Self-tapping screw M2.3x4 (round head),4 + 2 spare,M2.3x4 200PCS,1,5140,5140,https://www.aliexpress.com/item/1005009295135993.html
-Screws and inserts,Self-tapping screw M2.3x6 (round head),2 + 1 spare,M2.3x6 100PCS,1,4420,4420,https://www.aliexpress.com/item/1005009295135993.html
-Screws and inserts,"Heat-set insert M2x4, outer diameter 3.0 mm",11 + 2 spare,M2(OD3mm) 50pcs + Length 4mm,1,2820,2820,https://www.aliexpress.com/item/1005008666672949.html
-Screws and inserts,"Heat-set insert M2x3, outer diameter 3.2 mm",9 + 2 spare,M2xL3xOD3.2 + 100PCS,1,3940,3940,https://www.aliexpress.com/item/1005006838108683.html
-Wire,"Silicone wire 16 AWG, red and black",50 cm each,2 Pin 1m + 16 AWG,1,3300,3300,https://www.aliexpress.com/item/1005007027554211.html
-Wire,"Silicone wire 18 AWG, red and black",50 cm each,2 Pin Black-Red + 1m + 18 AWG,1,2160,2160,https://www.aliexpress.com/item/1005007946194578.html
-Wire,"Silicone wire 24 AWG, 5 colours",about 3 m,24AWG 25m,1,8960,8960,https://www.aliexpress.com/item/1005012555092004.html
+Electronics,Fashionstar UC-01 servo bus board,1,TTL-USB Converter,1,14400,14400,https://s.click.aliexpress.com/e/_c3WTxKLg
+Electronics,LSM6DSV16X IMU module (I2C),1,LSM6DSV16X,1,13450,13450,https://s.click.aliexpress.com/e/_c3MTra1y
+Electronics,"UBEC 5 V 3 A (input 5.5 to 26 V, 43x17x7 mm)",1,,1,2300,2300,https://s.click.aliexpress.com/e/_c304e91u
+Electronics,"Radxa ZERO 3W 2GB, no eMMC, 40-pin header",1,2GB with GPIO,1,129800,129800,https://s.click.aliexpress.com/e/_c4nXsYvy
+Electronics,Radxa Heatsink 5519A,1,Heatsink 5519A,1,9400,9400,https://s.click.aliexpress.com/e/_c4TqyOHk
+Electronics,USB charger for NP-F550 (5 V input). Taken apart for its battery contacts,1,NP-F series,1,6870,6870,https://s.click.aliexpress.com/e/_c3Kd6D78
+Bearings,"16x22x4 mm (ET2216-2RS, MR2216-2RS)",11 + 2 spare,pack of 2,7,5240,36680,https://s.click.aliexpress.com/e/_c3VYKuWq
+Bearings,"10x15x3 mm (S6700, open)",3 + 1 spare,"S6700W3-OPEN 10x15x3, pack of 10",1,14250,14250,https://s.click.aliexpress.com/e/_c3e2g8Xu
+Screws and inserts,Socket head screw M2x4,32 + 6 spare,50pcs M2x4mm,1,2060,2060,https://s.click.aliexpress.com/e/_c3TxibsO
+Screws and inserts,Socket head screw M2x6,87 + 8 spare,50pcs M2x6mm,2,2520,5040,https://s.click.aliexpress.com/e/_c3TxibsO
+Screws and inserts,Socket head screw M2x8,7 + 3 spare,50pcs M2x8mm,1,2700,2700,https://s.click.aliexpress.com/e/_c3TxibsO
+Screws and inserts,Socket head screw M2x12,4 + 2 spare,50pcs M2x12mm,1,3020,3020,https://s.click.aliexpress.com/e/_c3TxibsO
+Screws and inserts,Socket head screw M2.5x6,4 + 2 spare,50pcs M2.5x6mm,1,2880,2880,https://s.click.aliexpress.com/e/_c3TxibsO
+Screws and inserts,Countersunk screw M2x6,2 + 4 spare,M2 (100pcs) + 6mm,1,2920,2920,https://s.click.aliexpress.com/e/_c3bPIWLs
+Screws and inserts,Countersunk screw M2.5x6,2 + 1 spare,M2.5 (100pcs) + 6mm,1,3160,3160,https://s.click.aliexpress.com/e/_c3bPIWLs
+Screws and inserts,Self-tapping screw M2.3x4 (round head),4 + 2 spare,M2.3x4 200PCS,1,5140,5140,https://s.click.aliexpress.com/e/_c4lkAUYE
+Screws and inserts,Self-tapping screw M2.3x6 (round head),2 + 1 spare,M2.3x6 100PCS,1,4420,4420,https://s.click.aliexpress.com/e/_c4lkAUYE
+Screws and inserts,"Heat-set insert M2x4, outer diameter 3.0 mm",11 + 2 spare,M2(OD3mm) 50pcs + Length 4mm,1,2820,2820,https://s.click.aliexpress.com/e/_c3DM8otk
+Screws and inserts,"Heat-set insert M2x3, outer diameter 3.2 mm",9 + 2 spare,M2xL3xOD3.2 + 100PCS,1,3940,3940,https://s.click.aliexpress.com/e/_c3m9UMaQ
+Wire,"Silicone wire 16 AWG, red and black",50 cm each,2 Pin 1m + 16 AWG,1,3300,3300,https://s.click.aliexpress.com/e/_c2I935n8
+Wire,"Silicone wire 18 AWG, red and black",50 cm each,2 Pin Black-Red + 1m + 18 AWG,1,2160,2160,https://s.click.aliexpress.com/e/_c2zpq95o
+Wire,"Silicone wire 24 AWG, 5 colours",about 3 m,24AWG 25m,1,8960,8960,https://s.click.aliexpress.com/e/_c2zgKYlc
 Also needed,5 A fuse,2 + 2 spare,"Axial lead, slow-blow, at least 32 V DC, breaking capacity at least 50 A. For the main fuse and the head",,,,
 Also needed,3 A fuse,5 + 3 spare,"Same type as above. 4 for the legs, 1 for the head servos",,,,
 Also needed,Power switch,1,Pololu 2815 Big MOSFET Slide Switch HP. The MP and SP versions are different products,,11367,11367,
 Also needed,Power distribution board,1,"Order from a board maker such as JLCPCB with the Gerber file. 2 layers, 1.6 mm thick, 1 oz copper",,,,
 Also needed,NP-F550 battery,1 (1 spare),"7.4 V class, built-in protection circuit, at least 5 A continuous discharge, certified for your country (KC in Korea). F750 and F970 are too thick. Buy locally if you can",,44235,44235,
-Also needed,NP-F550 charger for charging,1,"The charger in the table above is taken apart, so you need another one for charging. If you buy batteries alone, order a second one of the same charger (6870 KRW). Option: NP-F series",,,,https://www.aliexpress.com/item/1005012687213478.html
+Also needed,NP-F550 charger for charging,1,"The charger in the table above is taken apart, so you need another one for charging. If you buy batteries alone, order a second one of the same charger (6870 KRW). Option: NP-F series",,,,https://s.click.aliexpress.com/e/_c3Kd6D78
 Also needed,"CJT A2007WV-3P pin header (AMP 2.0 mm, 3-pin)",7 + 3 spare,"Vertical type (WV), not the right-angle WR",,,,
 Also needed,"AMP 2.0 3-pin servo cable, wired 1-1","4 cm x1, 6 cm x3, 10 cm x2, 20 cm x2, 25 cm x1","AMP 2.0 at both ends, not reverse-wired. Nine 15 cm cables come with the servos. If you cannot find 10 cm, buy 15 cm and cut it",,3592,3592,
-Also needed,"Right-angle pin header 2.54 mm, single row",1 strip,Soldered to the bus board and the IMU. Option: none (pack of 10 strips),1,1808,1808,https://www.aliexpress.com/item/1005008783967126.html
-Also needed,"Dupont terminals, ferrules for 18 AWG","1 set, 4 pcs",For the sensor wires and the screw terminals of the bus board. Dupont: the 620-piece kit. Ferrules: E7508 + any colour,1 + 1,7020 + 3100,10120,https://www.aliexpress.com/item/1005010487181911.html https://www.aliexpress.com/item/1005012420235772.html
-Also needed,"Braided sleeve, cable ties, heat-shrink tubing","6 mm 40 cm, 3 mm 50 cm, 20 ties, several colours","Ties 2.5 mm wide, 100 mm long. Include tubing that fits the fuses and 16 AWG wire. Sleeve: black + 6mm + 5M, and black + 3mm + 5M. Ties: (2.5) 3x100mm + 100Pieces Black. Tubing: 530pcs (box), 1 to 10 mm, no white",1 + 1 + 1 + 1,2280 + 2040 + 2740 + 13200,20260,https://www.aliexpress.com/item/1005001916062476.html https://www.aliexpress.com/item/1005009282483695.html https://www.aliexpress.com/item/1005010499689325.html
+Also needed,"Right-angle pin header 2.54 mm, single row",1 strip,Soldered to the bus board and the IMU. Option: none (pack of 10 strips),1,1808,1808,https://s.click.aliexpress.com/e/_c4320PHC
+Also needed,"Dupont terminals, ferrules for 18 AWG","1 set, 4 pcs",For the sensor wires and the screw terminals of the bus board. Dupont: the 620-piece kit. Ferrules: E7508 + any colour,1 + 1,7020 + 3100,10120,https://s.click.aliexpress.com/e/_c3IuhY9M https://s.click.aliexpress.com/e/_c4C25Hry
+Also needed,"Braided sleeve, cable ties, heat-shrink tubing","6 mm 40 cm, 3 mm 50 cm, 20 ties, several colours","Ties 2.5 mm wide, 100 mm long. Include tubing that fits the fuses and 16 AWG wire. Sleeve: black + 6mm + 5M, and black + 3mm + 5M. Ties: (2.5) 3x100mm + 100Pieces Black. Tubing: 530pcs (box), 1 to 10 mm, no white",1 + 1 + 1 + 1,2280 + 2040 + 2740 + 13200,20260,https://s.click.aliexpress.com/e/_c4EZkxPy https://s.click.aliexpress.com/e/_c3xa65SK https://s.click.aliexpress.com/e/_c4lDPVZ0
 Also needed,microSD,1,"32 GB or more, A1 class, genuine SanDisk or Samsung",,7982,7982,
 Also needed,EVA foam 2 mm,1 A4 sheet,Inside the beak and on the battery corner. Pick a firm one (Shore C 38 or higher),,1100,1100,
-Also needed,"Thin double-sided tape, foam tape",1 each,"Thin tape for the beak foam and spacer, foam tape for the switch and UBEC. Thin: 10mm, 0.2 mm thick. Foam: 10mm + 10M, 1 mm thick",1 + 1,3760 + 1910,5670,https://www.aliexpress.com/item/32967372820.html https://www.aliexpress.com/item/1005007483857645.html
-Also needed,TPU 90A filament,about 16 g,"2 soles. Option: TPU-90A Black, 200 g",1,17700,17700,https://www.aliexpress.com/item/1005012663032030.html
-Also needed,White PLA+ filament,about 190 g,"The print settings are made for eSUN PLA+. About 290 g if you print everything in one colour. Option: white, 1 kg",1,26450,26450,https://www.aliexpress.com/item/1005001298882187.html
-Also needed,Orange PLA+ filament,about 105 g,"Not needed if you do not mind the colour. Option: Orange, 1 kg",1,26450,26450,https://www.aliexpress.com/item/1005001298882187.html
+Also needed,"Thin double-sided tape, foam tape",1 each,"Thin tape for the beak foam and spacer, foam tape for the switch and UBEC. Thin: 10mm, 0.2 mm thick. Foam: 10mm + 10M, 1 mm thick",1 + 1,3760 + 1910,5670,https://s.click.aliexpress.com/e/_c37MI61c https://s.click.aliexpress.com/e/_c4KW7F0W
+Also needed,TPU 90A filament,about 16 g,"2 soles. Option: TPU-90A Black, 200 g",1,17700,17700,https://s.click.aliexpress.com/e/_c3IQxNzs
+Also needed,White PLA+ filament,about 190 g,"The print settings are made for eSUN PLA+. About 290 g if you print everything in one colour. Option: white, 1 kg",1,26450,26450,https://s.click.aliexpress.com/e/_c4D26pS6
+Also needed,Orange PLA+ filament,about 105 g,"Not needed if you do not mind the colour. Option: Orange, 1 kg",1,26450,26450,https://s.click.aliexpress.com/e/_c4D26pS6
 Also needed,DualSense gamepad (PS5),1,You can buy it just before the walking stage. Why this one,,109000,109000,
-Optional,Radxa Camera 8M 219 (IMX219),1,Cameras made for Raspberry Pi may need a different cable. Option: Camera 8M 219,1,24950,24950,https://www.aliexpress.com/item/1005006991546297.html
+Optional,Radxa Camera 8M 219 (IMX219),1,Cameras made for Raspberry Pi may need a different cable. Option: Camera 8M 219,1,24950,24950,https://s.click.aliexpress.com/e/_c4mMHcg2
 Optional,VL53L8CX distance sensor module,1,About 35x11 mm. Not L5CX or L7CX. Connect 3.3 V only,,,,
 Optional,MAX98357A I2S amplifier module,1,About 19x18 mm,,,,
 Optional,ICS-43434 round microphone module,1,14 mm across. Make sure it is not the bare chip,,,,
-Optional,Speaker 3525,1,"35x25 mm, 4 ohm, 3 W. Option: 2535 4 ohm 3W",1,2140,2140,https://www.aliexpress.com/item/1005007640238935.html
-Later (rollers),Bearing MR126ZZ (6x12x4 mm),8,"2 per wheel. Option: MR126zz ABEC-1, pack of 10",1,4240,4240,https://www.aliexpress.com/item/1005009361863742.html
-Later (rollers),Screw M2.5x14,4,Wheel axles. Option: 50pcs M2.5x14mm,1,3300,3300,https://www.aliexpress.com/item/1005008215348115.html
+Optional,Speaker 3525,1,"35x25 mm, 4 ohm, 3 W. Option: 2535 4 ohm 3W",1,2140,2140,https://s.click.aliexpress.com/e/_c3KrJou2
+Later (rollers),Bearing MR126ZZ (6x12x4 mm),8,"2 per wheel. Option: MR126zz ABEC-1, pack of 10",1,4240,4240,https://s.click.aliexpress.com/e/_c4eCKFdC
+Later (rollers),Screw M2.5x14,4,Wheel axles. Option: 50pcs M2.5x14mm,1,3300,3300,https://s.click.aliexpress.com/e/_c3TxibsO
 Later (rollers),Rubber O-ring JIS P22.4,4,"Tyres. 3.5 mm thick, NBR",,,,
 Later (rollers),"Insert M2x4, outer diameter 3.0 mm",2,Use the ones from above,,,,
