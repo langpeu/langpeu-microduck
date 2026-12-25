@@ -4,7 +4,7 @@
 
 For one robot. We checked every linked product on AliExpress on 2026-12-25 with a Korean account. Prices are per pack in Korean won as shown that day, without shipping or tax. Prices and stock change often, and options may be named differently in your country.
 
-> **Ad:** I earn a commission from AliExpress when you buy through the links below. The price you pay stays the same.
+> **Ad:** I earn a commission from AliExpress when you buy through the links below.
 
 > **Before you order:** one product page often mixes several options. Make sure yours matches "Option to pick".
 >
@@ -14,9 +14,9 @@ For one robot. We checked every linked product on AliExpress on 2026-12-25 with 
 
 | Group | Amount |
 |---|---:|
-| Linked items | 736,328 KRW |
+| Linked items | 749,128 KRW |
 | Also needed without a link, where we know the price | about 177,000 KRW |
-| **Total** | **about 914,000 KRW** |
+| **Total** | **about 926,000 KRW** |
 
 This leaves out the fuses, power board, A2007WV pin headers, optional parts, shipping and tax. The servo set is above the 150 USD duty-free limit in Korea, so VAT and duty may be added.
 
@@ -24,7 +24,7 @@ This leaves out the fuses, power board, A2007WV pin headers, optional parts, shi
 
 | Part | Needed | Option to pick | Order | Price per pack | Link |
 |---|---:|---|---:|---:|---|
-| Feetech HD-1910-C001 servo | 15 | `15pcs` | 1 | ₩348,200 | [Buy][servo] |
+| Feetech HD-1910-C001 servo | 15 | `15pcs HD1910` | 1 | ₩361,000 | [Buy][servo] |
 | Fashionstar UC-01 servo bus board | 1 | `TTL-USB Converter` | 1 | ₩14,400 | [Buy][uc01] |
 | LSM6DSV16X IMU module (I2C) | 1 | `LSM6DSV16X` | 1 | ₩13,450 | [Buy][imu] |
 | UBEC 5 V 3 A (input 5.5 to 26 V, 43x17x7 mm) | 1 | no options | 1 | ₩2,300 | [Buy][ubec] |
@@ -131,11 +131,11 @@ Tools, battery safety, order of buying, the servo comparison and our earlier pri
 
 <!--
 All purchase links are collected below.
-These are AliExpress affiliate links, except the servo, which is not in the affiliate programme.
+These are AliExpress affiliate links.
 To change a link, change the address here and the tables above follow. Update bom.ko.md and the spreadsheet files too.
 -->
 
-[servo]: https://www.aliexpress.com/item/1005013492992101.html
+[servo]: https://s.click.aliexpress.com/e/_c3xAap9u
 [uc01]: https://s.click.aliexpress.com/e/_c3WTxKLg
 [imu]: https://s.click.aliexpress.com/e/_c3MTra1y
 [ubec]: https://s.click.aliexpress.com/e/_c304e91u
