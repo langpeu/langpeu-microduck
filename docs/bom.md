@@ -18,11 +18,11 @@ Only after switching to affiliate links, move the line below out of this comment
 
 | Group | Amount |
 |---|---:|
-| Linked items | 627,870 KRW |
-| Also needed, where we know the price | about 177,000 KRW |
-| **Total** | **about 805,000 KRW** |
+| Linked items | 736,328 KRW |
+| Also needed without a link, where we know the price | about 177,000 KRW |
+| **Total** | **about 914,000 KRW** |
 
-This leaves out the fuses, power board, pin headers, wire tidying supplies, tapes, filament, shipping and tax. The servo set is above the 150 USD duty-free limit in Korea, so VAT and duty may be added.
+This leaves out the fuses, power board, A2007WV pin headers, optional parts, shipping and tax. The servo set is above the 150 USD duty-free limit in Korea, so VAT and duty may be added.
 
 ## Electronics
 
@@ -83,7 +83,7 @@ This leaves out the fuses, power board, pin headers, wire tidying supplies, tape
 
 ## Also needed
 
-We have not picked links for these yet. The first three are **safety parts, so do not leave them out.** The [wiring guide](wiring.md#parts-to-add) explains the ratings.
+We checked the parts with a Buy link on the product page. The parts without one still need a product that meets the spec, so check them yourself. The first three are **safety parts, so do not leave them out.** The [wiring guide](wiring.md#parts-to-add) explains the ratings.
 
 | Part | Needed | What to check | Price |
 |---|---|---|---:|
@@ -92,18 +92,18 @@ We have not picked links for these yet. The first three are **safety parts, so d
 | **Power switch** | 1 | Pololu 2815 Big MOSFET Slide Switch **HP**. The MP and SP versions are different products | ₩11,367 |
 | Power distribution board | 1 | Order from a board maker such as JLCPCB with the [Gerber file](../software/kryakva/power_board/README.md). 2 layers, 1.6 mm thick, 1 oz copper | - |
 | NP-F550 battery | 1 (1 spare) | 7.4 V class, built-in protection circuit, at least 5 A continuous discharge, certified for your country (KC in Korea). F750 and F970 are too thick. Buy locally if you can | ₩44,235 for a set of 2 batteries and a charger |
-| NP-F550 charger for charging | 1 | The charger in the table above is taken apart, so **you need another one for charging** | in the set above |
+| NP-F550 charger for charging | 1 | The charger in the table above is taken apart, so **you need another one for charging**. If you buy batteries alone, order a second one of the same charger. Option: `NP-F series`, ₩6,870 [Buy][charger] | in the set above |
 | CJT A2007WV-3P pin header (AMP 2.0 mm, 3-pin) | 7 + 3 spare | Vertical type (WV), not the right-angle WR | - |
 | AMP 2.0 3-pin servo cable, wired 1-1 | 4 cm x1, 6 cm x3, 10 cm x2, 20 cm x2, 25 cm x1 | AMP 2.0 at both ends, not reverse-wired. Nine 15 cm cables come with the servos. If you cannot find 10 cm, buy 15 cm and cut it | ₩3,592 |
-| Right-angle pin header 2.54 mm, single row | 1 strip | Soldered to the bus board and the IMU | - |
-| Dupont terminals, ferrules for 18 AWG | 1 set, 4 pcs | For the sensor wires and the screw terminals of the bus board | - |
-| Braided sleeve, cable ties, heat-shrink tubing | 6 mm 40 cm, 3 mm 50 cm, 20 ties, several colours | Ties 2.5 mm wide, 100 mm long. Include tubing that fits the fuses and 16 AWG wire | - |
+| Right-angle pin header 2.54 mm, single row | 1 strip | Soldered to the bus board and the IMU. Option: none (pack of 10 strips) [Buy][pinhdr] | ₩1,808 |
+| Dupont terminals, ferrules for 18 AWG | 1 set, 4 pcs | For the sensor wires and the screw terminals of the bus board. Dupont: the 620-piece kit [Buy][dupont]. Ferrules: `E7508` + any colour [Buy][ferrule] | ₩10,120 |
+| Braided sleeve, cable ties, heat-shrink tubing | 6 mm 40 cm, 3 mm 50 cm, 20 ties, several colours | Ties 2.5 mm wide, 100 mm long. Include tubing that fits the fuses and 16 AWG wire. Sleeve: black + `6mm` + `5M`, and black + `3mm` + `5M` [Buy][sleeve]. Ties: `(2.5) 3x100mm` + `100Pieces Black` [Buy][ties]. Tubing: `530pcs (box)`, 1 to 10 mm, no white [Buy][shrink] | ₩20,260 |
 | microSD | 1 | 32 GB or more, A1 class, genuine SanDisk or Samsung | ₩7,982 |
 | EVA foam 2 mm | 1 A4 sheet | Inside the beak and on the battery corner. Pick a firm one (Shore C 38 or higher) | ₩1,100 |
-| Thin double-sided tape, foam tape | 1 each | Thin tape for the beak foam and spacer, foam tape for the switch and UBEC | - |
-| TPU 90A filament | about 16 g | 2 soles | - |
-| White PLA+ filament | about 190 g | The print settings are made for eSUN PLA+. About 290 g if you print everything in one colour | - |
-| Orange PLA+ filament | about 105 g | Not needed if you do not mind the colour | - |
+| Thin double-sided tape, foam tape | 1 each | Thin tape for the beak foam and spacer, foam tape for the switch and UBEC. Thin: `10mm`, 0.2 mm thick [Buy][thintape]. Foam: `10mm` + `10M`, 1 mm thick [Buy][foamtape] | ₩5,670 |
+| TPU 90A filament | about 16 g | 2 soles. Option: `TPU-90A Black`, 200 g [Buy][tpu] | ₩17,700 |
+| White PLA+ filament | about 190 g | The print settings are made for eSUN PLA+. About 290 g if you print everything in one colour. Option: `white`, 1 kg [Buy][pla] | ₩26,450 |
+| Orange PLA+ filament | about 105 g | Not needed if you do not mind the colour. Option: `Orange`, 1 kg [Buy][pla] | ₩26,450 |
 | DualSense gamepad (PS5) | 1 | You can buy it just before the walking stage. [Why this one](gamepad.md) | ₩109,000 |
 
 ## Optional: camera, distance sensor, sound
@@ -112,11 +112,11 @@ The robot does not need these to walk. We suggest buying them after it walks.
 
 | Part | Quantity | What to check |
 |---|---:|---|
-| Radxa Camera 8M 219 (IMX219) | 1 | Cameras made for Raspberry Pi may need a different cable |
+| Radxa Camera 8M 219 (IMX219) | 1 | Cameras made for Raspberry Pi may need a different cable. Option: `Camera 8M 219`, ₩24,950 [Buy][camera] |
 | VL53L8CX distance sensor module | 1 | About 35x11 mm. Not L5CX or L7CX. Connect 3.3 V only |
 | MAX98357A I2S amplifier module | 1 | About 19x18 mm |
 | ICS-43434 round microphone module | 1 | 14 mm across. Make sure it is not the bare chip |
-| Speaker 3525 | 1 | 35x25 mm, 4 ohm, 3 W |
+| Speaker 3525 | 1 | 35x25 mm, 4 ohm, 3 W. Option: `2535 4 ohm 3W`, ₩2,140 [Buy][speaker] |
 
 ## Later: rollers
 
@@ -124,8 +124,8 @@ No roller policy for this body has been published yet, so there is no need to bu
 
 | Part | Quantity | What to check |
 |---|---:|---|
-| Bearing MR126ZZ (6x12x4 mm) | 8 | 2 per wheel |
-| Screw M2.5x14 | 4 | Wheel axles |
+| Bearing MR126ZZ (6x12x4 mm) | 8 | 2 per wheel. Option: `MR126zz ABEC-1`, pack of 10, ₩4,240 [Buy][brg6] |
+| Screw M2.5x14 | 4 | Wheel axles. Option: `50pcs M2.5x14mm`, ₩3,300 [Buy][socket] |
 | Rubber O-ring JIS P22.4 | 4 | Tyres. 3.5 mm thick, NBR |
 | Insert M2x4, outer diameter 3.0 mm | 2 | Use the ones from above |
 
@@ -155,3 +155,16 @@ To switch to affiliate links, change the addresses here and the tables above fol
 [wire16]: https://www.aliexpress.com/item/1005007027554211.html
 [wire18]: https://www.aliexpress.com/item/1005007946194578.html
 [wire24]: https://www.aliexpress.com/item/1005012555092004.html
+[pinhdr]: https://www.aliexpress.com/item/1005008783967126.html
+[dupont]: https://www.aliexpress.com/item/1005010487181911.html
+[ferrule]: https://www.aliexpress.com/item/1005012420235772.html
+[sleeve]: https://www.aliexpress.com/item/1005001916062476.html
+[ties]: https://www.aliexpress.com/item/1005009282483695.html
+[shrink]: https://www.aliexpress.com/item/1005010499689325.html
+[thintape]: https://www.aliexpress.com/item/32967372820.html
+[foamtape]: https://www.aliexpress.com/item/1005007483857645.html
+[tpu]: https://www.aliexpress.com/item/1005012663032030.html
+[pla]: https://www.aliexpress.com/item/1005001298882187.html
+[camera]: https://www.aliexpress.com/item/1005006991546297.html
+[speaker]: https://www.aliexpress.com/item/1005007640238935.html
+[brg6]: https://www.aliexpress.com/item/1005009361863742.html

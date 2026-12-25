@@ -33,7 +33,7 @@
 | 🔋 **Power** | NP-F550 battery, fuses and a power switch |
 | 🎮 **Control** | PS5 DualSense wireless controller |
 | 🖨️ **Printing** | PLA+: about 289 g, 7 plates, about 14 h 45 min. TPU soles: about 16 g, 1 h 35 min |
-| 💰 **Parts** | About 805,000 KRW for what it needs to walk ([list](docs/bom.md), without shipping, tax, or a few items we found no price for) |
+| 💰 **Parts** | About 914,000 KRW for what it needs to walk ([list](docs/bom.md), without shipping, tax, or a few items we found no price for) |
 
 ## 🔄 Turn it around
 
