@@ -6,7 +6,7 @@ For one robot. We checked every linked product on AliExpress on 2026-12-25 with 
 
 > **Ad:** I earn a commission from AliExpress when you buy through the links below.
 
-> **Before you order:** one product page often mixes several options. Make sure yours matches "Option to pick".
+> **Before you order:** one product page often mixes several options. Make sure yours matches "Option to pick". A link can open with a different option already selected.
 >
 > **The linked items alone are not enough.** You also need the parts under [Also needed](#also-needed), including the fuses and the power switch.
 
@@ -32,7 +32,7 @@ This leaves out the fuses, power board, A2007WV pin headers, optional parts, shi
 | Radxa Heatsink 5519A | 1 | `Heatsink 5519A` | 1 | $7.04 | [Buy][heatsink] |
 | USB charger for NP-F550 (5 V input). **Taken apart for its battery contacts** | 1 | `NP-F series` | 1 | $5.15 | [Buy][charger] |
 
-- **Servo:** buy the one with `C001` in the model number. `15pcs with URT2` is a different option that includes a debug board.
+- **Servo:** buy the one with `C001` in the model number. `15pcs with URT2` is a different option that includes a debug board. ⚠️ The link opens with `1pcs URT2` selected, which is only a debug board. **Change it to `15pcs HD1910`.**
 - **UC-01:** `RUC-01` is a different product.
 - **IMU:** the name must end in `V16X`. The body is made for an 18x15 mm board with 2 holes, so compare the product photo. The robot cannot walk without it.
 - **Radxa:** the ZERO 3E is a different product. `with GPIO` is the option with the header fitted.
