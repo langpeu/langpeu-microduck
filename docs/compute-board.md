@@ -25,7 +25,7 @@ Buy the **Radxa ZERO 3W, RAM 2GB, no eMMC, with the 40-pin header soldered on**.
 | How far walking is confirmed | Author published the process on real hardware | Confirmed on real hardware in several places | BoBoMaker releases for this board. R2 not confirmed on real hardware | Confirmed by the author. Before final verification by microduck-replica |
 | Camera | CSI | CSI. IMX219 confirmed | CSI. Not confirmed on R2 | IMX219 test build |
 | Servo communication | OpenRB-150 over USB | 40-pin UART2 (/dev/ttyS2) | UART0, applied separately | /dev/ttyS2 |
-| Search price | 27,500 KRW, out of stock | $45.79 to 74.98, mostly out of stock | From $25 | $46.99 to 63.35 |
+| Search price | $20.54, out of stock | $45.79 to 74.98, mostly out of stock | From $25 | $46.99 to 63.35 |
 
 Some entries in the Raspberry Pi Zero 2 W row, such as 512MB RAM and the chip details, are widely known specs.
 
