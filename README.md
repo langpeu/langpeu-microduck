@@ -15,7 +15,7 @@
 
 <img src="media/hero.png" alt="3D model of the Microduck clone" width="520">
 
-[**Turn it around**](#-turn-it-around) · [**Assembly video**](#-assembly-video) · [**Walking**](#-walk-fall-get-up) · [**Pictures**](#-pictures) · [**Build steps**](#-build-steps) · [**Credits**](#-credits)
+[**🛒 Parts list (BOM)**](docs/bom.md) · [**Turn it around**](#-turn-it-around) · [**Assembly video**](#-assembly-video) · [**Walking**](#-walk-fall-get-up) · [**Pictures**](#-pictures) · [**Build steps**](#-build-steps) · [**Credits**](#-credits)
 
 </div>
 
@@ -33,7 +33,7 @@
 | 🔋 **Power** | NP-F550 battery, fuses and a power switch |
 | 🎮 **Control** | PS5 DualSense wireless controller |
 | 🖨️ **Printing** | PLA+: about 289 g, 7 plates, about 14 h 45 min. TPU soles: about 16 g, 1 h 35 min |
-| 💰 **Parts** | About $694 for what it needs to walk ([list](docs/bom.md), without shipping, tax, or a few items we found no price for) |
+| 💰 **Parts** | About $694 for what it needs to walk ([see the parts list](docs/bom.md), without shipping, tax, or a few items we found no price for) |
 
 ## 🔄 Turn it around
 
