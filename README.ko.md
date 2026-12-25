@@ -4,7 +4,7 @@
 
 # 🦆 마이크로덕 클론
 
-**집에 있는 3D 프린터로 만드는, 걷고 넘어지면 일어나는 두 발 오리 로봇**
+**집에 있는 3D 프린터로 만드는 두 발 오리 로봇. 걷고, 넘어지면 스스로 일어나도록 설계했습니다.**
 
 *A home-printable build of Pollen Robotics' Microduck, in Korean. Non-commercial.*
 

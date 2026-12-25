@@ -4,7 +4,7 @@
 
 # 🦆 Microduck Clone
 
-**A small two-legged duck robot you can print at home. It walks, and gets back up when it falls.**
+**A small two-legged duck robot you can print at home, designed to walk and to get back up when it falls.**
 
 *A home-printable build of Pollen Robotics' Microduck. Non-commercial.*
 
