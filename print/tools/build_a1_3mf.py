@@ -28,16 +28,16 @@ SET = {'hip': tree, 'yaw2roll': tree, 'ankle_left': tree, 'ankle_right': tree, '
        'left_shell': plate, 'right_shell': plate, 'bottom_head_shell': plate, 'power_support': plate, 'roller': plate, 'motor_support': grid,
        'foot_left': grid, 'foot_right': grid, 'sole_left': ring, 'sole_right': ring, 'shoe_left': {**grid, 'wall_loops': '3'}, 'shoe_right': {**grid, 'wall_loops': '3'}, 'test_shoe_joint': {**grid, 'wall_loops': '3'}}
 # one colour per plate, so no colour changer is needed
-MAIN = [('1 아이보리 시험편 - 먼저 이것만', [('servo_zero_jig', 1), ('hip', 1), ('yaw2roll', 1)]),
-        ('2 주황 시험편 - 먼저 이것만', [('ankle_left', 1), ('foot_left', 1)]),
-        ('3 아이보리 다리', [('upper_leg_left', 1), ('upper_leg_right', 1), ('leg', 2), ('rigidity_plate', 2), ('hip', 1), ('yaw2roll', 1), ('bearing_roll', 2), ('ankle_axle', 2)]),
-        ('4 아이보리 몸통과 목', [('trunk_base', 1), ('left_shell', 1), ('right_shell', 1), ('power_support', 1), ('neck', 2), ('neck_pitch', 1), ('bearing_neck', 1), ('cable_guide', 1), ('yaw_roll_motion', 1), ('motor_support', 1)]),
-        ('5 아이보리 머리', [('top_head_shell', 1), ('face_part', 1), ('zero_clamp', 1)]),
-        ('6 주황 오른발', [('ankle_right', 1), ('foot_right', 1)]),
-        ('7 주황 머리 아래와 부리', [('bottom_head_shell', 1), ('jaw', 1), ('jaw_spacer', 1), ('noenoeil', 1)])]
-TPU = [('TPU 밑창 2개', [('sole_left', 1), ('sole_right', 1)])]
-SHOE = [('EVA 신발 (선택)', [('test_shoe_joint', 1), ('shoe_left', 2), ('shoe_right', 2)])]
-ROLL = [('롤러 (나중 옵션, 미검증)', [('roller', 2), ('wheel_oring', 4), ('bushing', 4)])]
+MAIN = [('1 White, print first / 흰색 먼저', [('servo_zero_jig', 1), ('hip', 1), ('yaw2roll', 1)]),
+        ('2 Orange, print first / 주황 먼저', [('ankle_left', 1), ('foot_left', 1)]),
+        ('3 White legs / 흰색 다리', [('upper_leg_left', 1), ('upper_leg_right', 1), ('leg', 2), ('rigidity_plate', 2), ('hip', 1), ('yaw2roll', 1), ('bearing_roll', 2), ('ankle_axle', 2)]),
+        ('4 White body and neck / 흰색 몸통과 목', [('trunk_base', 1), ('left_shell', 1), ('right_shell', 1), ('power_support', 1), ('neck', 2), ('neck_pitch', 1), ('bearing_neck', 1), ('cable_guide', 1), ('yaw_roll_motion', 1), ('motor_support', 1)]),
+        ('5 White head / 흰색 머리', [('top_head_shell', 1), ('face_part', 1), ('zero_clamp', 1)]),
+        ('6 Orange right foot / 주황 오른발', [('ankle_right', 1), ('foot_right', 1)]),
+        ('7 Orange head base and beak / 주황 머리 아래와 부리', [('bottom_head_shell', 1), ('jaw', 1), ('jaw_spacer', 1), ('noenoeil', 1)])]
+TPU = [('2 TPU soles / TPU 밑창 2개', [('sole_left', 1), ('sole_right', 1)])]
+SHOE = [('EVA shoes, optional / EVA 신발 (선택)', [('test_shoe_joint', 1), ('shoe_left', 2), ('shoe_right', 2)])]
+ROLL = [('Rollers, later, untested / 롤러 (나중, 미검증)', [('roller', 2), ('wheel_oring', 4), ('bushing', 4)])]
 def pack(sizes, bed=256, gap=9):      # simple shelves, tallest first, centred on the plate
     order = sorted(range(len(sizes)), key=lambda i: -sizes[i][1]); rows = []; 
     for i in order:

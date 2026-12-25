@@ -1,28 +1,30 @@
-# 라이선스와 출처
+**English** | [한국어](LICENSE.ko.md)
 
-이 폴더의 3D 모델, 3MF, 재단 도면과 [`media/`](../media)의 사진, 영상, 3D 파일은 **CC BY-NC-SA 4.0** (저작자표시-비영리-동일조건변경허락)입니다.
-전문: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+# License and sources
 
-**상업적 이용 금지.** 부품이나 완성품, 키트를 파는 것도 포함될 수 있습니다. 다시 공유할 때는 아래 출처와 변경 사실을 밝히고 같은 라이선스를 써야 합니다.
+The 3D models, 3MF files and cutting templates in this folder, and the pictures, videos and 3D file in [`media/`](../media), are licensed under **CC BY-NC-SA 4.0** (Attribution-NonCommercial-ShareAlike).
+Full text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
-## 출처
-- **kryakva** - Copyright 2026 Alex, https://github.com/axsystemshq/kryakva (커밋 `a355eb6`)
-  `print/microduck-p2s-0.4.3mf`와 `cad/`의 모델. CC BY-NC-SA 4.0
-- kryakva는 **Pollen Robotics Microduck**의 복제입니다. https://github.com/pollen-robotics/microduck , https://github.com/pollen-robotics/microduck_rl (3D 모델 CC BY-NC-SA 4.0)
-  kryakva 저자는 출력 부품을 직접 새로 그렸으며 Pollen의 모델 파일은 들어 있지 않다고 밝힙니다. **발과 밑창은 예외로, 우리가 Pollen의 모델 파일로 만들었습니다.**
+**No commercial use.** This can include selling parts, finished robots or kits. If you share them again, credit the sources below, say what you changed, and use the same license.
 
-이 세트는 Pollen Robotics나 kryakva 저자의 공식 배포물이 아니며, 두 곳의 보증이나 승인을 받지 않았습니다.
+## Sources
+- **kryakva** - Copyright 2026 Alex, https://github.com/axsystemshq/kryakva (commit `a355eb6`)
+  Models from `print/microduck-p2s-0.4.3mf` and `cad/`. CC BY-NC-SA 4.0
+- kryakva is a replica of the **Pollen Robotics Microduck**. https://github.com/pollen-robotics/microduck , https://github.com/pollen-robotics/microduck_rl (3D models CC BY-NC-SA 4.0)
+  The author of kryakva states that they redrew the printed parts and that no Pollen model files are included. **The feet and soles are the exception: we made them from Pollen's model files.**
 
-## 변경한 것 (2026-12-24)
-- 3MF에서 부품별 STL을 추출 (형상 변경 없음)
-- `servo_zero_jig`: 원본 `cad/calibration_plate.step`을 STL로 변환 (형상 변경 없음)
-- `foot_left`, `foot_right`, `sole_left`, `sole_right`: Pollen Robotics microduck_rl(커밋 `5cb94ac`)의 `foot`, `sole` 바깥면에 kryakva의 발목 결합부와 안쪽 살을 합침 (`tools/make_pollen_feet.py`)
-- `cable_guide`: Pollen Robotics Microduck의 케이블 가이드에서 생각을 빌려 새로 그림
-- `eva-shoe/`의 `shoe_left`, `shoe_right`: `foot`과 `sole`을 합치고 바닥을 2 mm 줄여 EVA 폼 자리로 만듦
-- `jaw_spacer`: `jaw_soft`를 4.8 mm 높이로 자름
-- `test_shoe_joint`: 신발 일부를 잘라 낸 시험편
-- `wheel_oring`: `rim`에 O링 홈이 있는 테를 추가
-- TPU 부품(`jaw_soft`, `soft_mouth_top`, `tire`) 제거, `zero clamp` 재질을 ASA에서 PLA+/PETG로 변경
-- Bambu Lab A1 + eSUN PLA+용 프로젝트를 새로 구성
+This set is not an official release of Pollen Robotics or the author of kryakva, and neither has endorsed or approved it.
 
-`tools/`의 스크립트는 이 저장소에서 새로 작성했습니다.
+## Changes (2026-12-24)
+- Extracted an STL for each part from the 3MF (shape unchanged)
+- `servo_zero_jig`: converted the original `cad/calibration_plate.step` to STL (shape unchanged)
+- `foot_left`, `foot_right`, `sole_left`, `sole_right`: joined the outer surfaces of `foot` and `sole` from Pollen Robotics microduck_rl (commit `5cb94ac`) to kryakva's ankle joint and inner ribs (`tools/make_pollen_feet.py`)
+- `cable_guide`: newly drawn, borrowing the idea of the cable guide in the Pollen Robotics Microduck
+- `shoe_left`, `shoe_right` in `eva-shoe/`: merged `foot` and `sole`, and cut the bottom back by 2 mm to make room for EVA foam
+- `jaw_spacer`: `jaw_soft` cut to a height of 4.8 mm
+- `test_shoe_joint`: a test piece cut from the shoe
+- `wheel_oring`: added a ring with an O-ring groove to `rim`
+- Removed the TPU parts (`jaw_soft`, `soft_mouth_top`, `tire`) and changed the material of `zero clamp` from ASA to PLA+/PETG
+- Made new projects for the Bambu Lab A1 with eSUN PLA+
+
+The scripts in `tools/` were written for this repository.

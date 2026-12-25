@@ -1,36 +1,38 @@
-# 다리, 목, 부리의 힘을 낮춘 robotd (실물 미검증)
+**English** | [한국어](README.ko.md)
 
-kryakva의 robotd는 힘을 켤 때마다 서보 15개 모두에 토크 제한 1000(최대)을 씁니다. 그래서 콘솔에서 낮춰 둔 값이 지워집니다. 여기 있는 robotd는 **다리, 목, 부리에 따로 정한 값을 씁니다.**
+# robotd with reduced leg, neck and beak torque (not tested on hardware)
 
-| 서보 | 설정 이름 | 값 | 멈춤 토크 대비 |
+Each time it turns torque on, kryakva's robotd writes a torque limit of 1000 (maximum) to all 15 servos. That wipes out any lower value you set in the console. The robotd here **writes separately chosen values for the legs, neck and beak.**
+
+| Servos | Setting name | Value | Relative to stall torque |
 |---|---|---|---|
-| 다리 10~14, 20~24 | `torque_limit` | 600 | 약 60 % (원래는 100 %) |
-| 목과 머리 30~33 | `head_torque_limit` | 500 | 약 50 % |
-| 부리 34 | `mouth_torque_limit` | 300 | 약 30 % |
+| Legs 10-14, 20-24 | `torque_limit` | 600 | About 60% (originally 100%) |
+| Neck and head 30-33 | `head_torque_limit` | 500 | About 50% |
+| Beak 34 | `mouth_torque_limit` | 300 | About 30% |
 
-걷기 계산에서 목이 쓴 최대 토크는 0.27 N·m이고, 50 %면 약 0.73 N·m입니다. 일어서기와 넘어질 때는 계산하지 않았습니다. 이 값은 손가락이 끼었을 때의 힘을 줄이려는 것이고, **다치지 않는다는 뜻은 아닙니다.**
+In our walking calculation the maximum torque used by the neck was 0.27 N·m, and 50% is about 0.73 N·m. We did not calculate standing up or falling. These values are meant to reduce the force if a finger gets pinched. **They do not mean that you will not get hurt.**
 
-**다리를 60 %로 둔 이유:** 무릎이 끝까지 접히면 정강이와 허벅지 사이에 손가락이 낄 수 있습니다. 끼는 힘이 계산상 약 73 N에서 44 N으로 줄지만, 여전히 아픈 힘입니다. 시뮬레이션에서는 걷기 14번과 일어서기 32번이 모두 성공했고, 배터리가 거의 닳은 6.6 V에서도 같았습니다. 넘어짐 보호 동작(`fallsafe`)은 시뮬레이션하지 않았습니다. 실물이 일어서지 못하면 `robotd.toml`의 `torque_limit`을 100씩 올려 보세요.
+**Why the legs are at 60%:** When the knee folds all the way, a finger can get pinched between the shin and the thigh. By calculation the pinching force drops from about 73 N to 44 N, but that is still a painful force. In simulation, all 14 walking runs and all 32 standing-up runs succeeded, and the result was the same at 6.6 V, with the battery almost empty. We did not simulate the fall protection behaviour (`fallsafe`). If the real robot cannot stand up, try raising `torque_limit` in `robotd.toml` in steps of 100.
 
-## 설치
+## Installation
 
-[software-setup.md 5절](../../docs/software-setup.md)대로 kryakva 것을 설치한 뒤, `robotd`를 시작하기 전에 세 파일을 함께 바꿉니다.
+Install kryakva's version as described in [software-setup.md section 5](../../docs/software-setup.md), then replace these three files together before you start `robotd`.
 
 ```bash
-# PC에서, 이 저장소의 맨 위 폴더에서
-scp software/robotd-head-limit/bin/robotd software/robotd-head-limit/bin/robotctl duck@<Zero 주소>:/home/duck/duck-bench/bin/
-scp software/robotd-head-limit/robotd.toml duck@<Zero 주소>:/home/duck/duck-bench/
+# On the PC, in the top folder of this repository
+scp software/robotd-head-limit/bin/robotd software/robotd-head-limit/bin/robotctl duck@<Zero address>:/home/duck/duck-bench/bin/
+scp software/robotd-head-limit/robotd.toml duck@<Zero address>:/home/duck/duck-bench/
 ```
 
-- **세 파일은 꼭 함께 바꿉니다.** 설정만 바꾸면 원래 robotd는 새 이름을 무시하고 **부리와 목에 최대 힘을 그대로 씁니다.** 멈추지 않고 경고만 남깁니다.
-- 시작한 뒤 `journalctl -u robotd | grep "no such keys"`를 봅니다. `head_torque_limit`이나 `mouth_torque_limit`이 나오면 옛 robotd가 돌고 있거나 이름을 잘못 쓴 것이니 바로 멈춥니다.
-- 로봇을 매달거나 눕힌 채 시작합니다. 힘을 켰다가 robotd를 멈춘 뒤, 전원을 끄지 말고 서보 콘솔에서 주소 48을 읽습니다. 다리는 600, 30~33은 500, 34는 300이어야 합니다.
-- 부리가 닫힐 때 서보가 계속 밀면 `mouth_torque_limit`을 더 낮춥니다.
+- **Always replace the three files together.** If you change only the settings, the original robotd ignores the new names and **still uses maximum torque on the beak and neck.** It does not stop; it only logs a warning.
+- After starting, check `journalctl -u robotd | grep "no such keys"`. If `head_torque_limit` or `mouth_torque_limit` shows up, the old robotd is running or a name is misspelled, so stop it immediately.
+- Start with the robot hung up or lying down. Turn torque on, then stop robotd, and without turning the power off read address 48 in the servo console. It must be 600 for the legs, 500 for 30-33 and 300 for 34.
+- If the servo keeps pushing when the beak closes, lower `mouth_torque_limit` further.
 
-## 내용과 확인한 것
+## Contents and what we checked
 
-- `0024-torque-limit-per-group.patch`: 우리가 고친 부분. Pollen microduck `95a7e91`에 kryakva 패치 0001~0023을 적용한 뒤에 얹습니다.
-- `bin/`: 그 소스로 만든 aarch64 실행 파일 (glibc 2.31 이상). `robotd.toml`: kryakva 것에 두 줄을 더한 것.
-- 가짜 서보로 하는 시험에서 서보마다 다른 값이 쓰이는 것을 확인했고, 고친 부분의 기존 시험도 모두 통과했습니다. **실제 서보와 보드에서는 돌려 보지 않았습니다.**
+- `0024-torque-limit-per-group.patch`: the part we changed. It goes on top of Pollen microduck `95a7e91` with kryakva patches 0001 to 0023 applied.
+- `bin/`: aarch64 executables built from that source (glibc 2.31 or later). `robotd.toml`: kryakva's file with two lines added.
+- In tests with fake servos we confirmed that a different value is written to each servo, and all existing tests of the part we changed also passed. **We have not run it on real servos or a real board.**
 
-출처: [Pollen Robotics microduck](https://github.com/pollen-robotics/microduck), [axsystemshq/kryakva](https://github.com/axsystemshq/kryakva). 둘 다 Apache License 2.0이며([LICENSE](LICENSE)), 우리가 수정했습니다.
+Sources: [Pollen Robotics microduck](https://github.com/pollen-robotics/microduck), [axsystemshq/kryakva](https://github.com/axsystemshq/kryakva). Both are under the Apache License 2.0 ([LICENSE](LICENSE)), and we modified them.

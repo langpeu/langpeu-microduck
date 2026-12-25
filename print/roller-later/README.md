@@ -1,41 +1,43 @@
-# 롤러 (나중 옵션, 실물 미검증)
+**English** | [한국어](README.ko.md)
 
-발을 뺀 자리에 그대로 끼우는 바퀴 모듈입니다. 본 출력 판에는 들어 있지 않습니다.
-프로젝트: [`../a1/roller-later_A1_eSUN-PLAplus.3mf`](../a1/roller-later_A1_eSUN-PLAplus.3mf) (슬라이스 확인, 약 39 g, 약 1시간 45분)
+# Rollers (later option, not tested on hardware)
 
-| 파일 | 개수 | 설명 |
+A wheel module that fits directly in place of the foot. It is not on the main print plates.
+Project: [`../a1/roller-later_A1_eSUN-PLAplus.3mf`](../a1/roller-later_A1_eSUN-PLAplus.3mf) (slicing checked, about 39 g, about 1 h 45 min)
+
+| File | Quantity | Description |
 |---|---|---|
-| `roller_x2_PLAplus.stl` | 2 | 원본 형상 그대로. 좌우 구분 없음 |
-| `bushing_x4_PLAplus.stl` | 4 | 원본 형상 그대로 |
-| `wheel_oring_x4_PLAplus.stl` | 4 | **수정:** 원본 림에 O링 홈을 추가. TPU 타이어 대체 |
+| `roller_x2_PLAplus.stl` | 2 | Source shape, unchanged. Left and right are the same |
+| `bushing_x4_PLAplus.stl` | 4 | Source shape, unchanged |
+| `wheel_oring_x4_PLAplus.stl` | 4 | **Modified:** O-ring groove added to the source rim. Replaces the TPU tire |
 
-## 살 것
-| 부품 | 개수 |
+## What to buy
+| Part | Quantity |
 |---|---|
-| 고무 O링 **JIS P22.4** (안지름 22.1 × 굵기 3.5 mm, NBR) | 4 + 예비 |
-| 베어링 MR126ZZ (6 × 12 × 4) | 8 |
-| 나사 M2.5 × 14 | 4 |
-| 인서트 M2×4×Ø3 | 2 |
+| Rubber O-ring **JIS P22.4** (inner diameter 22.1 × thickness 3.5 mm, NBR) | 4 + spares |
+| MR126ZZ bearing (6 × 12 × 4) | 8 |
+| M2.5 × 14 screw | 4 |
+| M2×4×Ø3 insert | 2 |
 
-## 치수
-- 홈 바닥 지름 23.14 mm, O링은 약 4.7 % 늘어나 끼워집니다.
-- 바깥지름은 계산상 30.0 mm로 원본 타이어와 같고, 축 높이도 그대로입니다.
-- 롤러와 발목의 겹침은 0입니다. 발목을 −73°부터 66°까지 9개 각도로 움직여 볼 때 가장 좁은 틈은 2.6 mm였습니다.
-- 발을 달 때보다 23.5 mm 높아집니다. 앞뒤 바퀴 사이는 65 mm, 선 자세에서 좌우 바퀴 사이는 78 mm입니다.
-- 다는 모습은 [3D 모델](https://claude.ai/artifact/Forkqp4T4eXre1vq9BRNTT)의 Fit skates 탭에서 볼 수 있습니다.
+## Dimensions
+- The groove floor diameter is 23.14 mm, so the O-ring stretches about 4.7 % when fitted.
+- The calculated outer diameter is 30.0 mm, the same as the source tire. The axle height is also unchanged.
+- The overlap between the roller and the ankle is 0. When we moved the ankle through 9 angles from −73° to 66°, the narrowest gap was 2.6 mm.
+- The robot stands 23.5 mm higher than with the feet. The distance between the front and rear wheels is 65 mm, and between the left and right wheels in the standing pose it is 78 mm.
+- You can see how it attaches in the Fit skates tab of the [3D model](https://claude.ai/artifact/Forkqp4T4eXre1vq9BRNTT).
 
-## 조립
-1. 롤러 몸통의 발끝 구멍에 M2×4×Ø3 인서트를 인두로 박습니다.
-2. 바퀴마다 베어링을 양쪽에서 1개씩 넣고, 바깥 홈에 O링을 늘려 끼웁니다.
-3. 베어링 가운데에 부싱을 넣습니다.
-4. 바퀴를 롤러 몸통의 두 벽 사이에 놓고, M2.5×14 나사를 머리가 들어가는 홈 쪽에서 끼워 조입니다. 벽이 부싱에 닿을 때까지 조여도 바퀴는 손으로 가볍게 돌아야 합니다. 롤러 하나에 바퀴 2개가 앞뒤로 들어갑니다.
+## Assembly
+1. Set an M2×4×Ø3 insert into the toe hole of the roller body with a soldering iron.
+2. Push one bearing into each wheel from each side, and stretch an O-ring into the outer groove.
+3. Put a bushing in the middle of the bearings.
+4. Place the wheel between the two walls of the roller body, insert an M2.5×14 screw from the side with the recess for the head, and tighten it. Even when tightened until the walls touch the bushing, the wheel must still turn easily by hand. Each roller takes 2 wheels, one in front and one behind.
 
-순서는 kryakva의 조립 설명서를 따랐고, O링 끼우기만 우리가 바꾼 부분입니다.
+The order follows kryakva's assembly manual. Fitting the O-rings is the only part we changed.
 
-## 바꿔 끼우기
-전원을 끄고 발끝 나사를 풀어 발을 뺀 뒤, 롤러의 뒤꿈치를 쐐기에 걸고 앞을 올려 같은 나사로 고정합니다.
+## Swapping
+Turn the power off, remove the toe screw and take off the foot. Then hook the heel of the roller onto the wedge, raise the front, and fasten it with the same screw.
 
-## 주의
-- 원본 타이어는 폭 7.4 mm의 평평한 면이지만 O링은 가는 둥근 선으로 닿습니다. 구르는 저항과 옆으로 버티는 힘이 다르므로, 원본 롤러 정책이 그대로 통할지는 모릅니다.
-- 롤러용 정책이 따로 필요하고 이 몸체용은 공개된 것이 없습니다([자세히](../../docs/software-setup.md#10-나중에-롤러-모드)). 보행 정책으로 켜지 마세요.
-- 정지 단추는 서보의 힘만 풉니다. 브레이크가 아니어서 로봇이 그대로 굴러갈 수 있습니다. 계단과 경사에서 떨어져 쓰세요.
+## Cautions
+- The source tire has a flat face 7.4 mm wide, but an O-ring touches the ground along a thin rounded line. The rolling resistance and sideways grip are different, so we do not know whether the source roller policy will work as is.
+- A separate roller policy is needed, and none is public for this body ([details](../../docs/software-setup.md#10-later-roller-mode)). Do not run it with the walking policy.
+- The stop button only turns the servo torque off. It is not a brake, so the robot can keep rolling. Use it away from stairs and slopes.

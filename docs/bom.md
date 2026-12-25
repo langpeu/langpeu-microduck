@@ -1,162 +1,164 @@
-# 구매 목록
+**English** | [한국어](bom.ko.md)
 
-확인일은 2026-12-23(게임패드는 12-25)이고 환율은 1달러 1,338.9원, 1위안 199.56원으로 계산했다. 같은 내용을 [bom.csv](bom.csv)에서 엑셀로 열 수 있다.
+# Shopping list
 
-**가격을 읽는 법.** 판매 페이지에 직접 접속할 수 없어 실제 결제 화면은 하나도 확인하지 못했다. "근거" 열의 뜻은 다음과 같다.
+Prices were checked on 2026-12-23 (gamepad on 12-25), using exchange rates of 1,338.9 KRW per US dollar and 199.56 KRW per yuan. You can open the same content in Excel from [bom.csv](bom.csv).
 
-- **검색요약**: 검색 결과에 나온 가격. 지금 가격이나 재고와 다를 수 있다.
-- **저장소 기록**: 복제 프로젝트가 적어 둔 중국 내수 구매가. 한국까지의 배송비가 빠져 있다.
-- **대체품 가격**: 비슷한 제품의 가격을 넣은 것.
-- **미상**: 가격을 찾지 못해 합계에서 뺐다.
+**How to read the prices.** We could not open the sales pages directly, so we did not confirm a single real checkout page. The "Basis" column means the following.
 
-## 합계
+- **search summary**: a price shown in search results. It may differ from the current price or stock.
+- **repository record**: a mainland China purchase price written down by a clone project. Shipping to Korea is not included.
+- **substitute price**: the price of a similar product.
+- **unknown**: we found no price, so it is left out of the totals.
 
-| 구성 | HD-1910 | XL330 | 합계에서 빠진 미상 품목 |
+## Totals
+
+| Build | HD-1910 | XL330 | Unknown items left out of the total |
 |---|---:|---:|---|
-| 걷기만 | 802,711원 | 804,828원 | HD: C4, C5, P2, P4~P6, F2, F4, F6 / XL: C10, P2, P4~P6, F2, F4, F6 |
-| 카메라, 거리센서, 소리 포함 | 867,541원 | 850,309원 | 위와 같음 |
+| Walking only | 802,711 KRW | 804,828 KRW | HD: C4, C5, P2, P4 to P6, F2, F4, F6 / XL: C10, P2, P4 to P6, F2, F4, F6 |
+| With camera, distance sensor and sound | 867,541 KRW | 850,309 KRW | Same as above |
 
-배송비, 관세, 부가세, 예비 부품, 공구, 롤러 부품은 들어 있지 않다. 프린터(Bambu Lab A1)와 eSUN PLA+는 보유하고 있으므로 비용이 없다.
+Shipping, customs duty, VAT, spare parts, tools and roller parts are not included. We already own the printer (Bambu Lab A1) and eSUN PLA+, so they cost nothing here.
 
-HD-1910 15개 묶음은 $337.89로 $150를 넘어 전체 금액에 세금이 붙는다. 부가세 10%만 붙으면 서보가 약 49만 8천 원, 관세 8%까지 붙으면 약 53만 7천 원이다. 실제 세율은 통관 때 정해진다.
+The HD-1910 15-piece bundle is $337.89, which is over $150, so tax applies to the full amount. With only 10% VAT the servos come to about 498,000 KRW. With 8% customs duty as well, about 537,000 KRW. The actual rate is set at customs clearance.
 
-## 두 서보의 구매 조건
+## Buying conditions for the two servos
 
-국내에서는 두 서보의 값이 거의 같다. XL330은 로보티즈 국내몰에서 26,400원(부가세 포함)이라 15개에 396,000원이고, HD-1910은 세전 약 452,000원이다. 해외 자료의 "XL330이 두세 배 비싸다"는 말은 한국에는 맞지 않는다.
+In Korea the two servos cost almost the same. The XL330 is 26,400 KRW (VAT included) at the ROBOTIS Korean store, so 15 cost 396,000 KRW. The HD-1910 is about 452,000 KRW before tax. The claim in overseas material that "the XL330 is two or three times more expensive" does not hold in Korea.
 
 | | HD-1910-C001 | XL330-M288-T |
 |---|---|---|
-| 정격 전압 | 4~8.4V. NP-F550(최대 8.4V)이 범위 안 | 3.7~6.0V. 원본처럼 배터리에 바로 물리면 정격 초과 |
-| 멈춤 토크 | 12kg·cm (6V), 15kg·cm (7.4V) | 0.60N·m, 약 6.1kg·cm (6V) |
-| 납기 | 해외 배송 | 국내몰 준비기간 40일(휴일 제외) |
-| 함께 살 전장 | UC-01, UBEC, I2C IMU, 분배 PCB. 납땜 많음 | HAT, imu_to_dxl. 납땜 적음 |
+| Rated voltage | 4 to 8.4V. NP-F550 (8.4V max) is within range | 3.7 to 6.0V. Connecting it straight to the battery like the source exceeds the rating |
+| Stall torque | 12kg·cm (6V), 15kg·cm (7.4V) | 0.60N·m, about 6.1kg·cm (6V) |
+| Delivery | Overseas shipping | 40 days to prepare at the Korean store (holidays excluded) |
+| Electronics to buy with it | UC-01, UBEC, I2C IMU, distribution PCB. A lot of soldering | HAT, imu_to_dxl. Little soldering |
 
-**HD-1910을 권한다.** 이유는 가격이 아니라 배터리 전압이 정격 안이라는 점, 토크, 그리고 같은 구성으로 걷는 복제품이 공개되어 있다는 점이다. 두 서보의 출력물은 서로 바꿔 쓸 수 없으므로 출력 전에 정해야 한다.
+**We recommend the HD-1910.** The reason is not price. The battery voltage is within its rating, it has the torque, and a clone that walks with the same setup is public. Printed parts for the two servos are not interchangeable, so you must decide before printing.
 
-## 품목
+## Items
 
-### HD-1910 경로 전용
+### HD-1910 route only
 
-| 번호 | 품목 | 정확한 모델 | 수량(예비) | 단가 | 소계 | 구매처 | 근거 | 주의 |
+| No. | Item | Exact model | Qty (spare) | Unit price (KRW) | Subtotal (KRW) | Where to buy | Basis | Notes |
 |---|---|---|---|---:|---:|---|---|---|
-| A1 | 버스 서보 | Feetech HD-1910-C001 (=HD1910M, TTL, AMP2.0-3P) | 15 (+1) | 30,160 | 452,401 | AliExpress 15개 묶음 item 3256813306677349 ($337.89) | 검색요약 | 형번에 C001 확인. 개당 $6.88~13.80 판매글은 사양이 안 맞는 사례가 있어 제외 |
-| C1 | 서보 버스 보드 | Fashion Star UC-01 (TTL/USB) | 1 | 10,979 | 10,979 | fashionstar.com.hk | 검색요약 | RUC-01($22.40)은 다른 보드. kryakva 링크 주소에는 ruc-01이 들어 있지만 회로도와 문서는 UC-01. 커넥터를 떼고 다시 납땜해야 함 |
-| C2 | 5V 전원 | UBEC 5V/3A, 입력 하한 6V 이하 (예: Hobbywing 3A 2-6S, 5.5-26V) | 1 | 12,037 | 12,037 | Hobbywing 직영, Racedawg RC | 검색요약 | 입력 하한 7V 제품은 배터리가 줄면 보드가 꺼질 수 있음. 출력 점퍼 5V. 43x17x7mm가 머리에 맞는지 미확인 |
-| C3 | IMU | LSM6DSV16X I2C 모듈 (kryakva 사진과 같은 기판) | 1 | 32,857 | 32,857 | SparkFun SEN-21325 가격을 기준가로 사용. 지정 모듈 가격은 미상 | 대체품 가격 | SparkFun은 기본 주소 0x6B이고 구멍 위치가 달라 그대로 안 맞을 수 있음. kryakva는 AD0=GND(0x6A). [kryakva가 적은 AliExpress 링크](https://ali.click/7mflq15). 이름 끝이 V16X인 18x15mm, 구멍 2개짜리 기판. 이것 없이는 걷지 못함 |
-| C4 | 전원 분배 PCB | kryakva power_board (50.0x10.8mm, 2층, 1.6mm, 1oz) | 1 (+4) | 미상 | 미상 | JLCPCB 등에 power_board_gerber.zip으로 주문 | 미상 | 두께 1.6mm 유지 |
-| C5 | PCB 헤더 | CJT A2007WV-3P (AMP 2.0mm 3핀 수직) | 10 | 미상 | 미상 | 타오바오, AliExpress에서 "A2007WV-3P" | 미상 | JST PH, JST EH, 5264와 다른 규격 |
-| C6 | 추가 서보 케이블 | AMP2.0-3P 1:1 배선: 4cm 1, 6cm 3, 10cm 2, 20cm 2, 25cm 1 | 9 (+3) | 399 | 3,592 | BoBo 목록 20cm 케이블 단가를 전체에 적용 | 대체품 가격 | BoBo 링크는 "双头反向"(역방향) 제품. 1-1, 2-2, 3-3인지 도통 시험 필수 |
+| A1 | Bus servo | Feetech HD-1910-C001 (=HD1910M, TTL, AMP2.0-3P) | 15 (+1) | 30,160 | 452,401 | AliExpress 15-piece bundle item 3256813306677349 ($337.89) | search summary | Check that the part number has C001. Listings at $6.88 to 13.80 each are left out because some do not match the specs |
+| C1 | Servo bus board | Fashion Star UC-01 (TTL/USB) | 1 | 10,979 | 10,979 | fashionstar.com.hk | search summary | RUC-01 ($22.40) is a different board. The kryakva link address contains ruc-01, but its schematic and documents say UC-01. The connectors must be removed and resoldered |
+| C2 | 5V supply | UBEC 5V/3A, minimum input 6V or lower (e.g. Hobbywing 3A 2-6S, 5.5-26V) | 1 | 12,037 | 12,037 | Hobbywing direct, Racedawg RC | search summary | With a 7V minimum input, the board may shut off as the battery drains. Set the output jumper to 5V. Not checked whether 43x17x7mm fits in the head |
+| C3 | IMU | LSM6DSV16X I2C module (same board as in the kryakva photo) | 1 | 32,857 | 32,857 | SparkFun SEN-21325 price used as the reference. Price of the specified module is unknown | substitute price | The SparkFun board defaults to address 0x6B and has different hole positions, so it may not fit as is. kryakva uses AD0=GND (0x6A). [AliExpress link given by kryakva](https://ali.click/7mflq15). A board whose name ends in V16X, 18x15mm, with 2 holes. The robot cannot walk without it |
+| C4 | Power distribution PCB | kryakva power_board (50.0x10.8mm, 2 layers, 1.6mm, 1oz) | 1 (+4) | unknown | unknown | Order power_board_gerber.zip from JLCPCB or similar | unknown | Keep the 1.6mm thickness |
+| C5 | PCB header | CJT A2007WV-3P (AMP 2.0mm 3-pin vertical) | 10 | unknown | unknown | Search "A2007WV-3P" on Taobao or AliExpress | unknown | Not the same standard as JST PH, JST EH or 5264 |
+| C6 | Extra servo cables | AMP2.0-3P 1:1 wiring: 4cm 1, 6cm 3, 10cm 2, 20cm 2, 25cm 1 | 9 (+3) | 399 | 3,592 | BoBo list unit price of the 20cm cable applied to all | substitute price | The BoBo link is a "双头反向" (reversed) product. A continuity test for 1-1, 2-2, 3-3 is a must |
 
-### XL330 경로 전용
+### XL330 route only
 
-| 번호 | 품목 | 정확한 모델 | 수량(예비) | 단가 | 소계 | 구매처 | 근거 | 주의 |
+| No. | Item | Exact model | Qty (spare) | Unit price (KRW) | Subtotal (KRW) | Where to buy | Basis | Notes |
 |---|---|---|---|---:|---:|---|---|---|
-| A2 | 버스 서보 | ROBOTIS XL330-M288-T (902-0163-000) | 15 (+1) | 26,400 | 396,000 | robotis.com 국내몰 (VAT 포함, 준비기간 40일·휴일 제외) | 검색요약 | M077-T는 감속비가 다름. HD-1910용 출력 부품과 호환되지 않음 |
-| C7 | HAT | ELEC RPI Robot HAT (Radxa ZERO 3W용, 조립 완료품) | 1 | 60,103 | 60,103 | AliExpress | 검색요약 | $16.85 "HATD1"은 다른 보드일 수 있음 |
-| C8 | 버스 IMU | imu_to_dxl (LSM6DSV16X, Dynamixel 프로토콜, ID 200) | 1 | 30,380 | 30,380 | AliExpress | 검색요약 | Feetech 펌웨어가 아닌 Dynamixel 펌웨어인지 판매자에게 확인 |
-| C9 | 서보 ID 설정기 | ROBOTIS OpenRB-150 (902-0183-000) | 1 | 27,500 | 27,500 | robotis.com 국내몰 (VAT 포함, 준비 1일) | 검색요약 | U2D2가 있으면 불필요 |
-| C10 | 버스 분기 | JST EH 3핀 분기 (다리 2, 머리 1, IMU 1) | 1 | 미상 | 미상 | 미정 | 미상 | HAT의 TTL 포트는 2개. BoBo HUB(69위안)는 XL330 커넥터 호환 미확인 |
+| A2 | Bus servo | ROBOTIS XL330-M288-T (902-0163-000) | 15 (+1) | 26,400 | 396,000 | robotis.com Korean store (VAT included, 40 days to prepare, holidays excluded) | search summary | M077-T has a different gear ratio. Not compatible with the printed parts for the HD-1910 |
+| C7 | HAT | ELEC RPI Robot HAT (for Radxa ZERO 3W, fully assembled) | 1 | 60,103 | 60,103 | AliExpress | search summary | The $16.85 "HATD1" may be a different board |
+| C8 | Bus IMU | imu_to_dxl (LSM6DSV16X, Dynamixel protocol, ID 200) | 1 | 30,380 | 30,380 | AliExpress | search summary | Ask the seller to confirm it has Dynamixel firmware, not Feetech firmware |
+| C9 | Servo ID setter | ROBOTIS OpenRB-150 (902-0183-000) | 1 | 27,500 | 27,500 | robotis.com Korean store (VAT included, 1 day to prepare) | search summary | Not needed if you have a U2D2 |
+| C10 | Bus splitter | JST EH 3-pin splitter (2 legs, 1 head, 1 IMU) | 1 | unknown | unknown | undecided | unknown | The HAT has 2 TTL ports. Not checked whether the BoBo HUB (69 yuan) is compatible with XL330 connectors |
 
-### 두 경로 공통
+### Common to both routes
 
-| 번호 | 품목 | 정확한 모델 | 수량(예비) | 단가 | 소계 | 구매처 | 근거 | 주의 |
+| No. | Item | Exact model | Qty (spare) | Unit price (KRW) | Subtotal (KRW) | Where to buy | Basis | Notes |
 |---|---|---|---|---:|---:|---|---|---|
-| B1 | 메인보드 | Radxa ZERO 3W / RAM 2GB / eMMC 없음 / 40핀 헤더 납땜 | 1 | 92,371 | 92,371 | ALLNET China (검색 당시 품절). 타오바오 기록 299~309위안 | 검색요약 | ZERO 3E(Wi-Fi 없음), 구형 Radxa Zero, eMMC 포함형과 혼동 금지 |
-| B2 | 방열판 | Radxa Heatsink 5519A (AE015A) | 1 | 3,989 | 3,989 | fanhao375 타오바오 기록(방열판 단품가), 모델은 kryakva 지정 | 저장소 기록 | 다른 모양은 고정 클램프와 간섭할 수 있음. [kryakva가 적은 AliExpress 링크](https://ali.click/r7clq14) |
-| B3 | microSD | 32GB 이상, A1/A2, SanDisk 또는 Samsung 정품 | 1 (+1) | 7,982 | 7,982 | BoBo 목록 시세. 국내 구매 권장 | 저장소 기록 | 저가 무명 카드 금지 |
-| P1 | 배터리+충전기 | NP-F550 2개 + 듀얼 충전기 (K&F KF28.0046) | 1 | 44,235 | 44,235 | kentfaith.kr | 검색요약 | NP-F750/F970은 두꺼워 안 들어감. 보호회로 내장과 연속 방전 5A 이상 표시를 확인할 것(이 제품은 미확인). kryakva 지정품은 ZITAY NP-F550C |
-| P2 | 배터리 접점 | **USB 5V로 충전하는** NP-F 충전기 (뜯어서 접점 2개와 태핑 나사 2개를 씀) | 1 | 미상 | 미상 | 카메라 부품점, AliExpress | 미상 | ⚠️ 벽 콘센트에 바로 꽂는 충전기는 뜯지 말 것. 뽑아도 약 300V가 남아 감전 위험. 뜯은 것은 다시 전원에 꽂지 말고 버림. 시판 플레이트(두께 약 8mm)는 몸통에 들어가지 않음 |
-| P3 | 전선 | 실리콘선 16AWG 적/흑 각 50cm, 18AWG 적/흑 각 50cm, 28AWG 여러 색, 듀폰 단자 | 1 | 2,993 | 2,993 | fanhao375 목록 (10+5위안) | 저장소 기록 | 28AWG는 IMU와 작은 센서에만. 전원이나 버스 보드 GND에 쓰지 말 것 |
-| P4 | 5A 퓨즈 | 축형, 느린 것(slow-blow), 32V DC 이상, 차단 용량 50A 이상, 전선 다리 달린 것 | 2 (+2) | 미상 | 미상 | DigiKey, Mouser, 엘레파츠 | 미상 | 주 퓨즈 1개, 머리 1개. 전선 안에 납땜. Littelfuse 473 계열이 비슷하지만 품번과 차단 용량은 확인하지 못함 |
-| P5 | 3A 퓨즈 | P4와 같은 종류, 3A | 5 (+3) | 미상 | 미상 | P4와 같은 곳 | 미상 | 다리 전원선 4개, 머리 서보 1개. 전선 안에 납땜 |
-| P6 | 전선 정리 | 검은 편조 슬리브 6mm 40cm와 3mm 50cm, 검은 케이블 타이 2.5x100mm 20개, 수축 튜브 여러 색 | 1 | 미상 | 미상 | 디바이스마트, AliExpress | 미상 | 목 다발과 다리 선 정리 |
-| P8 | 전원 스위치 | Pololu 2815 Big MOSFET Slide Switch HP (직류 4.5~32V, 약 16A) | 1 | 11,367 | 11,367 | pololu.com 및 유통사 | 검색요약 | 소형 로커 스위치는 교류 정격만 있는 경우가 많아 제외. MP, SP형은 전류가 낮으므로 HP 확인. 꺼도 완전 분리가 아니므로 보관할 때는 배터리도 뺄 것 |
-| M1 | 베어링 16x22x4 | MR2216-2RS (=ET2216, DDA-2216) | 11 (+2) | 581 | 6,388 | BoBo 타오바오 기록. AliExpress는 10개 $29.40 사례 | 저장소 기록 | 폭 4mm 확인 |
-| M2 | 베어링 10x15x3 | 6700 개방형 | 3 (+1) | 194 | 581 | BoBo 타오바오 기록 | 저장소 기록 | 실드형은 폭이 4mm일 수 있으므로 3mm 확인 |
-| M3 | 볼트 | M2 소켓캡 x4 32, x6 87, x8 7, x12 4 / M2.5x6 4 / 접시 M2x6 2, M2.5x6 2 / 태핑 M2.3x4 4, x6 2 | 1 | 5,348 | 5,348 | fanhao375 목록 600개 세트 가격 | 저장소 기록 | 세트에 M2x6이 87개 이상인지, M2.3 태핑이 있는지 확인. 수량은 HD 기준 |
-| M4 | 인서트 너트 | M2x4 외경3.0 11개(본체 9 + 발 2), M2x3 외경3.2 9개 | 1 | 4,390 | 4,390 | fanhao375 목록 400개 세트 가격 | 저장소 기록 | 외경 확인. 수량은 HD 기준. 롤러를 하면 M2x4가 2개 더 필요 |
-| M5 | 발 고정 부품 | M2x6 접시머리 볼트 (발마다 1개. M3의 접시 M2x6 2개와 같은 것) | 0 (+4) | 0 | 0 | M3에 포함. 예비만 추가 | M3에 포함 | 발끝에서 신발을 고정하는 나사. print/README.md 기준. 자주 풀고 조이므로 예비를 둘 것 |
-| F1 | EVA 폼 | 2mm, 30x50cm, 경도 38도(Shore C) 이상 | 2 | 1,100 | 2,200 | 옥션 A564543663 (배송비 3,000원 별도) | 검색요약 | 판매글에 경도 표기가 없으면 문의. 말랑한 공예용 스펀지보다 단단한 것 |
-| F2 | 탈착 양면테이프 | 3M 9425 (강접착면은 EVA 쪽) | 1 | 미상 | 미상 | 국내 테이프 판매점, 오픈마켓. 폭 19mm 또는 25mm | 미상 | EVA와 PLA+ 조합 자료는 못 찾음. 자투리로 먼저 시험. 9425HT는 다른 제품 |
-| F3 | PLA+ 흰색이나 아이보리 | eSUN PLA+ 약 190g (서포트 포함) | 1 | 0 | 0 | 보유 | 보유 | 몸통, 다리, 머리 위. 한 색으로 모두 뽑으면 약 290g |
-| F4 | PLA+ 주황 | eSUN PLA+ 약 105g (서포트 포함) | 1 | 미상 | 미상 | eSUN 판매처 | 미상 | 발목, 발, 머리 아래, 부리, 눈 테. 색을 신경 쓰지 않으면 불필요 |
-| F6 | TPU 90A | 1.75mm, 약 16g (서포트 포함) | 1 | 미상 | 미상 | Bambu Lab, eSUN 등 | 미상 | 밑창 2개. 85A는 A1용 설정이 없으니 피할 것. 바깥 스풀에서 바로 넣음 |
-| F5 | 폼 양면테이프 | 두께 1mm 안팎 | 1 | 0 | 0 | 문구점 | 가격 뺌 | 스위치와 UBEC 고정 |
-| G1 | 게임패드 | **Sony DualSense (PS5) 일반형** | 1 | 109,000 | 109,000 | [PlayShop](https://playshop.co.kr/product/ps5-%EB%93%80%EC%96%BC%EC%84%BC%EC%8A%A4-%EB%AC%B4%EC%84%A0-%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC-%ED%99%94%EC%9D%B4%ED%8A%B8/19/) 등 국내 판매처 | 검색요약 | 보통 8~11만 원대. 걷기 직전에 사도 됨. DualSense Edge는 확인하지 않음. 고른 이유는 [gamepad.md](gamepad.md) |
+| B1 | Main board | Radxa ZERO 3W / RAM 2GB / no eMMC / 40-pin header soldered | 1 | 92,371 | 92,371 | ALLNET China (out of stock when searched). Taobao record 299 to 309 yuan | search summary | Do not confuse with ZERO 3E (no Wi-Fi), the older Radxa Zero, or versions with eMMC |
+| B2 | Heatsink | Radxa Heatsink 5519A (AE015A) | 1 | 3,989 | 3,989 | fanhao375 Taobao record (price of the heatsink alone), model specified by kryakva | repository record | Other shapes may collide with the clamp. [AliExpress link given by kryakva](https://ali.click/r7clq14) |
+| B3 | microSD | 32GB or more, A1/A2, genuine SanDisk or Samsung | 1 (+1) | 7,982 | 7,982 | Going price in the BoBo list. Buying in Korea is recommended | repository record | Do not use cheap no-name cards |
+| P1 | Battery + charger | 2 NP-F550 + dual charger (K&F KF28.0046) | 1 | 44,235 | 44,235 | kentfaith.kr | search summary | NP-F750/F970 are too thick to fit. Check for a built-in protection circuit and a marking of 5A or more continuous discharge (not confirmed for this product). kryakva specifies the ZITAY NP-F550C |
+| P2 | Battery contacts | NP-F charger **that charges from USB 5V** (taken apart for its 2 contacts and 2 self-tapping screws) | 1 | unknown | unknown | Camera parts shops, AliExpress | unknown | ⚠️ Do not open a charger that plugs directly into a wall outlet. About 300V remains even after unplugging, with a risk of electric shock. Never plug an opened charger back into power; throw it away. Off-the-shelf plates (about 8mm thick) do not fit in the body |
+| P3 | Wire | Silicone wire 16AWG red/black 50cm each, 18AWG red/black 50cm each, 28AWG in several colors, Dupont terminals | 1 | 2,993 | 2,993 | fanhao375 list (10+5 yuan) | repository record | 28AWG only for the IMU and small sensors. Do not use it for power or for the bus board GND |
+| P4 | 5A fuse | Axial, slow-blow, 32V DC or more, breaking capacity 50A or more, with wire leads | 2 (+2) | unknown | unknown | DigiKey, Mouser, Eleparts | unknown | 1 main fuse, 1 for the head. Solder in line with the wire. The Littelfuse 473 series is similar, but we could not confirm the part number or breaking capacity |
+| P5 | 3A fuse | Same type as P4, 3A | 5 (+3) | unknown | unknown | Same places as P4 | unknown | 4 for the leg power wires, 1 for the head servos. Solder in line with the wire |
+| P6 | Wire tidying | Black braided sleeve 6mm 40cm and 3mm 50cm, 20 black cable ties 2.5x100mm, heat-shrink tubing in several colors | 1 | unknown | unknown | Devicemart, AliExpress | unknown | For tidying the neck bundle and leg wires |
+| P8 | Power switch | Pololu 2815 Big MOSFET Slide Switch HP (4.5 to 32V DC, about 16A) | 1 | 11,367 | 11,367 | pololu.com and distributors | search summary | Small rocker switches are left out because many have only an AC rating. The MP and SP versions have lower current ratings, so check for HP. Off is not a full disconnect, so also remove the battery for storage |
+| M1 | Bearing 16x22x4 | MR2216-2RS (=ET2216, DDA-2216) | 11 (+2) | 581 | 6,388 | BoBo Taobao record. One AliExpress example is 10 for $29.40 | repository record | Check the 4mm width |
+| M2 | Bearing 10x15x3 | 6700 open type | 3 (+1) | 194 | 581 | BoBo Taobao record | repository record | Shielded ones may be 4mm wide, so check for 3mm |
+| M3 | Bolts | M2 socket head x4 32, x6 87, x8 7, x12 4 / M2.5x6 4 / countersunk M2x6 2, M2.5x6 2 / self-tapping M2.3x4 4, x6 2 | 1 | 5,348 | 5,348 | fanhao375 list price of a 600-piece set | repository record | Check that the set has at least 87 M2x6 and includes M2.3 self-tapping screws. Quantities are for HD |
+| M4 | Insert nuts | M2x4 OD 3.0 11 pcs (body 9 + feet 2), M2x3 OD 3.2 9 pcs | 1 | 4,390 | 4,390 | fanhao375 list price of a 400-piece set | repository record | Check the outer diameter. Quantities are for HD. Rollers need 2 more M2x4 |
+| M5 | Foot fastener | M2x6 countersunk bolt (1 per foot. Same as the 2 countersunk M2x6 in M3) | 0 (+4) | 0 | 0 | Included in M3. Only spares added | included in M3 | The screw that holds the foot at the toe. Based on print/README.md. Keep spares, because it is loosened and tightened often |
+| F1 | EVA foam | 2mm, 30x50cm, hardness 38 (Shore C) or higher | 2 | 1,100 | 2,200 | Auction A564543663 (shipping 3,000 KRW extra) | search summary | Ask if the listing does not state the hardness. Pick something firmer than soft craft sponge |
+| F2 | Removable double-sided tape | 3M 9425 (strong side toward the foam) | 1 | unknown | unknown | Korean tape shops, online marketplaces. 19mm or 25mm wide | unknown | For the beak foam and spacer and the battery corner foam. We found no data on the EVA and PLA+ combination. Test on scraps first. 9425HT is a different product |
+| F3 | PLA+ white or ivory | eSUN PLA+ about 190g (supports included) | 1 | 0 | 0 | already owned | already owned | Body, legs, head top. About 290g if you print everything in one color |
+| F4 | PLA+ orange | eSUN PLA+ about 105g (supports included) | 1 | unknown | unknown | eSUN sellers | unknown | Ankles, feet, head bottom, beak, eye rim. Not needed if you do not care about color |
+| F6 | TPU 90A | 1.75mm, about 16g (supports included) | 1 | unknown | unknown | Bambu Lab, eSUN and others | unknown | 2 soles. Avoid 85A because it has no A1 profile. Feed directly from the external spool |
+| F5 | Double-sided foam tape | About 1mm thick | 1 | 0 | 0 | Stationery shop | price left out | For fixing the switch and UBEC |
+| G1 | Gamepad | **Sony DualSense (PS5) standard version** | 1 | 109,000 | 109,000 | [PlayShop](https://playshop.co.kr/product/ps5-%EB%93%80%EC%96%BC%EC%84%BC%EC%8A%A4-%EB%AC%B4%EC%84%A0-%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC-%ED%99%94%EC%9D%B4%ED%8A%B8/19/) and other Korean sellers | search summary | Usually in the 80,000 to 110,000 KRW range. You can buy it just before the walking stage. We did not check the DualSense Edge. For why we chose it, see [gamepad.md](gamepad.md) |
 
-### 옵션 (걷는 데는 불필요)
+### Optional (not needed to walk)
 
-| 번호 | 품목 | 정확한 모델 | 수량(예비) | 단가 | 소계 | 구매처 | 근거 | 주의 |
+| No. | Item | Exact model | Qty (spare) | Unit price (KRW) | Subtotal (KRW) | Where to buy | Basis | Notes |
 |---|---|---|---|---:|---:|---|---|---|
-| O1 | 카메라 | Radxa Camera 8M 219 (IMX219) | 1 | 21,409 | 21,409 | 해외 판매처 검색가 (판매처 재확인) | 검색요약 | 일반 IMX219는 15핀이라 22핀 변환 케이블이 필요할 수 있음. [kryakva가 적은 AliExpress 링크](https://ali.click/xiclq13) |
-| O2 | ToF 거리센서 | VL53L8CX 모듈 | 1 | 23,458 | 23,458 | AliExpress | 검색요약 | VL53L7CX와 옵션을 섞어 파는 글 주의. 3.3V만 공급. [kryakva가 적은 AliExpress 링크](https://ali.click/yqdlq1u) |
-| O3 | 앰프 (HD만) | MAX98357A I2S 모듈 | 1 | 10,780 | 10,780 | 디바이스마트 DFR0954 (VAT 포함) | 검색요약 | DFR0954는 구멍 위치가 다를 수 있음 |
-| O4 | 마이크 (HD만) | ICS-43434 원형 모듈 14mm | 1 | 8,569 | 8,569 | AliExpress | 검색요약 | 칩 단품이 아닌 원형 모듈 |
-| O5 | 스피커 | 3525 케이스형 4옴 3W | 1 | 615 | 615 | BoBo 목록 | 저장소 기록 | 35x25mm 확인 |
+| O1 | Camera | Radxa Camera 8M 219 (IMX219) | 1 | 21,409 | 21,409 | Search price from an overseas seller (recheck the seller) | search summary | Generic IMX219 cameras have 15 pins, so you may need a 22-pin adapter cable. [AliExpress link given by kryakva](https://ali.click/xiclq13) |
+| O2 | ToF distance sensor | VL53L8CX module | 1 | 23,458 | 23,458 | AliExpress | search summary | Beware of listings that mix it with the VL53L7CX as options. Supply 3.3V only. [AliExpress link given by kryakva](https://ali.click/yqdlq1u) |
+| O3 | Amp (HD only) | MAX98357A I2S module | 1 | 10,780 | 10,780 | Devicemart DFR0954 (VAT included) | search summary | The DFR0954 may have different hole positions |
+| O4 | Microphone (HD only) | ICS-43434 round module 14mm | 1 | 8,569 | 8,569 | AliExpress | search summary | The round module, not the bare chip |
+| O5 | Speaker | 3525 cased type 4 ohm 3W | 1 | 615 | 615 | BoBo list | repository record | Check for 35x25mm |
 
-### 나중에: 롤러 (합계에 넣지 않음)
+### Later: rollers (not in the totals)
 
-| 번호 | 품목 | 정확한 모델 | 수량(예비) | 단가 | 소계 | 구매처 | 근거 | 주의 |
+| No. | Item | Exact model | Qty (spare) | Unit price (KRW) | Subtotal (KRW) | Where to buy | Basis | Notes |
 |---|---|---|---|---:|---:|---|---|---|
-| L1 | 롤러 베어링 | MR126ZZ 6x12x4 | 8 (+1) | 미상 | 미상 | AliExpress, 국내 베어링몰 | 미상 | 바퀴 4개에 2개씩. fanhao375판은 6x12x3 4개라 다름 |
-| L2 | 바퀴 축 볼트 | M2.5x14 소켓캡 | 4 (+2) | 미상 | 미상 | 국내 볼트몰 | 미상 | kryakva parts.md 기준 |
-| L3 | 발가락 인서트 | M2x4 외경3.0 | 2 | 미상 | 미상 | M4 세트에서 사용 | 미상 | kryakva parts.md 기준 |
-| L4 | 타이어 | 고무 O링 JIS P22.4 (굵기 3.5mm, NBR) | 4 (+2) | 미상 | 미상 | 국내 O링 판매점 | 미상 | PLA+ 휠 홈에 끼움. 계산상 바깥지름 30.0mm로 원본 타이어와 같음. 실물 미확인 |
+| L1 | Roller bearing | MR126ZZ 6x12x4 | 8 (+1) | unknown | unknown | AliExpress, Korean bearing shops | unknown | 2 for each of the 4 wheels. The fanhao375 version differs: 4 of 6x12x3 |
+| L2 | Wheel axle bolt | M2.5x14 socket head | 4 (+2) | unknown | unknown | Korean bolt shops | unknown | Based on kryakva parts.md |
+| L3 | Toe insert | M2x4 OD 3.0 | 2 | unknown | unknown | Use from the M4 set | unknown | Based on kryakva parts.md |
+| L4 | Tire | Rubber O-ring JIS P22.4 (3.5mm thick, NBR) | 4 (+2) | unknown | unknown | Korean O-ring shops | unknown | Fits in the groove of the PLA+ wheel. Calculated outer diameter is 30.0mm, same as the source tire. Not checked on hardware |
 
-## 발바닥 폼 (EVA 신발을 쓸 때만)
+## Sole foam (only if you use the EVA shoes)
 
-기본 밑창은 TPU다. EVA 폼은 부리 안쪽과 배터리 모서리에도 쓴다.
+The default sole is TPU. EVA foam is also used inside the beak and on the battery corners.
 
-- 폼은 한 발에 약 40 x 54mm다. 30 x 50cm 한 장에서 약 60조각, 양발 30번분이 나온다. 두 장이면 부리 안쪽 패드와 연습용까지 넉넉하다.
-- 테이프는 떼어 낼 수 있는 3M 9425를 권한다. 강접착면을 EVA에, 재박리면을 신발에 붙이면 폼을 갈 때 끈끈이가 신발에 덜 남는다. 3M 자료상 용도에 플라스틱과 폼이 들어 있지만 EVA와 PLA+ 조합을 시험한 자료는 찾지 못했다.
-- 걷다가 밀리면 3M 300LSE(9495LE)로 바꾼다. 잘 안 붙는 플라스틱용이라 더 강한 대신 떼기 어렵다. 신발을 분리할 수 있으니 신발째 새로 출력하는 방법도 있다.
-- 용제형 접촉 본드는 피한다. MEK가 PLA를 심하게 녹인다는 사용자 보고가 있고, 떼어 낼 수도 없다.
-- 잔여물은 이소프로필알코올로 안 보이는 곳부터 시험하며 닦는다. 아세톤은 쓰지 않는다.
+- The foam is about 40 x 54mm per foot. One 30 x 50cm sheet gives about 60 pieces, enough for 30 sets of both feet. Two sheets are plenty, including the pads inside the beak and some for practice.
+- For tape we recommend the removable 3M 9425. With the strong side on the EVA and the removable side on the shoe, less residue stays on the shoe when you change the foam. 3M's data lists plastics and foam among its uses, but we found no test data for the EVA and PLA+ combination.
+- If it slips while walking, switch to 3M 300LSE (9495LE). It is made for plastics that are hard to bond, so it is stronger but harder to remove. The shoe comes off, so you can also just print a new shoe.
+- Avoid solvent-based contact cement. There are user reports that MEK badly dissolves PLA, and you cannot remove it either.
+- Clean off residue with isopropyl alcohol, testing on a hidden spot first. Do not use acetone.
 
-## 출력 재료
+## Print material
 
-- **PLA+**: 롤러를 뺀 부품의 고체 부피가 약 218cm³이고, 속까지 꽉 채워도 약 270g이다. 서포트와 실패분을 더해 350g을 남겨 두면 된다. 새 신발 부품의 무게는 원본 밑창 부피로 대신 계산했다.
-- **PETG 예외 한 곳**: 메인보드를 누르는 `zero clamp`(약 2g)는 원본이 열 때문에 ASA로 지정한 부품이다. 닫힌 머리 안에서 PLA+는 보드 열로 물러질 수 있으니 PETG가 있으면 처음부터 PETG로 뽑는다. 없으면 PLA+로 끼우고 자주 확인한다.
-- 노즐은 0.4mm, 판은 텍스처 PEI면 된다. 둘 다 원본 출력 파일의 설정과 같다.
+- **PLA+**: the solid volume of the parts without rollers is about 218cm³, or about 270g even when filled completely. Set aside 350g to cover supports and failed prints. For the weight of the new shoe parts we used the volume of the source sole instead.
+- **One exception for PETG**: `zero clamp` (about 2g), which presses on the main board, is a part the source specifies in ASA because of heat. Inside the closed head, PLA+ may soften from the heat of the board, so if you have PETG, print it in PETG from the start. If not, fit it in PLA+ and check it often.
+- A 0.4mm nozzle and a textured PEI plate are fine. Both match the settings in the source print files.
 
-## 공구
+## Tools
 
-| 공구 | 용도 |
+| Tool | Use |
 |---|---|
-| 온도 조절 인두, 0.8mm 이하 실납, 플럭스 | UC-01 커넥터 교체, PCB, 전선 |
-| 인서트용 인두 팁 M2 | 열압입 너트. 일반 팁으로 누르면 기울어진다 |
-| 납 흡입기 또는 솔더윅 | UC-01의 기존 커넥터 제거 |
-| 멀티미터 | 극성, 도통, 5V 확인. 없으면 시작하지 않는 편이 낫다 |
-| 전류 제한이 되는 7.4V 전원 | 서보 번호 설정과 첫 통전 |
-| 육각 드라이버 1.5mm, 2.0mm | M2, M2.5 볼트 |
-| 니퍼, 와이어 스트리퍼, 핀셋, 수축튜브 | 배선 |
-| microSD 리더기, USB-C 데이터 케이블 | 이미지 굽기, UC-01 연결 |
-| 중강도 나사 고정제 | 금속끼리 만나는 나사만. PLA에 닿지 않게 한다 |
+| Temperature-controlled soldering iron, solder 0.8mm or thinner, flux | Replacing the UC-01 connectors, PCB, wires |
+| M2 iron tip for inserts | Heat-set nuts. Pressing with a normal tip makes them tilt |
+| Solder sucker or solder wick | Removing the original UC-01 connectors |
+| Multimeter | Checking polarity, continuity and 5V. Without one, it is better not to start |
+| 7.4V power supply with current limiting | Setting servo IDs and the first power-on |
+| Hex drivers 1.5mm, 2.0mm | M2, M2.5 bolts |
+| Flush cutters, wire stripper, tweezers, heat-shrink tubing | Wiring |
+| microSD reader, USB-C data cable | Writing the image, connecting the UC-01 |
+| Medium-strength threadlocker | Only for metal-to-metal screws. Keep it off the PLA |
 
-## 배터리 주의
+## Battery cautions
 
-- NP-F550은 리튬이온 2셀(완충 8.4V)이다. 접점끼리 닿으면 큰 전류가 흐르므로 배선 중에는 배터리를 빼 둔다.
-- 7.4V는 서보와 UBEC 입력에만 넣는다. 메인보드의 5V 핀이나 USB-C에 넣으면 보드가 망가진다.
-- UBEC로 보드를 켠 상태에서 USB-C로 다른 5V를 함께 넣지 않는다.
-- 처음에는 서보를 빼고 UBEC 출력이 5V인지 잰 뒤 보드를 연결한다.
-- 충전은 배터리를 빼서 전용 충전기로, 사람이 있을 때 한다. 부풀거나 뜨거운 배터리는 버린다.
-- 참고한 kryakva에는 퓨즈와 전원 스위치가 없다. 그래서 P4, P5, P8을 추가했다. 정격을 정한 근거와 연결 순서는 [wiring.md 1절](wiring.md)에 있고, 아직 실물로 시험하지 않았다.
-- 배터리는 국내에서 사는 편이 낫다. 해외 직구 배터리의 KC 인증 면제는 설명이 엇갈리고 항공 운송이 거절되기도 한다.
+- The NP-F550 is a 2-cell lithium-ion battery (8.4V when full). A large current flows if the contacts touch each other, so keep the battery out while wiring.
+- Feed 7.4V only to the servos and the UBEC input. If you put it on the main board's 5V pin or USB-C, the board will be destroyed.
+- Do not feed another 5V through USB-C while the board is powered by the UBEC.
+- The first time, leave the servos disconnected, measure that the UBEC output is 5V, then connect the board.
+- To charge, take the battery out and use its dedicated charger while someone is present. Discard any battery that is swollen or hot.
+- The kryakva design we referred to has no fuses or power switch. That is why we added P4, P5 and P8. The reasons for the ratings and the connection order are in [wiring.md section 1](wiring.md), and this has not been tested on hardware yet.
+- It is better to buy the battery in Korea. Explanations of the KC certification exemption for batteries bought directly from overseas conflict, and air shipping is sometimes refused.
 
-## 주문 순서
+## Order of purchase
 
-1. 메인보드. 품절이 가장 잦으므로 재고부터 잡는다.
-2. 서보 1개와 UC-01. 통신과 치수를 확인한 뒤 나머지를 산다. 묶음가가 필요하면 처음부터 15개를 산다.
-3. 베어링과 볼트, 인서트. 출력 공차를 맞추는 데 먼저 필요하다.
-4. 나머지 전장과 PCB.
-5. 카메라, 거리센서, 소리는 걷고 난 뒤에 산다.
+1. Main board. It goes out of stock most often, so secure one first.
+2. One servo and the UC-01. Check communication and dimensions, then buy the rest. If you need the bundle price, buy 15 from the start.
+3. Bearings, bolts and inserts. You need them first to set the print tolerances.
+4. The remaining electronics and PCBs.
+5. Buy the camera, distance sensor and sound parts after the robot walks.
 
-$150 이하 주문은 관세와 부가세가 면제된다. 같은 날 도착한 여러 주문을 합쳐 과세하는지는 자료가 엇갈리므로 관세청에서 확인한다.
+Orders of $150 or less are exempt from customs duty and VAT. Sources conflict on whether several orders arriving on the same day are taxed together, so check with the Korea Customs Service.
 
-## 출처
+## Sources
 
-수량과 배선: [kryakva](https://github.com/axsystemshq/kryakva), [microduck-replica](https://github.com/fanhao375/microduck-replica), [MicroDuck-BoBoRedesign](https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign). HD-1910 제원은 kryakva에 들어 있는 Feetech 규격서(2026-09-07)다.
+Quantities and wiring: [kryakva](https://github.com/axsystemshq/kryakva), [microduck-replica](https://github.com/fanhao375/microduck-replica), [MicroDuck-BoBoRedesign](https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign). HD-1910 specs come from the Feetech specification (2026-09-07) included in kryakva.
 
-가격: [로보티즈 XL330](https://www.robotis.com/shop/item.php?it_id=902-0163-000), [로보티즈 OpenRB-150](https://www.robotis.com/shop/item.php?it_id=902-0183-000), [HD-1910 15개 묶음](https://www.aliexpress.us/item/3256813306677349.html), [ALLNET ZERO 3W](https://shop.allnetchina.cn/products/copy-of-radxa-zero-3w), [UC-01](https://fashionstar.com.hk/store/product/robot-accessories-ttl-usb-converter-uc-01/), [Hobbywing UBEC](https://www.hobbywingdirect.com/collections/vendors/products/ubec-3a-2-6s-lipo-input), [SparkFun LSM6DSV16X](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-lsm6dsv16x-qwiic.html), [K&F NP-F550](https://www.kentfaith.kr/KF28.0046_kf-concept-2%ED%8C%A9-np-f550-%EB%B0%B0%ED%84%B0%EB%A6%AC-%EB%B0%8F-%EC%B6%A9%EC%A0%84%EA%B8%B0-%EC%84%B8%ED%8A%B8%EB%8A%94-sony-np-f550-f570-f750-f), [다나와 충전기](https://prod.danawa.com/info/?pcode=20755955), [디바이스마트 앰프](https://www.devicemart.co.kr/goods/view?no=14624344), [EVA 폼](https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=A564543663), [환율](https://view.asiae.co.kr/article/2026122315334885756).
+Prices: [ROBOTIS XL330](https://www.robotis.com/shop/item.php?it_id=902-0163-000), [ROBOTIS OpenRB-150](https://www.robotis.com/shop/item.php?it_id=902-0183-000), [HD-1910 15-piece bundle](https://www.aliexpress.us/item/3256813306677349.html), [ALLNET ZERO 3W](https://shop.allnetchina.cn/products/copy-of-radxa-zero-3w), [UC-01](https://fashionstar.com.hk/store/product/robot-accessories-ttl-usb-converter-uc-01/), [Hobbywing UBEC](https://www.hobbywingdirect.com/collections/vendors/products/ubec-3a-2-6s-lipo-input), [SparkFun LSM6DSV16X](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-lsm6dsv16x-qwiic.html), [K&F NP-F550](https://www.kentfaith.kr/KF28.0046_kf-concept-2%ED%8C%A9-np-f550-%EB%B0%B0%ED%84%B0%EB%A6%AC-%EB%B0%8F-%EC%B6%A9%EC%A0%84%EA%B8%B0-%EC%84%B8%ED%8A%B8%EB%8A%94-sony-np-f550-f570-f750-f), [Danawa charger](https://prod.danawa.com/info/?pcode=20755955), [Devicemart amp](https://www.devicemart.co.kr/goods/view?no=14624344), [EVA foam](https://itempage3.auction.co.kr/DetailView.aspx?ItemNo=A564543663), [exchange rates](https://view.asiae.co.kr/article/2026122315334885756).
 
-접착: [3M 9425](https://www.3m.com/3M/en_US/p/dc/v000176289/), [3M 9495LE](https://www.3m.com/3M/en_US/p/dc/v000176395/), [PLA 접착 토론](https://forum.bambulab.com/t/there-aint-no-glue-for-pla/77339).
+Adhesives: [3M 9425](https://www.3m.com/3M/en_US/p/dc/v000176289/), [3M 9495LE](https://www.3m.com/3M/en_US/p/dc/v000176395/), [PLA gluing discussion](https://forum.bambulab.com/t/there-aint-no-glue-for-pla/77339).

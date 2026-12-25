@@ -1,27 +1,29 @@
-# EVA 신발 (선택, 실물 미검증)
+**English** | [한국어](README.ko.md)
 
-TPU 밑창 대신 쓰는 신발입니다. 발목 결합부가 같아서 나사 하나로 [기본 발](../README.md#발과-밑창)과 바꿔 답니다. `eva-shoe_A1_eSUN-PLAplus.3mf`에 신발 2켤레와 조인트 시험편이 들어 있습니다(약 61 g, 2시간 20분). 바닥 모양은 kryakva의 것이라 Pollen과 최대 2 mm 다릅니다.
+# EVA shoe (optional, not tested on hardware)
 
-발과 밑창을 **한 부품으로 합친 것이 신발**입니다. 원본이 이미 가지고 있던 발목 조인트를 그대로 써서, 별도 조인트를 새로 만들지 않았습니다. 나중에 롤러도 같은 자리에 끼웁니다.
+A shoe used instead of the TPU sole. It has the same ankle joint, so it swaps with the [standard foot](../README.md#feet-and-soles) using one screw. `eva-shoe_A1_eSUN-PLAplus.3mf` contains 2 pairs of shoes and a joint test piece (about 61 g, 2 h 20 min). The bottom shape is kryakva's, so it differs from Pollen's by up to 2 mm.
 
-- **고정 방식:** 뒤꿈치 홈이 발목 쐐기에 걸리고, 앞은 M2×6 접시머리 나사 1개로 위에서 고정합니다. 좌우와 비틀림은 홈과 둥근 받침이, 빠지는 힘은 쐐기와 나사가 받도록 되어 있습니다. 얇은 스냅 갈고리는 없고, 나사 머리는 발등 쪽이라 폼에 닿지 않습니다.
-- **준비:** 신발마다 발끝 구멍에 M2×4×Ø3 열삽입 인서트 1개를 면과 같은 높이로 박습니다. 예비까지 4짝이면 4개입니다.
-- **벗기기:** 전원을 끄고 → 발끝 나사를 풀고 → 앞을 5~10° 내려 → 뒤꿈치를 쐐기에서 뺍니다. 발목과 서보는 건드리지 않습니다.
-- **신기기:** 뒤꿈치를 걸고 → 앞을 올려 맞추고 → 나사를 조입니다. PLA+이므로 머리가 닿은 뒤 살짝만 더 조이세요.
+The **shoe is the foot and sole combined into one part**. It uses the ankle joint the source already had, so we did not create a separate joint. The rollers later fit in the same place.
 
-## EVA 폼 2 mm 붙이기와 갈기
-1. [`foam-template/eva_2mm_template_A4.pdf`](../foam-template/eva_2mm_template_A4.pdf)를 **배율 100 %**로 인쇄하고, 100 mm 막대를 자로 재어 확인합니다.
-2. 폼을 L, R(예비 포함), B1, B2로 자릅니다.
-3. 접착면에는 0.2 mm 정도의 층 계단이 남습니다. 가볍게 사포질하고 알코올로 닦은 뒤 **얇은 양면테이프**로 붙이고, 둥근 모서리를 따라 눌러 줍니다. 테이프는 뗄 수 있어 교체가 쉽습니다.
-4. 갈 때는 신발을 벗겨 폼을 떼고, 남은 접착제를 닦고 새 폼을 붙입니다. 예비 신발에 미리 붙여 두면 나사 하나로 바꿉니다.
+- **How it is fixed:** The groove in the heel hooks onto the ankle wedge, and the front is fixed from above with one M2×6 countersunk screw. The groove and round seat are meant to take side-to-side and twisting loads, and the wedge and screw are meant to take pull-off loads. There are no thin snap hooks, and the screw head is on the instep side, so it does not touch the foam.
+- **Preparation:** Set one M2×4×Ø3 heat-set insert into the toe hole of each shoe, flush with the surface. For 4 shoes including spares, you need 4.
+- **Taking it off:** Turn the power off → remove the toe screw → lower the front by 5-10° → pull the heel off the wedge. Leave the ankle and servo alone.
+- **Putting it on:** Hook the heel → raise the front into place → tighten the screw. This is PLA+, so once the head touches, tighten only slightly more.
 
-## 치수
-| 항목 | 값 |
+## Attaching and replacing the 2 mm EVA foam
+1. Print [`foam-template/eva_2mm_template_A4.pdf`](../foam-template/eva_2mm_template_A4.pdf) at **100 % scale** and check the 100 mm bar with a ruler.
+2. Cut the foam into L, R (including spares), B1 and B2.
+3. The bonding surface has layer steps of about 0.2 mm. Sand it lightly, wipe it with alcohol, attach the foam with **thin double-sided tape**, and press along the rounded edges. The tape can be peeled off, so replacement is easy.
+4. To replace the foam, take the shoe off, peel off the foam, clean off the remaining adhesive and attach new foam. If you attach foam to the spare shoes in advance, you can swap with one screw.
+
+## Dimensions
+| Item | Value |
 |---|---|
-| 원본 TPU 밑창 바닥 두께 (실측) | 2.00 mm |
-| 신발 바닥과 원래 지면 사이, 폼 자리 (5곳 계산) | 2.00 mm |
-| 발목에서 지면까지 높이 변화 | 0.0 mm (폼이 눌리는 양과 테이프 두께 제외) |
-| 발목과의 겹침, 신는 경로 0~10° | 원본 발과 같음 |
-| 무게 (신발만, 서포트 제외) | 약 11.7 g. 원본은 발 13.5 g에 밑창 약 7.5 g |
+| Bottom thickness of the source TPU sole (measured) | 2.00 mm |
+| Space for the foam between the shoe bottom and the original ground plane (calculated at 5 points) | 2.00 mm |
+| Change in height from ankle to ground | 0.0 mm (not counting foam compression and tape thickness) |
+| Overlap with the ankle, along the fitting path 0-10° | Same as the source foot |
+| Weight (shoe only, without supports) | About 11.7 g. The source is 13.5 g for the foot plus about 7.5 g for the sole |
 
-발 한쪽이 약 9 g 가벼워집니다. 폼의 마찰과 눌림도 TPU와 달라서, **원본 보행 정책이 그대로 잘 걷는지는 실물로 확인해야 합니다.** 미끄러지거나 불안정하면 폼 재질을 바꾸거나, 신발의 내부채움을 올려 무게를 원래에 가깝게 맞춰 보세요.
+Each foot becomes about 9 g lighter. The foam's friction and compression also differ from TPU, so **you must check on real hardware whether the source walking policy still walks well.** If the robot slips or is unstable, try a different foam material, or raise the shoe's infill to bring the weight closer to the original.

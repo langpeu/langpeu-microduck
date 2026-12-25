@@ -1,36 +1,38 @@
-# 게임패드 고르기
+**English** | [한국어](gamepad.ko.md)
 
-**이 로봇은 DualSense(PS5) 일반형을 씁니다.** 걷기 단계 전에는 필요 없으니 맨 나중에 사도 됩니다. 연결 방법과 버튼은 [software-setup.md 7절](software-setup.md#7-게임패드)에 있습니다.
+# Choosing a gamepad
 
-아래는 프로그램 코드와 문서를 읽고 정리한 것이며, 실제 로봇으로 시험하지 않았습니다.
+**This robot uses a standard DualSense (PS5).** You do not need it until the walking stage, so it can be the last thing you buy. Pairing and buttons are in [software-setup.md, section 7](software-setup.md#7-gamepad).
 
-## 왜 DualSense인가
+What follows comes from reading the program code and documents. It has not been tested on a real robot.
 
-kryakva의 `padd`는 **컨트롤러의 움직임 센서 신호가 0.25초 멈추면** 끊긴 것으로 봅니다(`padd.service`의 `--silent-after-ms 250`). DualSense는 가만히 두어도 이 신호를 계속 보냅니다. 움직임 센서가 없는 컨트롤러는 블루투스가 연결 끊김을 알릴 때까지 기다려야 하고, 그동안 **로봇이 마지막 명령대로 계속 걸을 수 있습니다.** 몇 초인지는 확인하지 못했습니다.
+## Why the DualSense
 
-이 기능은 kryakva가 추가한 것으로(수정 P25), Pollen 원본의 `padd`에는 없습니다.
+kryakva's `padd` treats the controller as lost **when its motion sensor signal stops for 0.25 seconds** (`--silent-after-ms 250` in `padd.service`). A DualSense keeps sending this signal even when nobody touches it. With a controller that has no motion sensor, the robot has to wait until Bluetooth reports the lost connection, and until then **it may keep walking on the last command.** We could not confirm how many seconds that takes.
 
-| 끊긴 뒤 | 움직임 센서가 잡히는 컨트롤러 | 그렇지 않은 컨트롤러 |
+kryakva added this feature (change P25). Pollen's original `padd` does not have it.
+
+| After the link drops | Controller whose motion sensor is detected | Any other controller |
 |---|---|---|
-| 끊김을 앎 | 약 0.25초 | 블루투스가 알릴 때 (시간 미확인) |
-| 걷기 멈춤 | 신호가 멈추고 1초 안 | 알아챈 뒤 약 0.5초 |
-| 토크 풀림 (서 있으면 넘어짐) | 신호가 멈추고 약 2초 | 알아챈 뒤 약 2초 |
+| Loss noticed | After about 0.25 seconds | When Bluetooth reports it (time not confirmed) |
+| Walking stops | Within 1 second of the signal stopping | About 0.5 seconds after it is noticed |
+| Torque off (a standing robot falls) | About 2 seconds after the signal stops | About 2 seconds after it is noticed |
 
-## 종류별 정리
+## By type
 
-| 컨트롤러 | 판단 |
+| Controller | Verdict |
 |---|---|
-| **DualSense** | **추천.** kryakva 작성자가 이 로봇을 조종한 제품이고 연결 스크립트가 있음 |
-| 상표 없는 스위치형 (블루투스 이름 `Pro Controller`, 6축 자이로) | kryakva 부품표에 있음. Pollen 문서에 따르면 움직임 센서 신호를 계속 보냄. 우리 보드의 커널에서 바로 잡히는지는 미확인 |
-| 블루투스 Xbox Wireless Controller | 지원 목록에 있고 버튼도 같음. 움직임 센서가 없어 끊김을 늦게 앎. 블루투스가 없는 초기 Xbox One용과 Xbox 360용은 안 됨 |
-| 8BitDo, 스위치 모드가 있는 모델 | 될 가능성이 있음. 시험 기록을 찾지 못함 |
-| 8BitDo, 2.4G와 블루투스(안드로이드용)만 있는 모델 | 권하지 않음. 블루투스 연결 여부가 미확인이고 움직임 센서 신호를 기대하기 어려움 |
-| **2.4G USB 동글 연결** | **쓰지 않음.** 컨트롤러가 끊겨도 동글이 꽂혀 있어 끊긴 것을 모를 위험이 있음 |
+| **DualSense** | **Recommended.** The author of kryakva drove this robot with it, and there is a pairing script |
+| Unbranded Switch-style pad (Bluetooth name `Pro Controller`, 6-axis gyro) | Listed in kryakva's parts list. Pollen's documents say it streams its motion sensor all the time. Not confirmed whether our board's kernel detects it out of the box |
+| Bluetooth Xbox Wireless Controller | On the supported list, with the same buttons. It has no motion sensor, so a lost link is noticed late. Early Xbox One and Xbox 360 controllers without Bluetooth do not work |
+| 8BitDo with a Switch mode | May work. We found no test record |
+| 8BitDo with only 2.4G and Bluetooth (for Android) | Not recommended. Its Bluetooth connection is not confirmed, and a motion sensor signal is unlikely |
+| **2.4G USB dongle** | **Do not use.** The dongle stays plugged in when the controller drops out, so the loss may go unnoticed |
 
-중고를 산다면 스틱 쏠림이 없는지 확인하세요. 쏠림이 있으면 가만히 두어도 걸을 수 있습니다.
+If you buy a used controller, check it for stick drift. With drift, the robot may walk while you are not touching the sticks.
 
-Xbox와 스위치형의 연결 방법은 아직 이 저장소에 정리하지 않았습니다. Pollen 문서의 `robotctl pad pair`는 `configd`를 거치는 명령인데, 우리가 쓰는 설치 묶음에는 `configd`가 없습니다.
+This repository does not yet explain how to pair Xbox and Switch-style pads. Pollen's documents use `robotctl pad pair`, which goes through `configd`, and the install bundle we use does not include `configd`.
 
-## 첫 보행 전에 확인
+## Check before the first walk
 
-어떤 컨트롤러든 로봇을 **줄에 매단 채** 걷게 하고 컨트롤러를 꺼 봅니다. 몇 초 만에 멈추고 토크가 풀리는지 잽니다. 가운데 단추(PS, Xbox, 홈)도 눌러 정지하는지 봅니다. 듣지 않으면 배터리를 빼는 것이 마지막 정지 방법입니다.
+Whatever controller you use, let the robot walk while it **hangs from a string**, then switch the controller off. Time how long it takes to stop and to turn the torque off. Also press the middle button (PS, Xbox or Home) and check that the robot stops. If nothing responds, pulling the battery is the last way to stop it.

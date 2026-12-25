@@ -1,134 +1,136 @@
-# 서보 선정: XL330으로 충분한가?
+**English** | [한국어](servo-selection.ko.md)
 
-**결론: HD-1910-C001 15개를 권합니다.** XL330-M288-T도 평지 보행은 됩니다. 다만 순간 최대 토크가 스톨 한계에 닿아 여유가 거의 없습니다. STS3215나 XL430처럼 더 큰 서보로 올릴 이유는 이 크기에서는 없습니다.
+# Choosing a servo: is the XL330 enough?
+
+**Conclusion: we recommend 15 × HD-1910-C001.** The XL330-M288-T can also walk on flat ground, but its momentary peak torque reaches the stall limit, so there is almost no margin. At this size there is no reason to go up to a bigger servo such as the STS3215 or XL430.
 
 | | XL330-M288-T | **HD-1910-C001** | STS3215 | XL430-W250-T |
 |---|---|---|---|---|
-| 무게 | 18 g | **21 g** | 55 g | 57.2 g |
-| 정격 입력 전압 | 3.7~6.0 V | **4~8.4 V** | 7.4 V급 | 6.5~12 V |
-| NP-F550(2S, 최대 8.4 V) 직결 | 정격 초과 | **정격 안** | 가능 | 가능하나 토크 부족 |
-| 스톨 토크 (7.4 V) | 0.74 N·m (외삽) | **1.47 N·m** | 1.91 N·m | 0.82 N·m (외삽) |
-| 정격 토크 (7.4 V) | 제조사 미공개 | **0.363 N·m** | 0.49 N·m | 미공개 |
-| 로봇 무게 | 821 g | **874 g** | 1,384 g | 1,417 g |
-| 깊은 스쿼트, 스톨 대비 | 18 % | **10 %** | 12 % | 28 % |
-| 보행 순간 최대, 스톨 대비 | **97 %** | **46 %** | 계산 안 함 | 계산 안 함 |
+| Weight | 18 g | **21 g** | 55 g | 57.2 g |
+| Rated input voltage | 3.7 to 6.0 V | **4 to 8.4 V** | 7.4 V class | 6.5 to 12 V |
+| Direct connection to NP-F550 (2S, max 8.4 V) | Over the rating | **Within the rating** | Possible | Possible, but not enough torque |
+| Stall torque (7.4 V) | 0.74 N·m (extrapolated) | **1.47 N·m** | 1.91 N·m | 0.82 N·m (extrapolated) |
+| Rated torque (7.4 V) | Not published by the manufacturer | **0.363 N·m** | 0.49 N·m | Not published |
+| Robot weight | 821 g | **874 g** | 1,384 g | 1,417 g |
+| Deep squat, relative to stall | 18 % | **10 %** | 12 % | 28 % |
+| Walking momentary peak, relative to stall | **97 %** | **46 %** | Not calculated | Not calculated |
 
-## 숫자의 출처
+## Where the numbers come from
 
-- **직접 계산**: 아래의 모든 관절 토크. MuJoCo 시뮬레이션 값이며 실물 측정이 아닙니다.
-- **제조사 자료**: XL330과 XL430은 ROBOTIS e-manual, HD-1910은 Feetech 규격서(2026-09-07, 스톨 ±10 %).
-- **외삽**: XL330과 XL430의 7.4 V 스톨 토크. 제조사가 보증하는 값이 아니라 전압에 비례시킨 값입니다.
-- **판매처 표기**: STS3215의 토크와 무게. 정격 토크는 5와 6.5 kg·cm로 판매처마다 달라 낮은 값을 썼습니다.
+- **Our own calculation**: all joint torques below. They are MuJoCo simulation values, not measurements on hardware.
+- **Manufacturer data**: the ROBOTIS e-manual for the XL330 and XL430, and the Feetech specification sheet for the HD-1910 (2026-09-07, stall ±10 %).
+- **Extrapolated**: the 7.4 V stall torque of the XL330 and XL430. The manufacturer does not guarantee these values. They are scaled in proportion to voltage.
+- **Seller listings**: the torque and weight of the STS3215. Sellers give different rated torques, 5 and 6.5 kg·cm, so we used the lower value.
 
-## 1. 서 있기와 스쿼트
+## 1. Standing and squatting
 
-무릎이 가장 큰 토크를 받습니다. 단위는 N·m이고 한쪽 다리 기준입니다. 무릎 각도는 다리를 완전히 편 상태가 0도입니다.
+The knee takes the largest torque. Units are N·m, for one leg. A knee angle of 0 degrees means the leg is fully straight.
 
-| 로봇 | 기본 자세(58도) | 무릎 88도 | 관절 범위 안 최대 | +100 g 최대 | +200 g 최대 |
+| Robot | Default pose (58 degrees) | Knee at 88 degrees | Maximum within joint range | +100 g maximum | +200 g maximum |
 |---|---|---|---|---|---|
 | XL330 | 0.077 | 0.105 | 0.130 | 0.148 | 0.166 |
 | **HD-1910** | 0.087 | 0.117 | 0.146 | 0.164 | 0.183 |
-| STS3215 무게 | 0.136 | 0.183 | 0.226 | 0.244 | 0.263 |
-| XL430 무게 | 0.139 | 0.188 | 0.231 | 0.249 | 0.268 |
+| STS3215 weight | 0.136 | 0.183 | 0.226 | 0.244 | 0.263 |
+| XL430 weight | 0.139 | 0.188 | 0.231 | 0.249 | 0.268 |
 
-앞의 두 열은 무게중심이 발 한가운데 있을 때이고, 최대값에는 발 길이의 35~65 % 지점까지 옮긴 경우를 포함했습니다. HD-1910의 최대값은 정격 토크의 40 %, +200 g에서는 50 %입니다.
+The first two columns are with the center of mass over the middle of the foot. The maximum values also include cases where it is moved to points at 35 to 65 % of the foot length. The HD-1910 maximum is 40 % of rated torque, and 50 % with +200 g.
 
-**무거운 서보는 자기 무게에 힘을 씁니다.** STS3215는 스톨 토크가 30 % 크지만 로봇이 58 % 무거워집니다. 그래서 스쿼트 부담 비율(12 %)이 HD-1910(10 %)보다 낫지 않습니다. 이 비교에는 무게만 넣었습니다. 실제로는 부피가 커서 로봇도 커져야 하므로 더 불리합니다.
+**A heavy servo spends its strength on its own weight.** The STS3215 has 30 % more stall torque, but the robot becomes 58 % heavier. So its squat load ratio (12 %) is no better than that of the HD-1910 (10 %). This comparison includes weight only. In reality the servo is also bulkier, so the robot would have to grow too, which makes it even worse.
 
-## 2. 한 발로 서기
+## 2. Standing on one leg
 
-토크가 아니라 구조가 한계입니다. 발목에 좌우 축이 없고 엉덩이 좌우 각도가 ±22도라서, 최대한 기울여도 무게중심이 발 가장자리에서 2~4 mm밖에 안으로 들어오지 못합니다. 그 한계 자세에서 필요한 최소 토크는 HD-1910이 0.056 N·m, XL330이 0.060 N·m입니다. 토크가 가장 작은 자세를 찾은 값이므로 실제로는 더 큽니다. **센 서보를 사도 한 발 정지는 쉬워지지 않습니다.**
+The limit is the structure, not torque. The ankle has no side-to-side axis and the hip side-to-side angle is ±22 degrees, so even at full lean the center of mass gets only 2 to 4 mm inside the edge of the foot. The minimum torque needed in that limit pose is 0.056 N·m for the HD-1910 and 0.060 N·m for the XL330. These are values for the pose with the least torque, so the real values are higher. **Buying a stronger servo does not make it easier to stand still on one leg.**
 
-## 3. 걷기
+## 3. Walking
 
-**HD-1910 보행은 기준 데이터와 대조했습니다.** kryakva가 공개한 정책과 500틱 기준 트레이스를 썼습니다.
+**We compared the HD-1910 walk with reference data.** We used the policy published by kryakva and its 500-tick reference trace.
 
-| 대조 항목 | 결과 |
+| Item compared | Result |
 |---|---|
-| 정책 출력 | 오차 0 |
-| 목표각 필터 | 오차 5×10⁻⁸ rad |
-| 관절 움직임과 추종오차 (전진) | 1~15 % 차이 |
-| 관절 움직임과 추종오차 (회전) | 대체로 7 % 이내, 발목만 15~20 % |
-| 보행 주파수 | 1.84 → 1.97 Hz (전진) |
+| Policy output | Error 0 |
+| Target angle filter | Error 5×10⁻⁸ rad |
+| Joint motion and tracking error (forward) | 1 to 15 % difference |
+| Joint motion and tracking error (turning) | Mostly within 7 %, only the ankle 15 to 20 % |
+| Walking frequency | 1.84 → 1.97 Hz (forward) |
 
-기준 트레이스 자체도 시뮬레이션 기록으로 보입니다. **XL330 보행은 대조할 트레이스가 없어 신뢰도가 더 낮습니다.** exploreli의 정책과 학습 설정을 그대로 썼습니다.
+The reference trace itself also appears to be a simulation recording. **There is no trace to compare the XL330 walk with, so it is less reliable.** We used exploreli's policy and training settings as they are.
 
-정지, 전진 0.3과 0.4 m/s, 회전 0.5 rad/s를 조건마다 5번씩 돌렸고 넘어진 경우는 없습니다. 표는 다리 관절 중 가장 나쁜 값입니다.
+We ran standing still, forward at 0.3 and 0.4 m/s, and turning at 0.5 rad/s, 5 times per condition, and the robot never fell. The table shows the worst value among the leg joints.
 
-| 서보, 전압 | 하중 | RMS | 상위 1 % | 순간 최대 | 상위 1 %, 스톨 대비 | 최대, 스톨 대비 | RMS, 정격 대비 |
+| Servo, voltage | Load | RMS | Top 1 % | Momentary peak | Top 1 %, relative to stall | Peak, relative to stall | RMS, relative to rated |
 |---|---|---|---|---|---|---|---|
 | XL330, 5.0 V | 0 | 0.145 | 0.474 | 0.596 | 91 % | 115 % | - |
 | XL330, 6.0 V | 0 | 0.156 | 0.516 | 0.643 | 86 % | 107 % | - |
-| XL330, 7.4 V (정격 초과) | 0 | 0.168 | 0.548 | 0.718 | 74 % | 97 % | - |
-| XL330, 7.4 V (정격 초과) | +200 g | 0.201 | 0.652 | 0.771 | 88 % | 104 % | - |
+| XL330, 7.4 V (over the rating) | 0 | 0.168 | 0.548 | 0.718 | 74 % | 97 % | - |
+| XL330, 7.4 V (over the rating) | +200 g | 0.201 | 0.652 | 0.771 | 88 % | 104 % | - |
 | HD-1910, 6.0 V | 0 | 0.152 | 0.420 | 0.603 | 36 % | 51 % | 52 % |
 | **HD-1910, 7.4 V** | 0 | 0.152 | 0.496 | 0.682 | **34 %** | **46 %** | **42 %** |
 | **HD-1910, 7.4 V** | +100 g | 0.162 | 0.489 | 0.706 | 33 % | 48 % | 45 % |
 | **HD-1910, 7.4 V** | +200 g | 0.172 | 0.505 | 0.714 | 34 % | 49 % | 47 % |
 
-- 100 %를 넘는 값은 규격서보다 시뮬레이션 모터 모델의 스톨 토크가 크고(5 V에서 0.69 대 0.52 N·m), 바닥이 관절을 되밀 때 기어 마찰이 더해지기 때문입니다. 그 구간은 여유가 없다는 뜻으로 읽으면 됩니다.
-- XL330은 5 V에서도 넘어지지 않았지만 느려졌습니다. 0.4 m/s 명령에서 7.4 V는 0.32, 5 V는 0.24 m/s입니다.
-- HD-1910의 최대값은 엉덩이 좌우, XL330은 발목에서 나옵니다. 정책과 제어 강성이 달라 두 서보의 토크 차이를 서보만의 차이로 볼 수는 없습니다.
-- 새 XL330은 주의하세요. Pollen 학습 코드는 V4 펌웨어의 금속 기어 버전이 위치 제어에서 공급 전류를 1 A로 제한한다고 적고 있습니다. 그 모델 값으로 계산하면 7.4 V에서도 모터 토크가 약 0.6 N·m에서 멈춥니다.
+- Values above 100 % appear because the simulated motor model has a higher stall torque than the specification sheet (0.69 versus 0.52 N·m at 5 V), and because gear friction is added when the floor pushes back on a joint. Read those cases as having no margin.
+- The XL330 did not fall at 5 V either, but it got slower. With a 0.4 m/s command it reached 0.32 m/s at 7.4 V and 0.24 m/s at 5 V.
+- The HD-1910 maximum comes from the hip side-to-side joint, and the XL330 maximum from the ankle. The policies and control stiffness differ, so you cannot put the torque difference down to the servos alone.
+- Be careful with new XL330s. Pollen's training code notes that the metal-gear version with V4 firmware limits supply current to 1 A in position control. Calculated with those model values, motor torque stops at about 0.6 N·m even at 7.4 V.
 
-## 4. 2 mm EVA 폼 발바닥
+## 4. 2 mm EVA foam soles
 
-> 기본 밑창은 TPU로 바뀌었습니다. 아래는 [EVA 신발](../print/eva-shoe/README.md)을 쓸 때의 계산입니다.
+> The default sole has changed to TPU. The calculation below is for using the [EVA shoe](../print/eva-shoe/README.md).
 
-HD-1910 보행 정책을 7.4 V에서 조건마다 8번씩 돌렸습니다. 학습 때 발바닥 마찰계수는 **0.7~1.3**으로 무작위화했고, 발바닥 두께 오차는 별도로 무작위화한 항목을 찾지 못했습니다.
+We ran the HD-1910 walking policy at 7.4 V, 8 times per condition. In training, the sole friction coefficient was randomized over **0.7 to 1.3**. We did not find any separate randomization of sole thickness error.
 
-**마찰계수가 0.4 이상이면 걷습니다.** 넘어진 경우는 0.2에서도 없었지만 0.3부터 회전이 무너집니다.
+**It walks if the friction coefficient is 0.4 or higher.** It never fell, even at 0.2, but turning breaks down at 0.3 and below.
 
-| 마찰계수 | 전진 (명령 0.3 m/s) | 회전 (명령 0.5 rad/s) | 전진 중 좌우 쏠림 | 발목 RMS (0.4 m/s) |
+| Friction coefficient | Forward (command 0.3 m/s) | Turning (command 0.5 rad/s) | Sideways drift while going forward | Ankle RMS (0.4 m/s) |
 |---|---|---|---|---|
 | 0.2 | 0.137 | 0.06 | -0.05 rad/s | 0.230 |
 | 0.3 | 0.169 | 0.29 | -0.05 | 0.198 |
 | 0.4 | 0.184 | 0.47 | **-0.25** | 0.155 |
 | 0.5 | 0.185 | 0.48 | -0.18 | 0.152 |
 | 0.6 | 0.186 | 0.48 | -0.15 | 0.152 |
-| 0.7~1.3 (학습 범위) | 0.188~0.190 | 0.46~0.48 | -0.13~-0.09 | 0.151 |
+| 0.7 to 1.3 (training range) | 0.188 to 0.190 | 0.46 to 0.48 | -0.13 to -0.09 | 0.151 |
 | 1.6 | 0.189 | 0.45 | -0.11 | 0.150 |
 
-- **EVA의 마찰계수는 가정입니다.** 바닥재별로 믿을 만한 측정값을 찾지 못했습니다. 검색에서 나온 값은 시험 조건이 없는 [포럼 글](https://biomch-l.isbweb.org/forum/biomch-l-forums/biomch-l-1988-2010/11786-summary-of-foam-coefficient-of-friction)의 0.63뿐이고, 기포율에 따라 달라진다는 [연구](https://www.researchgate.net/publication/332404433_Friction_control_of_a_resin_foamrubber_laminated_block_material)가 있습니다. TPU는 1.0을 넘는다는 [측정 연구](https://www.researchgate.net/publication/360794510_The_Effect_of_Footwear_Outsole_Material_on_Slip_Resistance_on_Dry_and_Contaminated_Surfaces_with_Geometrically_Controlled_Outsoles)가 있습니다. 셋 다 검색 요약으로만 확인했고 원문은 읽지 못했습니다.
-- 0.63이 맞다면 학습 범위(0.7)보다 조금 낮습니다. 걷기는 하지만 약간 더 쏠릴 수 있습니다. 먼지가 묻으면 더 낮아집니다.
-- **집에서 재는 법**: 완성한 발에 EVA를 붙이고 실제 바닥재 위에 올려 바닥재를 기울입니다. 미끄러지기 시작하는 각도가 **35도 이상이면 0.7 이상**, 22도이면 0.4입니다. 22도보다 일찍 미끄러지면 얇은 고무 시트로 바꾸세요.
+- **The friction coefficient of EVA is an assumption.** We did not find reliable measurements for each floor material. The only value our search turned up is 0.63, from a [forum post](https://biomch-l.isbweb.org/forum/biomch-l-forums/biomch-l-1988-2010/11786-summary-of-foam-coefficient-of-friction) that gives no test conditions, and there is a [study](https://www.researchgate.net/publication/332404433_Friction_control_of_a_resin_foamrubber_laminated_block_material) saying it depends on the foam's void ratio. For TPU, there is a [measurement study](https://www.researchgate.net/publication/360794510_The_Effect_of_Footwear_Outsole_Material_on_Slip_Resistance_on_Dry_and_Contaminated_Surfaces_with_Geometrically_Controlled_Outsoles) reporting more than 1.0. We checked all three only through search summaries and could not read the originals.
+- If 0.63 is right, it is slightly below the training range (0.7). The robot will walk but may drift a little more. Dust lowers it further.
+- **How to measure at home**: glue EVA to a finished foot, place it on the actual floor material, and tilt the floor material. If the angle where it starts to slip is **35 degrees or more, the coefficient is 0.7 or more**. At 22 degrees it is 0.4. If it slips before 22 degrees, change to a thin rubber sheet.
 
-**높이 오차 ±2 mm는 문제가 되지 않았습니다.**
+**A height error of ±2 mm was not a problem.**
 
-| 발바닥 두께 오차 | 전진 (명령 0.3 m/s) | 회전 (명령 0.5 rad/s) | 변화 |
+| Sole thickness error | Forward (command 0.3 m/s) | Turning (command 0.5 rad/s) | Change |
 |---|---|---|---|
-| 양발 모두 ±1, ±2 mm | 0.190 | 0.46~0.47 | 없음 |
-| 왼발만 ±1 mm | 0.187~0.192 | 0.46~0.48 | 서 있을 때 엉덩이 좌우 부하가 0.050에서 최대 0.072 N·m로 증가 |
-| 왼발만 ±2 mm | 0.183~0.191 | 0.46~0.48 | 같은 부하가 최대 0.077 N·m로 증가 |
+| Both feet ±1, ±2 mm | 0.190 | 0.46 to 0.47 | None |
+| Left foot only ±1 mm | 0.187 to 0.192 | 0.46 to 0.48 | Hip side-to-side load while standing rises from 0.050 to at most 0.072 N·m |
+| Left foot only ±2 mm | 0.183 to 0.191 | 0.46 to 0.48 | The same load rises to at most 0.077 N·m |
 
-좌우 두께가 다르면 서 있을 때 한쪽 엉덩이가 더 힘을 쓰므로, 양발에 같은 시트를 잘라 붙이세요. 이 해석은 단단한 발바닥이 전제입니다. EVA가 눌리고 옆으로 밀리는 효과, 시간이 지나며 얇아지는 효과, 접착이 떨어지는 문제는 들어 있지 않습니다.
+If the left and right thicknesses differ, one hip works harder while standing, so cut the soles for both feet from the same sheet. This analysis assumes a rigid sole. It does not include the EVA compressing and shearing sideways, getting thinner over time, or the glue coming off.
 
-## 5. 선택 기준
+## 5. Selection criteria
 
-1. 보행 중 상위 1 % 토크가 스톨 토크의 60 % 이하인가?
-2. RMS가 정격 토크의 60 % 이하인가? 정격이 공개되지 않은 서보는 스톨의 20 % 이하인가?
-3. 배터리 전압이 서보 정격 안에 있는가?
+1. Is the top 1 % torque while walking 60 % of stall torque or less?
+2. Is the RMS 60 % of rated torque or less? For servos with no published rating, is it 20 % of stall or less?
+3. Is the battery voltage within the servo's rating?
 
-| | 1번 | 2번 | 3번 |
+| | No. 1 | No. 2 | No. 3 |
 |---|---|---|---|
-| XL330, 7.4 V | 불합격 (74 %) | 불합격 (23 %) | 불합격 |
-| **HD-1910, 7.4 V** | 합격 (34 %) | 합격 (42 %) | 합격 |
-| **HD-1910, +200 g** | 합격 (34 %) | 합격 (47 %) | 합격 |
+| XL330, 7.4 V | Fail (74 %) | Fail (23 %) | Fail |
+| **HD-1910, 7.4 V** | Pass (34 %) | Pass (42 %) | Pass |
+| **HD-1910, +200 g** | Pass (34 %) | Pass (47 %) | Pass |
 
-60 %와 20 %는 발열과 시뮬레이션 오차를 감안해 제가 정한 경험적 기준이며 제조사 기준이 아닙니다.
+The 60 % and 20 % limits are rules of thumb we chose to allow for heating and simulation error. They are not manufacturer limits.
 
-- **새로 산다면**: HD-1910-C001. 하중을 200 g까지 더해도 바꿀 필요가 없습니다.
-- **XL330을 이미 갖고 있다면**: 그대로 써도 걷습니다. 추가 하중은 피하고, 7.4 V 직결은 정격 초과임을 감수해야 합니다.
-- **하중이 200 g을 넘는다면**: 이 해석 범위 밖이므로 다시 계산해야 합니다.
-- **1 kg 이상을 싣거나 키 40 cm급으로 키운다면**: STS3215급이 맞지만 다른 로봇을 설계하는 일입니다.
+- **If you are buying new**: HD-1910-C001. You do not need to change it even with up to 200 g of added load.
+- **If you already have XL330s**: they will walk as they are. Avoid extra load, and accept that a direct 7.4 V connection is over the rating.
+- **If the load is over 200 g**: it is outside the range of this analysis, so you must calculate again.
+- **If you want to carry 1 kg or more, or scale up to around 40 cm tall**: the STS3215 class is the right one, but that means designing a different robot.
 
-서보와 출력 부품, 보행 정책은 한 묶음입니다. XL330용 부품이나 정책을 HD-1910에 그대로 쓸 수 없습니다.
+The servos, printed parts and walking policy are one set. You cannot use parts or policies made for the XL330 on the HD-1910 as they are.
 
-## 6. 이 해석에 없는 것
+## 6. What this analysis does not include
 
-- **넘어짐과 일어서기.** 넘어질 때의 충격은 걷기보다 클 수 있고 기어 파손의 주된 원인이 될 수 있습니다.
-- 서보 온도, 배터리 전압 강하, 경사와 턱, 부리 서보의 부하.
-- 출력 부품의 휨과 조립 유격. HD-1910의 기어 유격 0.5도는 넣었습니다.
-- STS3215와 XL430의 보행. 맞는 정책이 없어 정적 자세만 비교했습니다.
+- **Falling and standing up.** The impact of a fall can be larger than walking loads and can be the main cause of gear damage.
+- Servo temperature, battery voltage drop, slopes and steps, and the load on the beak servo.
+- Flex of the printed parts and assembly play. The 0.5 degree gear backlash of the HD-1910 is included.
+- Walking with the STS3215 and XL430. There is no matching policy, so we compared static poses only.
 
-재현 방법은 [analysis/README.md](../analysis/README.md), 전체 수치는 `analysis/results/`에 있습니다.
+To reproduce the results, see [analysis/README.md](../analysis/README.md). The full numbers are in `analysis/results/`.

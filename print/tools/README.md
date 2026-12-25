@@ -1,10 +1,12 @@
-# 재생성 스크립트
+**English** | [한국어](README.ko.md)
 
-원본: https://github.com/axsystemshq/kryakva (커밋 `a355eb6`). 필요: `pip install numpy scipy trimesh manifold3d shapely networkx cadquery-ocp cairosvg`
+# Regeneration scripts
 
-1. `export_from_3mf.py microduck-p2s-0.4.3mf OUT/` : 원본 3MF에서 부품별 STL을 출력 방향 그대로 추출 (전체 35종 52개)
-2. `verify.py microduck-p2s-0.4.3mf OUT/ assembly.step assembly_rollers.step` : 거울상/수량/형상을 STEP과 대조
-3. `make_no_tpu_parts.py ASM/ OUT/ print/` : EVA 신발, 부리 받침, O링 휠, 시험편, 재단 도면 생성 (ASM = STEP에서 조립 좌표로 뽑은 메시, 파일 이름은 스크립트 머리말 참고)
-4. `build_a1_3mf.py APPIMAGE_FOLDER print/ WORK/` : Bambu Studio 명령줄로 A1 프로젝트 생성과 슬라이스 확인
+Source: https://github.com/axsystemshq/kryakva (commit `a355eb6`). Requires: `pip install numpy scipy trimesh manifold3d shapely networkx cadquery-ocp cairosvg`
 
-`make_pollen_feet.py MICRODUCK_RL/ KRYAKVA/ print/` : Pollen의 바깥면과 kryakva의 발목 결합부로 발과 TPU 밑창을 만듭니다. `mujoco`가 더 필요합니다. EVA 신발과 시험편은 `print/eva-shoe/`에 둡니다.
+1. `export_from_3mf.py microduck-p2s-0.4.3mf OUT/` : extracts an STL for each part from the source 3MF, keeping the print orientation (35 types, 52 pieces in total)
+2. `verify.py microduck-p2s-0.4.3mf OUT/ assembly.step assembly_rollers.step` : checks mirroring, quantities and shapes against the STEP files
+3. `make_no_tpu_parts.py ASM/ OUT/ print/` : generates the EVA shoes, beak spacer, O-ring wheels, test pieces and cutting template (ASM = meshes extracted from the STEP in assembly coordinates; see the header of the script for file names)
+4. `build_a1_3mf.py APPIMAGE_FOLDER print/ WORK/` : generates the A1 projects with the Bambu Studio command line and checks slicing
+
+`make_pollen_feet.py MICRODUCK_RL/ KRYAKVA/ print/` : makes the feet and TPU soles from Pollen's outer surface and kryakva's ankle joint. It also needs `mujoco`. Put the EVA shoes and test pieces in `print/eva-shoe/`.

@@ -1,282 +1,286 @@
-# 배선
+**English** | [한국어](wiring.ko.md)
 
-대상 구성: **Feetech HD-1910-C001 15개 + Radxa Zero 3W + NP-F550 배터리**
+# Wiring
 
-이 문서는 [axsystemshq/kryakva](https://github.com/axsystemshq/kryakva) 커밋 `a355eb63`의 배선을 한국어로 정리하고, [fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica) 커밋 `48d4c290`의 실패 기록에서 주의점을 더한 것입니다. **우리가 실물로 배선하거나 전원을 넣어 본 것은 아닙니다.** 핀 표가 원본과 다르면 원본 그림을 따르세요.
+Target setup: **15 Feetech HD-1910-C001 servos + Radxa Zero 3W + NP-F550 battery**
 
-| 이 문서의 내용 | 원본 파일 |
+This document sets out the wiring of [axsystemshq/kryakva](https://github.com/axsystemshq/kryakva) commit `a355eb63`, with cautions added from the failure log of [fanhao375/microduck-replica](https://github.com/fanhao375/microduck-replica) commit `48d4c290`. **We have not wired this up or powered it on with real hardware.** If a pin table here differs from the source, follow the source drawing.
+
+| Content of this document | Source file |
 |---|---|
-| 핀 표, 모듈 점퍼 | kryakva `hardware/wiring.md`, `hardware/wiring.png` |
-| 케이블 13종 | kryakva `hardware/cables.md` |
-| 전원 분배 기판 | kryakva `hardware/power_board/README.md` (사본: [software/kryakva/power_board](../software/kryakva/power_board/README.md)) |
-| 서보 ID | kryakva `hardware/servo_setup.md` |
-| 서보 전기 사양 | kryakva `docs/datasheets/feetech_hd1910/HD-1910-C001串型规格书-20260907.pdf` 2~3쪽 |
-| 주의점 | fanhao375 `踩坑记录.md` |
-| **퓨즈와 전원 스위치 (1절)** | **원본에 없음. 우리가 추가한 설계이며 시험하지 않음** |
+| Pin tables, module jumpers | kryakva `hardware/wiring.md`, `hardware/wiring.png` |
+| 13 cable types | kryakva `hardware/cables.md` |
+| Power distribution board | kryakva `hardware/power_board/README.md` (copy: [software/kryakva/power_board](../software/kryakva/power_board/README.md)) |
+| Servo IDs | kryakva `hardware/servo_setup.md` |
+| Servo electrical specs | kryakva `docs/datasheets/feetech_hd1910/HD-1910-C001串型规格书-20260907.pdf` pages 2-3 |
+| Cautions | fanhao375 `踩坑记录.md` |
+| **Fuses and power switch (section 1)** | **Not in the source. This is our own added design and it has not been tested** |
 
-## 1. 전원 경로와 보호
+## 1. Power path and protection
 
 ```
-배터리 + 접점 ─[주 퓨즈 5 A, 접점에 바로 납땜]─ 16 AWG ─ 스위치 VIN / VOUT ─ 기판 BAT+
-배터리 − 접점 ─ 16 AWG ─ 스위치 GND ─ 기판 BAT−
+Battery + contact ─[main fuse 5 A, soldered directly to the contact]─ 16 AWG ─ switch VIN / VOUT ─ power board BAT+
+Battery − contact ─ 16 AWG ─ switch GND ─ power board BAT−
 
-기판 BAT+ ─ 16 AWG ┬─[3 A]─ 20번 V   (왼다리 시작)
-                   ├─[3 A]─ 24번 V   (왼다리 끝)
-                   ├─[3 A]─ 10번 V   (오른다리 시작)
-                   └─[3 A]─ 14번 V   (오른다리 끝)
-기판 BAT+ ─[5 A]─ 18 AWG ─ UC-01 나사 단자 + ┬─ UBEC 5 V / 3 A → Zero 3W 4번(+5 V), 6번(−)
-                                              └─[3 A]─ 34번 V (머리 서보 5개)
-기판 BAT− ─ 16 AWG ─ 다리 검은 선 4가닥 (20, 24, 10, 14번 GND)
-기판 BAT− ─ 18 AWG ─ UC-01 나사 단자 −
+Power board BAT+ ─ 16 AWG ┬─[3 A]─ V of servo 20   (start of left leg)
+                          ├─[3 A]─ V of servo 24   (end of left leg)
+                          ├─[3 A]─ V of servo 10   (start of right leg)
+                          └─[3 A]─ V of servo 14   (end of right leg)
+Power board BAT+ ─[5 A]─ 18 AWG ─ UC-01 screw terminal + ┬─ UBEC 5 V / 3 A → Zero 3W pin 4 (+5 V), pin 6 (−)
+                                                         └─[3 A]─ V of servo 34 (5 head servos)
+Power board BAT− ─ 16 AWG ─ 4 black leg wires (GND of servos 20, 24, 10, 14)
+Power board BAT− ─ 18 AWG ─ UC-01 screw terminal −
 
-신호: 기판 L → 20번, 기판 R → 10번 (신호선만)
-      기판 UC-01 자리 → UC-01 포트 2 (신호와 GND만)
-      UC-01 포트 1 → 34번 (신호와 GND, V는 위의 3 A 퓨즈에서)
+Signal: power board L → servo 20, power board R → servo 10 (signal wire only)
+        power board UC-01 connector → UC-01 port 2 (signal and GND only)
+        UC-01 port 1 → servo 34 (signal and GND; V comes from the 3 A fuse above)
 ```
 
-퓨즈는 모두 전선 안에 납땜하고 수축 튜브로 덮습니다. 플라스틱 상자나 받침은 더하지 않습니다. 순서와 그림은 [모델의 Build it 탭](https://claude.ai/artifact/Forkqp4T4eXre1vq9BRNTT)에 있습니다.
+Solder every fuse in line with its wire and cover it with heat-shrink tubing. Do not add plastic boxes or holders. The order and pictures are in the [Build it tab of the model](https://claude.ai/artifact/Forkqp4T4eXre1vq9BRNTT).
 
-- **다리 선 4개는 기판 쪽 플러그에서 V선과 GND선을 모두 뺍니다.** 빨강은 퓨즈에, 검정은 네 가닥을 모아 BAT−에 납땜합니다. GND를 작은 플러그로 이으면 하나가 헐거울 때 다리 하나의 전류가 남은 접점 하나로 몰리는데, 퓨즈로는 막지 못합니다. `L PWR`과 `R PWR` 커넥터는 비워 둡니다.
-- 기판 ↔ UC-01 포트 2 선의 가운데 V선은 **양쪽에서 빼고** 끝을 덮습니다. UC-01의 나사 단자와 포트 2는 같은 전원으로 이어져 있어서, 남겨 두면 머리 전류가 퓨즈를 비켜 갑니다.
-- 같은 이유로 원본의 **기판 → 30번 서보 전원선(13번 케이블)은 달지 않습니다.**
+- **On the 4 leg cables, remove both the V wire and the GND wire from the plug at the power board end.** Solder the red wires to the fuses. Gather the 4 black wires and solder them to BAT−. If GND runs through the small plugs and one of them is loose, the current of a whole leg crowds into the one remaining contact, and a fuse cannot prevent that. Leave the `L PWR` and `R PWR` connectors empty.
+- On the cable between the power board and UC-01 port 2, **remove the middle V wire at both ends** and cover the ends. The UC-01 screw terminal and port 2 are connected to the same supply, so if you leave the wire in, the head current bypasses the fuse.
+- For the same reason, **do not fit the source's power cable from the power board to servo 30 (cable 13).**
 
-배터리 전압이 서보에 그대로 들어갑니다. HD-1910의 허용 범위는 4~8.4 V이고 완충된 2S 배터리는 8.4 V라서 **위쪽 여유가 없습니다.** 완충 직후에는 관절을 억지로 막는 시험을 하지 마세요.
+The battery voltage goes straight to the servos. The HD-1910 accepts 4 to 8.4 V and a fully charged 2S battery is 8.4 V, so there is **no headroom at the top.** Do not run tests that forcibly block a joint right after a full charge.
 
-### 깔끔하게 정리하기
+### Keeping it tidy
 
-- **목:** 머리로 가는 8가닥(18 AWG 빨강과 검정, 신호와 GND, IMU 4가닥)을 **6 mm 검은 편조 슬리브** 하나에 모읍니다. 목 서보 두 개 사이의 1 mm 틈에 끼우는 작은 고리(`cable_guide`, 약 0.6 g)가 목 뒤에서 잡아 줍니다. 고리 안에서는 미끄러지게 두고 묶지 않습니다. 고리는 Pollen 원본의 케이블 가이드에서 생각을 빌렸습니다.
-- **스위치 옆:** 스위치를 가운데에서 오른쪽으로 4 mm 옮기고, 다발은 **스위치 왼쪽**으로 뺍니다. 스위치 밑이나, 스위치와 목 서보 사이로 지나가면 안 됩니다.
-- **퓨즈:** 다리 3 A 4개와 머리 5 A 1개를 나란히 세워 타이 2개로 묶고 두 고관절 서보 사이 앞쪽에 둡니다.
-- **다리:** 선을 허벅지 안쪽 판을 따라 보내고 무릎 서보 위 구멍 가장자리에 타이로 묶습니다. 남는 길이는 무릎이 아니라 허벅지 껍데기 안에 접어 넣습니다.
-- **표시:** 선은 검은색으로 통일하고, 양 끝에 빨강, 검정, 흰색, 노랑 수축 튜브를 끼워 구분합니다.
-- 전원을 켜기 전에 손으로 모든 관절을 끝까지 천천히 움직여 봅니다. 여유 길이는 양 끝 자세의 거리로 계산했고 움직이며 시험하지는 않았습니다.
+- **Neck:** Gather the 8 wires going to the head (18 AWG red and black, signal and GND, 4 IMU wires) in one **6 mm black braided sleeve**. A small clip (`cable_guide`, about 0.6 g) that fits into the 1 mm gap between the two neck servos holds it at the back of the neck. Let the sleeve slide inside the clip; do not tie it. The idea for the clip comes from the cable guide in Pollen's original.
+- **Beside the switch:** Move the switch 4 mm to the right of centre and route the bundle out on the **left of the switch**. It must not pass under the switch or between the switch and the neck servo.
+- **Fuses:** Stand the four 3 A leg fuses and the one 5 A head fuse side by side, bundle them with 2 cable ties, and place them at the front between the two hip servos.
+- **Legs:** Run the wires along the inner thigh plate and tie them with a cable tie to the edge of the hole above the knee servo. Fold spare length into the thigh shell, not at the knee.
+- **Marking:** Use black for all wires, and fit red, black, white and yellow heat-shrink tubing at both ends to tell them apart.
+- Before switching on, move every joint slowly by hand all the way to its ends. We calculated the slack from the distances at the two end poses and did not test it in motion.
 
-| 자를 것 | 길이 |
+| What to cut | Length |
 |---|---|
-| 목 슬리브 | 18 cm |
-| 18 AWG 빨강, 검정 | 각 25 cm |
-| 신호와 GND (25 cm 서보 선 그대로) | 25 cm |
-| IMU 선 (28 AWG) | 30 cm 3가닥, 34 cm 1가닥 |
-| 여유: 몸통 → 고리 / 고리 → 머리 | 7.5 cm / 6 cm |
+| Neck sleeve | 18 cm |
+| 18 AWG red, black | 25 cm each |
+| Signal and GND (25 cm servo cable as is) | 25 cm |
+| IMU wires (28 AWG) | 3 wires of 30 cm, 1 wire of 34 cm |
+| Slack: body → clip / clip → head | 7.5 cm / 6 cm |
 
-⚠️ **신호와 GND 선을 더 가는 선으로 바꾸지 마세요.** 검은 전원선이 빠지면 머리 전류가 이 GND로 돌아옵니다. 28 AWG는 IMU와 머리 안 작은 센서에만 씁니다.
+⚠️ **Do not replace the signal and GND wires with thinner wire.** If the black power wire comes off, the head current returns through this GND. Use 28 AWG only for the IMU and the small sensors inside the head.
 
-### 원본에는 보호 장치가 없습니다
+### The source has no protection
 
-| 확인한 것 | 결과 |
+| What we checked | Result |
 |---|---|
-| kryakva 전원 기판 거버의 동박 네트 | `VCC`, `GND`, `SIG`뿐. 퓨즈나 스위치 없음 |
-| UC-01 회로도 (`docs/datasheets/UC01-V1.6-SCH.pdf`) | 퓨즈와 스위치 없음. 역접속 보호 MOSFET(U4)은 **나사 단자 쪽에만** 있음. kryakva는 서보 포트 2로 전원을 넣으므로 **이 보호를 거치지 않음** |
-| kryakva `hardware/wiring.md`, `bom.md`, 조립 안내서 | 퓨즈와 전원 스위치 언급 없음. 배터리를 끼우면 바로 켜짐 |
-| Pollen의 HAT (이 구성에서는 쓰지 않음, `elec_RPI_Robot_HAT` 커밋 `74c56e26`) | BOM에 퓨즈 없음. 스위치 커넥터는 fanhao375에 따르면 실제 회로에 연결되지 않은 시트에 있음 |
+| Copper nets in the kryakva power board gerbers | Only `VCC`, `GND`, `SIG`. No fuse or switch |
+| UC-01 schematic (`docs/datasheets/UC01-V1.6-SCH.pdf`) | No fuse or switch. The reverse-polarity protection MOSFET (U4) is **only on the screw terminal side**. kryakva feeds power in through servo port 2, so it **does not pass through this protection** |
+| kryakva `hardware/wiring.md`, `bom.md`, assembly guide | No mention of a fuse or power switch. It turns on as soon as the battery is inserted |
+| Pollen's HAT (not used in this setup, `elec_RPI_Robot_HAT` commit `74c56e26`) | No fuse in the BOM. According to fanhao375, the switch connector is on a sheet that is not connected to the actual circuit |
 
-### 추가할 부품
+### Parts to add
 
-| 부품 | 규격 | 쓰는 곳 |
+| Part | Spec | Where it goes |
 |---|---|---|
-| **퓨즈 5 A** | 축형(전선 다리 달린 것), 느린 것(slow-blow), 32 V DC 이상, **차단 용량 50 A 이상** | 배터리 + 접점에 1개, 머리 전원선에 1개 |
-| **퓨즈 3 A** | 같은 종류 | 다리 전원선 4개, 머리 서보 1개 |
-| **전원 스위치** | **Pololu 2815** Big MOSFET Slide Switch HP, 직류 4.5~32 V, 약 16 A | 목 뒤 열린 곳. 손잡이만 남기고 수축 튜브로 감쌈 |
-| **배터리 접점** | **USB 5 V로 충전하는** NP-F 충전기에서 떼어 낸 것 2개 | 원본 방식. 시판 플레이트는 두께가 약 8 mm라 이 몸통에 들어가지 않음 |
-| 전선 | 16 AWG, 18 AWG 실리콘 빨강, 검정 | 굵은 선은 되도록 짧게 |
+| **5 A fuse** | Axial-lead, slow-blow, 32 V DC or higher, **breaking capacity 50 A or higher** | 1 on the battery + contact, 1 on the head power wire |
+| **3 A fuse** | Same type | 4 on the leg power wires, 1 for the head servos |
+| **Power switch** | **Pololu 2815** Big MOSFET Slide Switch HP, 4.5 to 32 V DC, about 16 A | Open space behind the neck. Wrap it in heat-shrink tubing, leaving only the slider exposed |
+| **Battery contacts** | 2, taken from an NP-F charger that **charges from USB 5 V** | Same method as the source. Off-the-shelf plates are about 8 mm thick and do not fit this body |
+| Wire | 16 AWG and 18 AWG silicone, red and black | Keep the thick wires as short as possible |
 
-⚠️ **벽 콘센트에 바로 꽂는 충전기는 뜯지 마세요.** 뽑아도 안에 약 300 V가 남아 감전될 수 있습니다. USB 충전기도 선을 뽑고 뜯으며, 뜯은 것은 다시 전원에 꽂지 말고 버립니다.
+⚠️ **Do not open a charger that plugs straight into a wall outlet.** Even unplugged, about 300 V can remain inside and give you an electric shock. Unplug the cable before opening a USB charger too. Do not plug an opened charger back into power; throw it away.
 
-**평소에는 스위치로, 비상시와 보관할 때는 배터리를 빼서 끕니다.** MOSFET 스위치는 꺼도 배터리와 완전히 분리되지 않습니다. 스위치 정격은 [Pololu 제품 페이지](https://www.pololu.com/product/2815)와 유통사의 검색 요약에서 확인했고 실물로 시험하지 않았습니다. 이름이 비슷한 MP, SP형은 다른 제품입니다.
+**Turn the robot off with the switch in normal use. In an emergency and for storage, turn it off by removing the battery.** A MOSFET switch does not fully disconnect the battery even when it is off. We checked the switch rating on the [Pololu product page](https://www.pololu.com/product/2815) and in search summaries of distributors, and did not test it on hardware. The similarly named MP and SP types are different products.
 
-- **목이 스위치 쪽으로 닫힙니다.** 끄기 전에 게임패드 PS 버튼으로 힘을 풀고, 로봇이 늘어진 뒤 손을 대세요. 30번 서보의 뒤쪽 각도 제한은 원본의 52°가 아니라 **30°** 로 저장합니다. 30°에서 스위치와 약 6 mm 떨어지고, 52°면 닿습니다.
-- 주 퓨즈의 한쪽 다리를 + 접점에 바로 납땜합니다. 퓨즈 앞의 선은 아무것도 지켜 주지 못하므로 1 cm 안으로 만들고 수축 튜브를 두 겹 씌웁니다.
-- 전선이 스위치 기판 밑에 눌리지 않게 옆으로 돌립니다.
-- 끊어진 퓨즈는 원인을 찾은 뒤 잘라 내고 **같은 값**을 새로 납땜합니다.
+- **The neck closes toward the switch.** Before switching off, turn torque off with the gamepad PS button, and touch the robot only after it has gone limp. Set the rear angle limit of servo 30 to **30°**, not the source's 52°. At 30° it stays about 6 mm away from the switch; at 52° it touches.
+- Solder one lead of the main fuse directly to the + contact. Nothing protects the wire ahead of the fuse, so keep it under 1 cm and cover it with two layers of heat-shrink tubing.
+- Route the wires around the side so they are not pinched under the switch board.
+- If a fuse blows, find the cause first, then cut it out and solder in a new one of the **same value**.
 
-### 5 A로 정한 근거
+### Why 5 A
 
-충전기에서 떼어 낸 접점은 정격 전류를 알 수 없습니다. 그래서 움직이는 데 필요한 값 중 작은 쪽으로 정했습니다.
+The current rating of contacts taken from a charger is unknown. So we chose a value at the low end of what is needed to move.
 
-| 상태 | 전류 | 근거 |
+| State | Current | Basis |
 |---|---|---|
-| 토크 꺼짐, 서보 15개 대기 | 0.3 A | 사양서 5-7항, 개당 20 mA |
-| 걷기, 서보만 | 평균 약 0.1 A, 순간 1 A | 우리 시뮬레이션. 실제보다 작게 나올 수 있음 |
-| 일어서기, 서보만 | 1초 평균 약 1.6 A, 0.1초 평균 2.7 A, 순간 7.3 A | 우리 시뮬레이션 32번 중 최대 |
-| 평균 사용 전체 | 약 2.6 A | 2600 mAh로 약 1시간이라는 fanhao375 `docs/actuator-selection.en.md`의 값에서 역산 |
-| Zero와 5 V 부품 최대 | 약 2.4 A | UBEC 5 V × 3 A를 7.4 V, 효율 85%로 환산(효율은 가정) |
-| 비정상: P10에서 전압 붕괴 | 약 26 A, 0.24초 이내 | fanhao375 `踩坑记录.md` "增益别一下加太多" |
+| Torque off, 15 servos idle | 0.3 A | Datasheet item 5-7, 20 mA each |
+| Walking, servos only | About 0.1 A average, 1 A peak | Our simulation. It may read lower than reality |
+| Standing up, servos only | About 1.6 A averaged over 1 second, 2.7 A averaged over 0.1 second, 7.3 A peak | Maximum of 32 runs of our simulation |
+| Average use, everything | About 2.6 A | Worked back from the figure in fanhao375 `docs/actuator-selection.en.md` of about 1 hour on 2600 mAh |
+| Zero and 5 V parts, maximum | About 2.4 A | UBEC 5 V × 3 A converted to 7.4 V at 85% efficiency (the efficiency is assumed) |
+| Abnormal: voltage collapse at P10 | About 26 A, within 0.24 seconds | fanhao375 `踩坑记录.md` "增益别一下加太多" |
 
-fanhao375도 5 A를 권했습니다. 실제 전류를 잰 값은 아니므로 **시작값**으로 보세요. 일어설 때 끊어지면 힘이 풀려 주저앉습니다. **더 큰 퓨즈로 바꾸지 말고** 단락, 걸린 관절, 잘못된 게인을 찾으세요.
+fanhao375 also recommended 5 A. This is not based on a measurement of actual current, so treat it as a **starting value**. If the fuse blows while the robot is standing up, it loses torque and collapses. **Do not switch to a larger fuse.** Look for a short circuit, a jammed joint or a wrong gain.
 
-### 아직 남아 있는 위험
+### Risks that remain
 
-퓨즈를 넣은 뒤에도 남는 위험입니다. 이 배선은 아직 실물로 시험하지 않았습니다.
+These risks remain even after the fuses are fitted. This wiring has not yet been tested on hardware.
 
-| 위험 | 이유 | 할 일 |
+| Risk | Reason | What to do |
 |---|---|---|
-| **배터리 접점** | 충전기에서 떼어 낸 접점은 정격을 모르고 고정도 약합니다. + 접점이 퓨즈 앞에서 −에 닿으면 **퓨즈가 막아 주지 못합니다** | 태핑 나사로 단단히 고정하고 납땜부를 수축 튜브로 덮습니다. 처음 몇 번은 쓴 뒤 접점이 따뜻한지 만져 봅니다 |
-| **머리 전원선** | 검은 전원선이 빠지면 머리 전류가 모두 가는 신호선의 GND로 돌아옵니다. UC-01 나사 단자 쪽 MOSFET(QM3006M6)의 정격도 확인하지 못했습니다 | 페룰을 끼우고 당겨 봅니다. 처음에는 머리를 움직이는 시험을 짧게 하고, 버스 보드와 선이 따뜻해지면 멈춥니다 |
-| **가는 선과 플러그** | 3 A 퓨즈도 3 A보다 조금 큰 전류는 오래 흘릴 수 있습니다. 같은 크기(2.0 mm)인 JST PH 커넥터의 정격은 2 A입니다 | 플러그를 당겨 확인하고 선이 무릎에 끼지 않게 묶습니다. 매달아 놓고 한 관절씩 시험하면서 선을 만져 봅니다 |
-| **머리 퓨즈가 끊어짐** | 머리의 5 A 퓨즈가 끊어지면 **컴퓨터는 꺼지는데 다리 서보는 힘을 유지합니다** | 로봇이 굳은 듯 서 있으면 붙잡고 배터리를 뺍니다 |
-| **드러난 배터리** | 똑바로 뒤로 넘어지면 배터리 아래 모서리가 가장 먼저 닿습니다 | 모서리에 2 mm EVA를 붙입니다. 충격을 줄일 뿐 지켜 주지는 못합니다. 바닥에서만 쓰고, 세게 넘어지면 빼서 살펴봅니다. 찌그러진 배터리는 쓰지도 충전하지도 않습니다 |
-| **낮춘 토크 제한이 풀림** | kryakva의 robotd는 토크를 켤 때마다 모든 서보의 주소 48에 `torque_limit = 1000`(최대)을 씁니다(`robotd.toml`, 원본 패치 0006, 0011). 콘솔에서 절반으로 낮춰도 되돌아갑니다 | [`software/robotd-head-limit/`](../software/robotd-head-limit/README.md)의 robotd로 바꿉니다(다리 60 %, 목 50 %, 부리 30 %, 실물 미검증). 바꿔도 손을 대지 않습니다. 아이나 동물 가까이에서 켜지 않습니다. `servo_report.py`로 과부하 보호가 켜져 있는지 확인합니다 |
-| **배터리 자체** | 표시가 없는 NP-F550이 많습니다 | 보호회로가 들어 있고 연속 방전 5 A 이상, KC 인증이 표시된 배터리를 고릅니다 |
-| **서보 온도 보호 80 °C** | PLA+는 약 53 °C부터 물러집니다. 서보보다 출력물이 먼저 변형됩니다 | 서보의 온도 제한을 50 °C로 낮추고 첫 시험에서도 50 °C에서 멈춥니다. 움직이기 전에 각도 제한과 낮은 토크부터 설정합니다 |
-| **손 끼임** | 부리와 목이 거의 끝까지 닫히고 서보 힘이 셉니다. 무릎은 끝까지 접히면 정강이 서보와 허벅지 사이 틈이 거의 없어집니다(최대 힘이면 계산상 약 73 N, 60 %로 낮춰도 약 44 N). 넘어진 뒤에는 스스로 일어나려고 움직입니다 | 켜져 있을 때 부리, 목, 다리 사이에 손가락을 넣지 않습니다. 넘어진 로봇은 전원을 끊거나 힘을 푼 뒤에 만집니다. 어린아이용 장난감이 아닙니다 |
+| **Battery contacts** | Contacts taken from a charger have an unknown rating and are weakly held. If the + contact touches − ahead of the fuse, **the fuse cannot protect you** | Fix them firmly with self-tapping screws and cover the solder joints with heat-shrink tubing. The first few times, feel whether the contacts are warm after use |
+| **Head power wires** | If the black power wire comes off, all the head current returns through the GND of the thin signal cable. We also could not confirm the rating of the MOSFET (QM3006M6) on the UC-01 screw terminal side | Fit ferrules and tug on them. At first keep head movement tests short, and stop if the bus board or the wires get warm |
+| **Thin wires and plugs** | Even a 3 A fuse can pass a current slightly above 3 A for a long time. JST PH connectors, which are the same size (2.0 mm), are rated at 2 A | Tug on the plugs to check them, and tie the wires so they do not get caught in the knees. Hang the robot up, test one joint at a time and feel the wires |
+| **Head fuse blows** | If the 5 A head fuse blows, **the computer turns off but the leg servos keep holding torque** | If the robot stands as if frozen, hold it and remove the battery |
+| **Exposed battery** | If the robot falls straight backward, the bottom edge of the battery hits first | Stick 2 mm EVA on the edge. It only softens the impact; it does not protect the battery. Use the robot only on the floor, and after a hard fall take the battery out and inspect it. Do not use or charge a dented battery |
+| **Lowered torque limits are undone** | kryakva's robotd writes `torque_limit = 1000` (maximum) to address 48 of every servo each time it turns torque on (`robotd.toml`, source patches 0006 and 0011). Even if you halve it in the console, it goes back | Replace it with the robotd in [`software/robotd-head-limit/`](../software/robotd-head-limit/README.md) (legs 60%, neck 50%, beak 30%, not tested on hardware). Even after replacing it, keep your hands away. Do not turn the robot on near children or animals. Use `servo_report.py` to check that overload protection is on |
+| **The battery itself** | Many NP-F550 batteries carry no markings | Choose a battery that has a built-in protection circuit and is marked with a continuous discharge of 5 A or more and KC certification |
+| **Servo temperature protection at 80 °C** | PLA+ starts to soften at about 53 °C. The printed parts deform before the servo protects itself | Lower the servo temperature limit to 50 °C, and stop at 50 °C in the first tests as well. Set the angle limits and a low torque before any movement |
+| **Pinched fingers** | The beak and neck close almost completely and the servos are strong. When the knee folds all the way, the gap between the shin servo and the thigh almost disappears (about 73 N by calculation at full torque, and still about 44 N when lowered to 60%). After a fall the robot moves to stand up by itself | While it is on, do not put fingers between the beak, neck and legs. Touch a fallen robot only after cutting the power or turning torque off. It is not a toy for young children |
 
-### 배터리에 문제가 생기면
+### If something goes wrong with the battery
 
-| 상황 | 할 일 |
+| Situation | What to do |
 |---|---|
-| **부풀었거나 눌리고 찢어짐, 이상하게 뜨거움, 냄새** | 쓰지도 충전하지도 않습니다. 안전하게 뺄 수 있으면 빼서 불에 타지 않는 바닥에 두고 사람과 물건에서 떨어뜨립니다. 찌르거나 누르지 않습니다. 접점에 테이프를 붙이고 지자체에 배출 방법을 물어봅니다 |
-| **연기나 불** | 만지지 말고 대피한 뒤 119에 신고합니다 |
-| **단락 (불꽃, 퓨즈 끊어짐, 뜨거운 선)** | 배터리를 뺍니다. 배터리를 한 시간 지켜봅니다. 부풀거나 뜨거우면 위와 같이 처리합니다. [5절 A](#5-첫-전원-투입-전-점검)를 처음부터 통과하고 같은 값의 퓨즈로 다시 시작합니다 |
-| **과방전** | 부하 없이 잰 전압이 6.0 V 미만이면 로봇에 쓰지 않습니다. 5.0~6.0 V면 NP-F 전용 충전기에 넣고 지켜보되, 충전기가 거부하거나 뜨거워지면 버립니다. **5.0 V(셀당 2.5 V) 미만이면 충전하지 않고 버립니다** |
+| **Swollen, crushed or torn, unusually hot, or smells** | Do not use or charge it. If you can remove it safely, take it out, put it on a non-flammable floor and keep it away from people and objects. Do not puncture or press it. Put tape over the contacts and ask your local authority how to dispose of it |
+| **Smoke or fire** | Do not touch it. Get out, then call 119 (the emergency number for fire in Korea) |
+| **Short circuit (sparks, blown fuse, hot wires)** | Remove the battery. Watch it for one hour. If it swells or gets hot, handle it as above. Pass [section 5 A](#5-checks-before-first-power-on) from the beginning, then start again with a fuse of the same value |
+| **Over-discharge** | If the voltage measured with no load is below 6.0 V, do not use it in the robot. At 5.0 to 6.0 V, put it in a dedicated NP-F charger and watch it, but if the charger rejects it or it gets hot, throw it away. **Below 5.0 V (2.5 V per cell), do not charge it; throw it away** |
 
-6.0 V와 5.0 V는 2S 리튬이온의 일반적인 셀 전압으로 정한 우리 기준입니다. 배터리 제조사의 값이 있으면 그것을 따르세요. 로봇 소프트웨어는 6.6 V에서 앉은 뒤 **보드만** 끕니다. 서보는 계속 전기를 쓰므로 **끝나면 반드시 배터리를 뺍니다.** 꽂아 둔 채 방치하는 것이 과방전의 가장 흔한 길입니다.
+6.0 V and 5.0 V are our thresholds, based on typical cell voltages for 2S lithium-ion. If the battery maker gives its own values, follow those. At 6.6 V the robot software sits the robot down and then turns off **only the board**. The servos keep drawing power, so **always remove the battery when you are done.** Leaving it plugged in is the most common way to over-discharge it.
 
-충전은 배터리를 로봇에서 빼서 전용 충전기로, 사람이 있을 때 합니다.
+To charge, take the battery out of the robot and use a dedicated charger, with someone present.
 
-## 2. Zero 3W 40핀 헤더
+## 2. Zero 3W 40-pin header
 
-핀 번호는 **핀이 튀어나온 쪽에서 본 기준**입니다.
+Pin numbers are **as seen from the side where the pins stick out**.
 
-| 핀 | 연결 | 선 색 | 전압 / 기능 |
+| Pin | Connects to | Wire colour | Voltage / function |
 |---|---|---|---|
-| 1 | IMU VCC | 빨강 | 3.3 V |
-| 2 | 앰프 VIN | 빨강 | **5 V** |
-| 3 | IMU SDA | 파랑 | I²C3 |
-| 4 | UBEC +5 | 빨강 | **5 V 입력** (보드 전원) |
-| 5 | IMU SCL | 초록 | I²C3 |
-| 6 | UBEC − | 검정 | GND |
-| 8 | UC-01 R | 노랑 | UART2 `/dev/ttyS2` |
-| 10 | UC-01 T | 흰색 | UART2 `/dev/ttyS2` |
-| 12 | 앰프 BCLK (마이크 SCK 공용) | 보라 | I²S3 |
-| 13 | 앰프 SD (켜기/끄기) | 회색 | GPIO |
-| 14 | 공통 GND | 검정 | GND |
-| 17 | ToF VIN, 마이크 VDD | 빨강 | 3.3 V |
-| 29 | ToF SCL | 초록 | I²C5 |
-| 31 | ToF SDA | 파랑 | I²C5 |
-| 35 | 앰프 LRC (마이크 WS 공용) | 주황 | I²S3 |
-| 38 | 마이크 SD | 회색 | I²S3 |
-| 40 | 앰프 DIN | 갈색 | I²S3 |
+| 1 | IMU VCC | Red | 3.3 V |
+| 2 | Amp VIN | Red | **5 V** |
+| 3 | IMU SDA | Blue | I²C3 |
+| 4 | UBEC +5 | Red | **5 V input** (board power) |
+| 5 | IMU SCL | Green | I²C3 |
+| 6 | UBEC − | Black | GND |
+| 8 | UC-01 R | Yellow | UART2 `/dev/ttyS2` |
+| 10 | UC-01 T | White | UART2 `/dev/ttyS2` |
+| 12 | Amp BCLK (shared with mic SCK) | Purple | I²S3 |
+| 13 | Amp SD (on/off) | Grey | GPIO |
+| 14 | Common GND | Black | GND |
+| 17 | ToF VIN, mic VDD | Red | 3.3 V |
+| 29 | ToF SCL | Green | I²C5 |
+| 31 | ToF SDA | Blue | I²C5 |
+| 35 | Amp LRC (shared with mic WS) | Orange | I²S3 |
+| 38 | Mic SD | Grey | I²S3 |
+| 40 | Amp DIN | Brown | I²S3 |
 
-⚠️ **빨간 선이 두 종류입니다.** 1번과 17번은 3.3 V, 2번과 4번은 5 V입니다. ToF에는 3.3 V만 넣습니다. 5 V 쪽에는 다른 색 테이프를 감아 구분하세요.
+⚠️ **There are two kinds of red wire.** Pins 1 and 17 are 3.3 V, pins 2 and 4 are 5 V. Feed the ToF only 3.3 V. Wrap tape of a different colour around the 5 V wires to tell them apart.
 
-⚠️ **4번 핀으로 넣는 5 V에는 보호 회로가 없습니다.** 극성이 뒤집히면 보드가 바로 탑니다. UBEC 출력을 측정하기 전에는 꽂지 마세요.
+⚠️ **There is no protection circuit on the 5 V fed into pin 4.** If the polarity is reversed, the board burns out immediately. Do not plug in the UBEC output until you have measured it.
 
-⚠️ **UBEC로 전원을 넣은 상태에서 Zero의 USB-C(OTG)에 다른 5 V를 꽂지 마세요.** 보드 V1.12에서는 40핀 5 V와 OTG VBUS가 같은 선입니다(fanhao375 `tools/radxa/镜像使用说明.md`). 평소 접속은 Wi-Fi와 SSH로 합니다.
+⚠️ **While the UBEC is supplying power, do not plug another 5 V source into the Zero's USB-C (OTG).** On board V1.12, the 40-pin 5 V and OTG VBUS are the same line (fanhao375 `tools/radxa/镜像使用说明.md`). For normal access use Wi-Fi and SSH.
 
-## 3. 모듈별 점퍼
+## 3. Jumpers on each module
 
-| 모듈 | 할 일 |
+| Module | What to do |
 |---|---|
-| **UC-01** | 레벨 스위치를 **3.3 V**로. 핀 R, T, G만 사용하고 V는 비웁니다. Zero와 연결해 쓰는 동안 USB-C는 비웁니다 |
-| **IMU LSM6DSV16X** (몸통) | AD0 → GND, CS → VCC. I²C 주소 `0x6a`. 선은 목을 지나 머리로 갑니다 |
-| **ToF VL53L8CX** | SPI_I2C_N과 NCS를 서로 잇고 GND로. MISO, INT, LPn은 비웁니다. 주소 `0x29` |
-| **마이크 ICS-43434** | L/R → GND. SCK와 WS는 앰프 BCLK와 LRC 패드 뒷면에 납땜, VDD는 ToF VIN에서 |
-| **앰프 MAX98357A** | 스피커선은 기판에 납땜, GAIN은 비움 |
-| **카메라 IMX219** | 리본 케이블을 Zero 카메라 커넥터에. **양쪽 끝의 접점 방향을 모두 확인**합니다. 꽂혔다고 맞게 꽂힌 것이 아닙니다 |
+| **UC-01** | Set the level switch to **3.3 V**. Use only pins R, T and G and leave V empty. Leave USB-C empty while it is connected to the Zero |
+| **IMU LSM6DSV16X** (body) | AD0 → GND, CS → VCC. I²C address `0x6a`. The wires go through the neck to the head |
+| **ToF VL53L8CX** | Connect SPI_I2C_N and NCS together and to GND. Leave MISO, INT and LPn empty. Address `0x29` |
+| **Mic ICS-43434** | L/R → GND. Solder SCK and WS to the back of the amp's BCLK and LRC pads; take VDD from ToF VIN |
+| **Amp MAX98357A** | Solder the speaker wires to the board; leave GAIN empty |
+| **Camera IMX219** | Ribbon cable to the Zero camera connector. **Check which way the contacts face at both ends.** Just because it goes in does not mean it is in the right way |
 
-UC-01, ToF, IMU, 마이크, 앰프의 GND는 한데 묶어 14번 핀에 선 하나로 연결합니다.
+Join the GND of the UC-01, ToF, IMU, mic and amp together and connect them to pin 14 with a single wire.
 
-IMU 방향은 센서 X축이 로봇의 왼쪽, Y축이 위, Z축이 앞입니다. 나사로 단단히 고정하세요. fanhao375의 로봇은 IMU가 8.5° 기울어 붙은 것 때문에 정책이 제어를 넘겨받자마자 뒤로 넘어졌습니다.
+For the IMU orientation, the sensor's X axis is the robot's left, the Y axis is up and the Z axis is forward. Fix it firmly with screws. On fanhao375's robot the IMU was mounted at an 8.5° tilt, and because of that the robot fell backward as soon as the policy took over control.
 
-## 4. 서보 ID와 체인
+## 4. Servo IDs and chains
 
-| 관절 | 오른쪽 | 왼쪽 | | 관절 | ID |
+| Joint | Right | Left | | Joint | ID |
 |---|---|---|---|---|---|
-| 고관절 yaw | 10 | 20 | | 목 pitch | 30 |
-| 고관절 roll | 11 | 21 | | 머리 pitch | 31 |
-| 고관절 pitch | 12 | 22 | | 머리 yaw | 32 |
-| 무릎 | 13 | 23 | | 머리 roll | 33 |
-| 발목 | 14 | 24 | | 부리 | 34 |
+| Hip yaw | 10 | 20 | | Neck pitch | 30 |
+| Hip roll | 11 | 21 | | Head pitch | 31 |
+| Hip pitch | 12 | 22 | | Head yaw | 32 |
+| Knee | 13 | 23 | | Head roll | 33 |
+| Ankle | 14 | 24 | | Beak | 34 |
 
-십의 자리가 부위(1 오른다리, 2 왼다리, 3 머리), 일의 자리가 몸통에서 말단으로 가는 순서입니다. 왼쪽과 오른쪽은 **로봇 기준**입니다.
+The tens digit is the body part (1 right leg, 2 left leg, 3 head) and the units digit is the order from the body out to the tip. Left and right are **from the robot's point of view**.
 
 ```
-기판 L ─ 20 ─ 21 ─ 22 ─ 23 ─ 24 ─ 전원만 (3 A 퓨즈)
-기판 R ─ 10 ─ 11 ─ 12 ─ 13 ─ 14 ─ 전원만 (3 A 퓨즈)
-UC-01 포트 1 ─ 34 ─ 33 ─ 32 ─ 31 ─ 30
+Power board L ─ 20 ─ 21 ─ 22 ─ 23 ─ 24 ─ power only (3 A fuse)
+Power board R ─ 10 ─ 11 ─ 12 ─ 13 ─ 14 ─ power only (3 A fuse)
+UC-01 port 1 ─ 34 ─ 33 ─ 32 ─ 31 ─ 30
 ```
 
-다리는 양쪽 끝에서 전원을 넣습니다. 끝쪽 전원선(6번)을 빼먹어도 통신은 되지만 힘을 쓸 때 전압이 떨어집니다. 머리는 퓨즈를 비켜 가지 않게 한쪽에서만 넣습니다.
+Each leg is fed with power from both ends. If you forget the power cable at the far end (cable 6), communication still works but the voltage drops under load. The head is fed from one end only, so that nothing bypasses the fuse.
 
-### 서보 버스 케이블 (AMP 2.0-3P, 1:1 배선)
+### Servo bus cables (AMP 2.0-3P, wired 1:1)
 
-| 번호 | 구간 | 길이 | 개수 |
+⚠️ **Do not plug in cables 1, 6 and 12 as they come.** If you do, current bypasses the fuses. Modify them first as described in [section 1](#1-power-path-and-protection).
+
+| No. | Section | Length | Quantity |
 |---|---|---|---|
-| 1 | 기판 L / R → 고관절 yaw (20 / 10) | 10 cm (원본은 4 cm, 퓨즈를 거치느라 길어짐) | 2 |
-| 2 | yaw → roll | 15 cm (서보 동봉) | 2 |
-| 3 | roll → pitch | 15 cm (서보 동봉) | 2 |
-| 4 | pitch → 무릎 | 6 cm | 2 |
-| 5 | 무릎 → 발목 | 15 cm (서보 동봉) | 2 |
-| 6 | 기판 L PWR / R PWR → 발목 빈 포트 | 20 cm | 2 |
-| 7 | UC-01 포트 1 → 부리 (34) | 15 cm (서보 동봉) | 1 |
-| 8 | 34 → 33 | 15 cm (서보 동봉) | 1 |
+| 1 | Hip yaw (20 / 10) ← **only the signal wire plugs into power board L / R.** Solder the power wire to BAT+ through a 3 A fuse, and the GND wire to BAT− | 10 cm (4 cm in the source; longer here because it goes through the fuse) | 2 |
+| 2 | yaw → roll | 15 cm (supplied with servo) | 2 |
+| 3 | roll → pitch | 15 cm (supplied with servo) | 2 |
+| 4 | pitch → knee | 6 cm | 2 |
+| 5 | Knee → ankle | 15 cm (supplied with servo) | 2 |
+| 6 | Free port on ankle ← **do not plug into the power board.** Solder the power wire to BAT+ through a 3 A fuse, and the GND wire to BAT− | 20 cm | 2 |
+| 7 | UC-01 port 1 → beak (34) | 15 cm (supplied with servo) | 1 |
+| 8 | 34 → 33 | 15 cm (supplied with servo) | 1 |
 | 9 | 33 → 32 | 6 cm | 1 |
-| 10 | 32 → 31 | 15 cm (서보 동봉) | 1 |
+| 10 | 32 → 31 | 15 cm (supplied with servo) | 1 |
 | 11 | 31 → 30 | 4 cm | 1 |
-| 12 | UC-01 포트 2 → 기판 UC-01 | 25 cm | 1 |
-| 13 | 원본의 기판 패드 → 30 (9 cm) | **달지 않음** | 0 |
+| 12 | UC-01 port 2 → power board UC-01, **signal and GND only.** Remove the middle power wire at both ends | 25 cm | 1 |
+| 13 | Power board pads → 30 in the source (9 cm) | **Do not fit** | 0 |
 
-커넥터 핀은 **1 = 신호, 2 = 전원, 3 = GND**입니다(사양서 6-7항). Dynamixel XL330은 1 = GND, 3 = 신호로 반대입니다. 직접 만든 케이블은 전부 테스터로 1–1, 2–2, 3–3을 확인하세요. 가운데 선은 항상 전원이며, 전원이 다른 핀으로 가면 부품이 탑니다.
+The connector pins are **1 = signal, 2 = power, 3 = GND** (datasheet item 6-7). The Dynamixel XL330 is the other way round, with 1 = GND and 3 = signal. Check 1–1, 2–2 and 3–3 with a multimeter on every cable you make yourself. The middle wire is always power, and if power goes to another pin, parts burn out.
 
-동봉 케이블은 사양서상 세 가닥 모두 검정입니다. 색이 아니라 **핀 위치**로 구분하세요.
+According to the datasheet, all three wires of the supplied cable are black. Tell them apart by **pin position**, not colour.
 
-## 5. 첫 전원 투입 전 점검
+## 5. Checks before first power-on
 
-배터리 없이 시작합니다. 테스터와 **전류 제한이 있는 가변 전원**을 준비합니다. 한 단계라도 다르면 다음으로 넘어가지 마세요.
+Start without the battery. Have a multimeter and an **adjustable power supply with a current limit** ready. If even one step differs, do not go on to the next.
 
-### A. 전원을 끄고 (도통 모드)
+### A. Power off (continuity mode)
 
-| # | 측정 위치 | 정상 |
+| # | Where to measure | Normal |
 |---|---|---|
-| 1 | 기판 `BAT+` ↔ `BAT−` | 도통 없음 |
-| 2 | 기판 `BAT+` ↔ 커넥터 5개의 V | 모두 도통 |
-| 3 | 기판 `BAT−` ↔ 커넥터 5개의 G | 모두 도통 |
-| 4 | `L`, `R`, `UC-01`의 S끼리 | 서로 도통, V와 G에는 도통 없음 |
-| 5 | `L PWR`, `R PWR`의 S 자리 | 아무 데도 연결되지 않음 |
-| 6 | 직접 만든 케이블 전부 | 1–1, 2–2, 3–3만 도통 |
-| 7 | Zero 헤더 2번 ↔ 6번, 1번 ↔ 6번 | 단락 아님 (보드에 모듈을 연결한 상태) |
-| 8 | 배터리 접점 + ↔ 스위치 입력 `VIN` | 도통. +와 −를 배터리 표시와 대조. MOSFET 스위치는 전원이 없으면 통하지 않으므로 기판 `BAT+`까지는 이 방법으로 잴 수 없음 |
-| 9 | 다리와 34번 서보 플러그의 V | 3 A 퓨즈를 거쳐서만 통함. 퓨즈를 납땜하기 전에 재서 **도통이 없어야** 함. 도통되면 비켜 가는 길이 있는 것 |
-| 10 | 발목과 고관절 yaw 서보 플러그의 GND ↔ `BAT−` | 도통 |
+| 1 | Power board `BAT+` ↔ `BAT−` | No continuity |
+| 2 | Power board `BAT+` ↔ V of the 5 connectors | Continuity on all |
+| 3 | Power board `BAT−` ↔ G of the 5 connectors | Continuity on all |
+| 4 | S of `L`, `R` and `UC-01`, against each other | Continuity between them, no continuity to V or G |
+| 5 | S position of `L PWR` and `R PWR` | Not connected to anything |
+| 6 | Every cable you made yourself | Continuity only on 1–1, 2–2, 3–3 |
+| 7 | Zero header pin 2 ↔ pin 6, pin 1 ↔ pin 6 | No short circuit (with the modules connected to the board) |
+| 8 | Battery contact + ↔ switch input `VIN` | Continuity. Compare + and − with the markings on the battery. The MOSFET switch does not conduct without power, so you cannot measure through to power board `BAT+` this way |
+| 9 | V at the plugs of the leg servos and servo 34 | Connected only through the 3 A fuses. Measure before soldering in the fuses; there **must be no continuity**. If there is, there is a path that bypasses the fuse |
+| 10 | GND at the ankle and hip yaw servo plugs ↔ `BAT−` | Continuity |
 
-### B. 전원을 켜고 (직류 전압 모드)
+### B. Power on (DC voltage mode)
 
-서보와 Zero를 **모두 뺀 상태**에서 시작합니다. 가변 전원은 7.4 V, 전류 제한 0.5 A로 맞춥니다. 전류 제한값은 우리가 정한 시작값입니다.
+Start with the servos and the Zero **all disconnected**. Set the adjustable supply to 7.4 V with a current limit of 0.5 A. The current limit values are starting values that we chose.
 
-| # | 순서 | 정상 |
+| # | Step | Normal |
 |---|---|---|
-| 1 | 스위치 입력에 전원을 넣고 기판만 연결 | 스위치를 끄면 기판 `BAT+`에 전압이 거의 없고, 켜면 커넥터 V–G 모두 7.4 V, 가운데 핀이 +. 전류 거의 0 |
-| 2 | UC-01 연결 | 나사 단자에 7.4 V, 극성 일치 |
-| 3 | UBEC 연결, 출력은 어디에도 꽂지 않음 | 출력 **4.9~5.2 V**(우리가 정한 기준), 극성 확인 |
-| 4 | 전원 끄고 UBEC 출력을 Zero 4번, 6번에 연결, 전류 제한 1.5 A | 1번과 17번 핀에 약 3.3 V |
-| 5 | 전원 끄고 서보 1개 연결 | 대기 전류 약 20 mA 증가 (사양서 5-7항) |
-| 6 | 체인을 하나씩 추가 | 서보 15개의 대기 전류 합계 약 0.3 A. 뜨거운 부품 없음 |
-| 7 | 배터리로 교체 | 서보 끝단(24, 14, 30)에서도 배터리 전압과 거의 같음 |
-| 8 | 스위치를 끔, 다시 켠 뒤 배터리를 뺌 | 두 경우 모두 즉시 꺼짐 |
+| 1 | Feed power into the switch input with only the power board connected | With the switch off, almost no voltage at power board `BAT+`. With it on, 7.4 V across V–G on every connector, and the middle pin is +. Current almost 0 |
+| 2 | Connect the UC-01 | 7.4 V at the screw terminal, polarity matches |
+| 3 | Connect the UBEC, with its output not plugged into anything | Output **4.9 to 5.2 V** (our threshold), polarity checked |
+| 4 | Power off, connect the UBEC output to Zero pins 4 and 6, current limit 1.5 A | About 3.3 V on pins 1 and 17 |
+| 5 | Power off, connect 1 servo | Idle current rises by about 20 mA (datasheet item 5-7) |
+| 6 | Add to the chain one servo at a time | Total idle current of 15 servos about 0.3 A. No hot parts |
+| 7 | Change over to the battery | Nearly the same as the battery voltage even at the end servos (24, 14, 30) |
+| 8 | Turn the switch off; turn it on again, then remove the battery | Turns off immediately in both cases |
 
-3번을 통과하기 전에는 Zero를 연결하지 않습니다.
+Do not connect the Zero until step 3 has passed.
 
-## 6. 전원을 끄는 순서
+## 6. Shutdown order
 
-Zero가 꺼져도 **서보는 배터리에서 직접 전원을 받아 힘을 유지합니다.**
+Even when the Zero is off, **the servos take power directly from the battery and keep holding torque.**
 
-1. 로봇을 눕힙니다. 선 상태에서 토크를 풀면 넘어집니다.
-2. 토크를 풉니다(게임패드 PS 버튼).
-3. `sudo poweroff` 하고 완전히 꺼질 때까지 기다립니다.
-4. 전원 스위치를 끕니다. 그날 사용이 끝났으면 배터리도 뺍니다.
+1. Lay the robot down. If you turn torque off while it is standing, it falls over.
+2. Turn torque off (gamepad PS button).
+3. Run `sudo poweroff` and wait until it has shut down completely.
+4. Turn off the power switch. If you are done for the day, remove the battery too.
 
-순서를 건너뛰면 microSD가 손상될 수 있습니다. 위험할 때는 순서를 무시하고 배터리부터 빼세요.
+Skipping steps can corrupt the microSD card. In danger, ignore the order and remove the battery first.
 
-## 7. 자주 나는 고장
+## 7. Common faults
 
-| 증상 | 원인과 확인 |
+| Symptom | Cause and check |
 |---|---|
-| 서보가 하나도 응답하지 않음 | `/dev/ttyS2`를 로그인 콘솔이 쓰고 있음, 레벨 스위치, R/T 뒤바뀜, 서보 전원 없음 순으로 확인 |
-| 새 서보 여러 개가 엉뚱하게 응답 | 공장 ID가 모두 1. 한 번에 하나만 연결 |
-| 걷거나 일어설 때 전체가 재부팅 | 전압 강하. USB-PD 보조배터리는 과전류에서 5 V로 떨어지므로 쓰지 않습니다. 배터리와 굵고 짧은 선을 씁니다 |
-| 일어설 때 완전히 꺼지고 다시 켜지지 않음 | 퓨즈 확인. 끊어졌으면 원인을 찾기 전에 갈지 않음 |
-| 갑자기 온몸의 힘이 빠짐 | IMU 선 접촉 불량을 의심. 납땜하거나 잠금 커넥터를 쓰고 목 부분에 여유를 둡니다 |
-| 제어가 느려지고 반응이 둔함 | 보드 과열. RK3566은 약 85°C에서 408 MHz까지 내려갑니다. 방열판을 붙이고 쓰지 않는 서비스를 끕니다 |
-| 부리 서보가 뜨거움 | 닫힌 위치를 계속 밀고 있을 수 있음. 60~70°C가 기록된 사례가 있습니다 |
+| No servo responds at all | Check in this order: the login console is using `/dev/ttyS2`, the level switch, R/T swapped, no servo power |
+| Several new servos respond wrongly | The factory ID is 1 on all of them. Connect only one at a time |
+| Everything reboots when walking or standing up | Voltage drop. USB-PD power banks fall back to 5 V on overcurrent, so do not use them. Use the battery and short, thick wires |
+| Turns off completely when standing up and does not come back on | Check the fuses. If one has blown, do not replace it before you find the cause |
+| The whole body suddenly goes limp | Suspect a bad IMU wire contact. Solder it or use a locking connector, and leave slack at the neck |
+| Control slows down and response is sluggish | The board is overheating. The RK3566 drops as low as 408 MHz at about 85°C. Fit a heatsink and turn off services you do not use |
+| The beak servo is hot | It may be pushing constantly against the closed position. There is a recorded case of 60 to 70°C |
 
-R/T, 레벨 스위치, 퓨즈 항목은 이 배선에서 나온 확인 순서이고, 나머지는 fanhao375 `踩坑记录.md`에 기록된 사례입니다.
+The R/T, level switch and fuse items are a checking order that comes from this wiring. The rest are cases recorded in fanhao375 `踩坑记录.md`.

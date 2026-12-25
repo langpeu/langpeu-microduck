@@ -1,141 +1,143 @@
-# 출력 세트: Bambu Lab A1 + eSUN PLA+, 밑창만 TPU
+**English** | [한국어](README.ko.md)
 
-**이 로봇의 유일한 출력 세트입니다.** 모양은 Pollen 원본과 거의 같고, 화면에서 돌려 보거나 조립 순서를 보려면 [3D 모델](https://claude.ai/artifact/Forkqp4T4eXre1vq9BRNTT)을 여세요.
+# Print set: Bambu Lab A1 + eSUN PLA+, TPU for the soles only
 
-실제로 조립되어 걸은 [kryakva](https://github.com/axsystemshq/kryakva) (Feetech HD-1910 서보용 마이크로덕 복제)의 부품을 A1에 맞게 정리하고, 발을 Pollen과 같은 모양으로, 부리를 EVA 폼용으로 고친 세트입니다. **비상업적 용도 전용**입니다([LICENSE.md](LICENSE.md)).
+**This is the only print set for this robot.** Its shape is almost the same as the Pollen source. To rotate it on screen or see the assembly order, open the [3D model](https://claude.ai/artifact/Forkqp4T4eXre1vq9BRNTT).
 
-> **실물 확인 상태:** 표에 "수정" 표시가 없는 부품은 원본 저자가 실물로 만든 형상 그대로입니다. **수정 부품(발, 밑창, 목 케이블 고리, 부리 받침, O링 휠)과 이 A1 프로젝트는 아직 아무도 출력하거나 걸려 보지 않았습니다.** 여기서 확인한 것은 형상 계산과 슬라이스까지입니다.
+This set takes the parts of [kryakva](https://github.com/axsystemshq/kryakva) (a Microduck clone for Feetech HD-1910 servos), which was actually assembled and walked, and arranges them for the A1. We changed the feet to the same shape as Pollen's, and the beak to use EVA foam. **For non-commercial use only** ([LICENSE.md](LICENSE.md)).
 
-![완성 모습](robot.png)
+> **Hardware status:** Parts without a "modified" mark in the table keep exactly the shape the original author built for real. **Nobody has yet printed or walked with the modified parts (feet, soles, neck cable loop, beak spacer, O-ring wheels) or this A1 project.** What we checked here goes only as far as geometry calculations and slicing.
 
-아래 부품 그림의 발은 예전 EVA 신발입니다. 나머지는 같습니다.
+![Finished robot](robot.png)
 
-![부품 전체](parts_overview.png)
+The last three parts in the picture below (marked "later") are for the rollers. You do not need them now.
 
-## 바로 시작하기
+![All parts](parts_overview.png)
 
-1. Bambu Studio **2.9.2 (02.09.02.65, 2026-12-08 공개)** 이상을 씁니다. 2026-12-24 기준 최신 정식 버전입니다.
-2. `파일`에서 프로젝트 열기로 [`a1/microduck_A1_eSUN-PLAplus.3mf`](a1/microduck_A1_eSUN-PLAplus.3mf)를 엽니다.
-3. 프린터 `Bambu Lab A1 0.4 nozzle`, 필라멘트 `eSUN PLA+ @BBL A1`(목록에는 `eSUN PLA+`로 보일 수 있음), 플레이트 `Textured PEI 플레이트`인지 확인합니다.
-4. 필라멘트 캘리브레이션을 먼저 합니다(아래).
-5. **1번 판(흰색, 약 11 g, 46분)과 2번 판(주황, 약 23 g, 1시간 17분)만** `플레이트 슬라이스` → `플레이트 출력하기`. 맞는지 본 뒤 나머지를 출력합니다.
+## Quick start
 
-메뉴 이름은 이 버전의 한국어 번역 파일에서 확인했습니다. 화면에서의 정확한 위치는 직접 보지 못했으므로 조금 다를 수 있습니다.
+1. Use Bambu Studio **2.9.2 (02.09.02.65, released 2026-12-08)** or later. It is the latest stable version as of 2026-12-24.
+2. From `File`, use Open Project to open [`a1/microduck_A1_eSUN-PLAplus.3mf`](a1/microduck_A1_eSUN-PLAplus.3mf).
+3. Check that the printer is `Bambu Lab A1 0.4 nozzle`, the filament is `eSUN PLA+ @BBL A1` (it may appear as `eSUN PLA+` in the list), and the plate is `Textured PEI Plate`.
+4. Do the filament calibration first (see below).
+5. Print **only plate 1 (white, about 11 g, 46 min) and plate 2 (orange, about 23 g, 1 h 17 min)**: `Slice plate` → `Print plate`. Check the fit, then print the rest.
 
-이 프로젝트는 같은 버전의 리눅스판 명령줄로 7개 판을 모두 오류 없이 슬라이스했습니다. 총 **약 289 g, 약 14시간 45분**(서포트 포함 예상치, TPU 밑창은 따로 약 16 g, 1시간 35분)이며, 1 kg 한 롤이면 충분합니다. "타임랩스(기존 방식) 미지원" 알림과, 허벅지의 작은 한 곳에 서포트가 닿지 않는다는 알림이 나왔습니다. 원본과 같은 모양이며, 출력 후 그 자리가 처졌는지 한번 보세요.
+We have not seen these menus on screen ourselves, so names and positions may differ slightly.
 
-**한 판에 한 색**만 넣어 색을 바꿔 주는 장치(AMS)가 없어도 됩니다. 흰색(1, 3, 4, 5번 판) 약 186 g, 주황(2, 6, 7번 판) 약 103 g입니다. 색을 신경 쓰지 않으면 한 롤로 모두 뽑아도 됩니다.
+We sliced all 7 plates of this project without errors using the Linux command line of the same version. The total is **about 289 g, about 14 h 45 min** (estimate including supports; the TPU soles are separate, about 16 g, 1 h 35 min), so one 1 kg spool is enough. Slicing gave a "Timelapse (traditional) not supported" notice, and a notice that supports do not reach one small spot on the thigh. The shape is the same as the source. After printing, take a look at whether that spot sagged.
 
-## 필라멘트: eSUN PLA+
+There is only **one color per plate**, so you do not need a color changer (AMS). White (plates 1, 3, 4, 5) is about 186 g and orange (plates 2, 6, 7) about 103 g. If you do not care about color, you can print everything from one spool.
 
-| | 원본 (Bambu PLA Basic, P2S) | 이 세트 (eSUN PLA+, A1) |
+## Filament: eSUN PLA+
+
+| | Source (Bambu PLA Basic, P2S) | This set (eSUN PLA+, A1) |
 |---|---|---|
-| 노즐 / 베드 | 220 °C / P2S 프리셋 | 220 °C / 65 °C (Studio 프리셋) |
-| 최대 체적 속도 | 21 mm³/s (A1용 PLA Basic 기준) | 16 mm³/s |
-| 유량 비율 | 0.98 | 0.98 |
-| 코끼리발 보정 | 0.15 mm | 0.075 mm (A1 기본값) |
-| 층 / 벽 / 내부채움 | 0.2 mm / 2 / 15 % 격자 | 같음 |
+| Nozzle / bed | 220 °C / P2S preset | 220 °C / 65 °C (Studio preset) |
+| Max volumetric speed | 21 mm³/s (based on PLA Basic for the A1) | 16 mm³/s |
+| Flow ratio | 0.98 | 0.98 |
+| Elephant foot compensation | 0.15 mm | 0.075 mm (A1 default) |
+| Layer / walls / infill | 0.2 mm / 2 / 15 % grid | Same |
 
-- eSUN 권장 범위는 노즐 210~230 °C, 베드 45~60 °C입니다([eSUN 자료를 옮긴 SpoolScout](https://www.spoolscout.com/data-sheets/esun/pla-pla), 제조사 원문은 접속이 막혀 직접 못 봤습니다. 스풀 라벨이 우선입니다). 프리셋의 베드 65 °C가 이보다 높으니, 첫 층이 퍼지면 60 °C로 낮추세요.
-- `PLA+HS`(고속용)는 다른 제품입니다. 스풀 이름을 확인하세요.
-- `캘리브레이션` 탭에서 온도 → `유량 비율` → `유량 역학` 순서로 한 번씩 맞추세요. 구멍 치수가 여기에 좌우됩니다.
-- 열변형 온도가 약 53 °C입니다. 여름철 차 안이나 직사광선에 두지 마세요.
+- eSUN recommends 210 to 230 °C for the nozzle and 45 to 60 °C for the bed ([SpoolScout copy of the eSUN data](https://www.spoolscout.com/data-sheets/esun/pla-pla); access to the manufacturer's page was blocked, so we could not see the original. The spool label takes priority). The preset's 65 °C bed is above this, so if the first layer spreads, lower it to 60 °C.
+- `PLA+HS` (high speed) is a different product. Check the name on the spool.
+- In the `Calibration` tab, tune each once in this order: temperature → `Flow ratio` → `Flow Dynamics`. Hole dimensions depend on this.
+- The heat deflection temperature is about 53 °C. Do not leave the robot in a car in summer or in direct sunlight.
 
-### 방열판 클램프 (`zero_clamp`)
-원본은 ASA입니다. A1은 밀폐 챔버가 없어 ASA는 휨과 냄새 문제가 있으니 권하지 않습니다. PLA+로도 넣어 두었지만, 보드 방열판에 직접 닿는 부품이라 **열에 눌려 헐거워질 수 있습니다**. 이 부품 하나만은 PETG(A1에서 출력 가능)를 권합니다. PLA+로 쓴다면 처음 몇 번은 사용 후 헐거워졌는지 확인하세요.
+### Heatsink clamp (`zero_clamp`)
+The source uses ASA. The A1 has no enclosed chamber, so ASA has warping and odor problems and we do not recommend it. We included the clamp in PLA+, but it touches the board's heatsink directly, so it **may deform under heat and come loose**. For this one part we recommend PETG (which the A1 can print). If you use PLA+, check whether it has loosened after each of the first few uses.
 
-## 출력 순서와 부품표
+## Print order and parts table
 
-모두 A1 베드(256 × 256 mm)에 들어갑니다. 가장 큰 부품은 머리 아래(131 × 122 mm)입니다. 층 0.2 mm, 내부채움 15 %. 무게는 부품을 하나씩 슬라이스한 값에 수량을 곱한 것(서포트 포함)입니다.
+Everything fits on the A1 bed (256 × 256 mm). The largest part is the head bottom (131 × 122 mm). Layer 0.2 mm, infill 15 %. Weights are the value from slicing each part alone, multiplied by the quantity (supports included).
 
-| 판 | 파일 (`stl/`) | 부품 | 개수 | 크기 mm | 벽 | 서포트 | 무게 g |
+| Plate | File (`stl/`) | Part | Qty | Size mm | Walls | Supports | Weight g |
 |---|---|---|---|---|---|---|---|
-| 1 (흰색) | `servo_zero_jig_x1_PLAplus.stl` | 서보 영점 지그 (공구) | 1 | 24 × 38 × 7 | 2 | 없음 | 약 4 |
-| 2 (주황) | `ankle_left_x1_PLAplus.stl` | 왼 발목 | 1 | 40 × 25 × 37 | 2 | 트리 | 7.8 |
-| 2 (주황) | `foot_left_x1_PLAplus.stl` **수정** | 왼발 | 1 | 54 × 40 × 16 | 2 | 일반(격자) | 약 15 |
-| 1,3 (흰색) | `hip_x2_PLAplus.stl` | 고관절 | 2 | 35 × 33 × 19 | 2 | 트리 | 8.5 |
-| 1,3 (흰색) | `yaw2roll_x2_PLAplus.stl` | 고관절 요-롤 연결 | 2 | 20 × 26 × 23 | 2 | 트리 | 6.7 |
-| 3 (흰색) | `upper_leg_left_x1_PLAplus.stl` | 왼 허벅지 | 1 | 48 × 61 × 28 | 2 | 트리 | 5.3 |
-| 3 (흰색) | `upper_leg_right_x1_PLAplus.stl` | 오른 허벅지 | 1 | 48 × 61 × 28 | 2 | 트리 | 5.3 |
-| 3 (흰색) | `leg_x2_PLAplus.stl` | 정강이 | 2 | 58 × 20 × 8 | 2 | 트리 | 8.8 |
-| 3 (흰색) | `rigidity_plate_x2_PLAplus.stl` | 허벅지 보강판 | 2 | 45 × 58 × 2 | 2 | 없음 | 4.0 |
-| 3 (흰색) | `bearing_roll_x2_PLAplus.stl` | 롤 베어링 고정판 | 2 | 23 × 40 × 4 | 2 | 없음 | 2.4 |
-| 6 (주황) | `ankle_right_x1_PLAplus.stl` | 오른 발목 | 1 | 40 × 25 × 37 | 2 | 트리 | 7.8 |
-| 3 (흰색) | `ankle_axle_x2_PLAplus.stl` | 발목 축 | 2 | 11 × 11 × 5 | 2 | 트리 | 0.8 |
-| 6 (주황) | `foot_right_x1_PLAplus.stl` **수정** | 오른발 | 1 | 54 × 40 × 16 | 2 | 일반(격자) | 약 15 |
-| TPU | `stl-tpu/sole_left_x1_TPU.stl`, `sole_right_x1_TPU.stl` **수정** | 밑창 | 1 + 1 | 54 × 41 × 14 | 2 | 가장자리만 | 15.5 |
-| 4 (흰색) | `trunk_base_x1_PLAplus.stl` | 몸통 서보 바닥판 | 1 | 57 × 36 × 4 | 2 | 없음 | 1.7 |
-| 4 (흰색) | `left_shell_x1_PLAplus.stl` | 왼 몸통 | 1 | 66 × 71 × 34 | 2 | 일반(격자), 베드에서만 | 14.8 |
-| 4 (흰색) | `right_shell_x1_PLAplus.stl` | 오른 몸통 | 1 | 65 × 71 × 32 | 2 | 일반(격자), 베드에서만 | 14.7 |
-| 4 (흰색) | `power_support_x1_PLAplus.stl` | 배터리 받침 | 1 | 54 × 84 × 20 | 2 | 일반(격자), 베드에서만 | 21.7 |
-| 4 (흰색) | `neck_x2_PLAplus.stl` | 목 판 | 2 | 11 × 20 × 2 | 2 | 없음 | 1.1 |
-| 4 (흰색) | `neck_pitch_x1_PLAplus.stl` | 목 피치 | 1 | 36 × 29 × 18 | 2 | 트리 | 4.6 |
-| 4 (흰색) | `bearing_neck_x1_PLAplus.stl` | 목 베어링판 | 1 | 36 × 22 × 3 | 2 | 없음 | 0.7 |
-| 4 (흰색) | `cable_guide_x1_PLAplus.stl` **추가** | 목 케이블 고리 | 1 | 12 × 29 × 11 | 2 | 없음 | 약 1 |
-| 4 (흰색) | `yaw_roll_motion_x1_PLAplus.stl` | 머리 요-롤 | 1 | 22 × 36 × 34 | 2 | 트리 | 5.7 |
-| 4 (흰색) | `motor_support_x1_PLAplus.stl` | 머리 서보/앰프 받침 | 1 | 54 × 74 × 21 | 2 | 일반(격자) | 14.9 |
-| 7 (주황) | `bottom_head_shell_x1_PLAplus.stl` | 머리 아래 | 1 | 131 × 122 × 20 | 2 | 일반(격자), 베드에서만 | 36.0 |
-| 5 (흰색) | `face_part_x1_PLAplus.stl` | 얼굴판 (보드·카메라 장착) | 1 | 45 × 87 × 12 | 2 | 없음 | 6.4 |
-| 7 (주황) | `noenoeil_x1_PLAplus.stl` | 눈 테 | 1 | 30 × 30 × 10 | 2 | 없음 | 2.7 |
-| 5 (흰색) | `zero_clamp_x1_PLAplus.stl` | 보드 방열판 클램프 | 1 | 64 × 29 × 7 | 2 | 없음 | 2.2 |
-| 5 (흰색) | `top_head_shell_x1_PLAplus.stl` | 머리 위 | 1 | 92 × 110 × 93 | 2 | 트리 | 53.9 |
-| 7 (주황) | `jaw_x1_PLAplus.stl` | 아랫부리 | 1 | 91 × 70 × 29 | 2 | 트리 | 11.4 |
-| 7 (주황) | `jaw_spacer_x1_PLAplus.stl` **수정** | 아랫부리 받침 | 1 | 26 × 87 × 5 | 2 | 없음 | 6.4 |
+| 1 (white) | `servo_zero_jig_x1_PLAplus.stl` | Servo zero-point jig (tool) | 1 | 24 × 38 × 7 | 2 | None | about 4 |
+| 2 (orange) | `ankle_left_x1_PLAplus.stl` | Left ankle | 1 | 40 × 25 × 37 | 2 | Tree | 7.8 |
+| 2 (orange) | `foot_left_x1_PLAplus.stl` **modified** | Left foot | 1 | 54 × 40 × 16 | 2 | Normal (grid) | about 15 |
+| 1,3 (white) | `hip_x2_PLAplus.stl` | Hip | 2 | 35 × 33 × 19 | 2 | Tree | 8.5 |
+| 1,3 (white) | `yaw2roll_x2_PLAplus.stl` | Hip yaw-roll link | 2 | 20 × 26 × 23 | 2 | Tree | 6.7 |
+| 3 (white) | `upper_leg_left_x1_PLAplus.stl` | Left thigh | 1 | 48 × 61 × 28 | 2 | Tree | 5.3 |
+| 3 (white) | `upper_leg_right_x1_PLAplus.stl` | Right thigh | 1 | 48 × 61 × 28 | 2 | Tree | 5.3 |
+| 3 (white) | `leg_x2_PLAplus.stl` | Shin | 2 | 58 × 20 × 8 | 2 | Tree | 8.8 |
+| 3 (white) | `rigidity_plate_x2_PLAplus.stl` | Thigh stiffening plate | 2 | 45 × 58 × 2 | 2 | None | 4.0 |
+| 3 (white) | `bearing_roll_x2_PLAplus.stl` | Roll bearing retaining plate | 2 | 23 × 40 × 4 | 2 | None | 2.4 |
+| 6 (orange) | `ankle_right_x1_PLAplus.stl` | Right ankle | 1 | 40 × 25 × 37 | 2 | Tree | 7.8 |
+| 3 (white) | `ankle_axle_x2_PLAplus.stl` | Ankle axle | 2 | 11 × 11 × 5 | 2 | Tree | 0.8 |
+| 6 (orange) | `foot_right_x1_PLAplus.stl` **modified** | Right foot | 1 | 54 × 40 × 16 | 2 | Normal (grid) | about 15 |
+| TPU | `stl-tpu/sole_left_x1_TPU.stl`, `sole_right_x1_TPU.stl` **modified** | Soles | 1 + 1 | 54 × 41 × 14 | 2 | Rim only | 15.5 |
+| 4 (white) | `trunk_base_x1_PLAplus.stl` | Body servo base plate | 1 | 57 × 36 × 4 | 2 | None | 1.7 |
+| 4 (white) | `left_shell_x1_PLAplus.stl` | Left body | 1 | 66 × 71 × 34 | 2 | Normal (grid), from bed only | 14.8 |
+| 4 (white) | `right_shell_x1_PLAplus.stl` | Right body | 1 | 65 × 71 × 32 | 2 | Normal (grid), from bed only | 14.7 |
+| 4 (white) | `power_support_x1_PLAplus.stl` | Battery holder | 1 | 54 × 84 × 20 | 2 | Normal (grid), from bed only | 21.7 |
+| 4 (white) | `neck_x2_PLAplus.stl` | Neck plate | 2 | 11 × 20 × 2 | 2 | None | 1.1 |
+| 4 (white) | `neck_pitch_x1_PLAplus.stl` | Neck pitch | 1 | 36 × 29 × 18 | 2 | Tree | 4.6 |
+| 4 (white) | `bearing_neck_x1_PLAplus.stl` | Neck bearing plate | 1 | 36 × 22 × 3 | 2 | None | 0.7 |
+| 4 (white) | `cable_guide_x1_PLAplus.stl` **added** | Neck cable loop | 1 | 12 × 29 × 11 | 2 | None | about 1 |
+| 4 (white) | `yaw_roll_motion_x1_PLAplus.stl` | Head yaw-roll | 1 | 22 × 36 × 34 | 2 | Tree | 5.7 |
+| 4 (white) | `motor_support_x1_PLAplus.stl` | Head servo/amp mount | 1 | 54 × 74 × 21 | 2 | Normal (grid) | 14.9 |
+| 7 (orange) | `bottom_head_shell_x1_PLAplus.stl` | Head bottom | 1 | 131 × 122 × 20 | 2 | Normal (grid), from bed only | 36.0 |
+| 5 (white) | `face_part_x1_PLAplus.stl` | Face plate (holds board and camera) | 1 | 45 × 87 × 12 | 2 | None | 6.4 |
+| 7 (orange) | `noenoeil_x1_PLAplus.stl` | Eye rim | 1 | 30 × 30 × 10 | 2 | None | 2.7 |
+| 5 (white) | `zero_clamp_x1_PLAplus.stl` | Board heatsink clamp | 1 | 64 × 29 × 7 | 2 | None | 2.2 |
+| 5 (white) | `top_head_shell_x1_PLAplus.stl` | Head top | 1 | 92 × 110 × 93 | 2 | Tree | 53.9 |
+| 7 (orange) | `jaw_x1_PLAplus.stl` | Lower beak | 1 | 91 × 70 × 29 | 2 | Tree | 11.4 |
+| 7 (orange) | `jaw_spacer_x1_PLAplus.stl` **modified** | Lower beak spacer | 1 | 26 × 87 × 5 | 2 | None | 6.4 |
 
-### 1번과 2번 판에서 확인할 것
-고관절, 요-롤 연결, 왼 발목, 왼발은 버리는 시험편이 아니라 **실제로 쓰는 부품**입니다. 영점 지그는 [서보 ID와 영점을 맞출 때](../docs/software-setup.md) 쓰는 공구이며 로봇에 들어가지 않습니다(위 그림에는 없음).
+### What to check on plates 1 and 2
+The hip, yaw-roll link, left ankle and left foot are not throwaway test pieces. They are **parts you will actually use**. The zero-point jig is a tool for [setting servo IDs and zero points](../docs/software-setup.md) and does not go into the robot.
 
-- **서보:** `hip`과 `yaw2roll`의 구멍 4개에 HD-1910 혼이 맞고 M2 나사가 똑바로 들어가는가
-- **베어링:** 16×22×4 베어링이 `hip`과 `yaw2roll`의 자리에 손힘으로 꼭 맞게 끼워지고, 10×15×3 베어링이 `ankle_left`에 들어가는가
-- **발:** `foot_left`의 뒤꿈치 홈을 발목 쐐기에 걸고 앞을 올렸을 때 덜컥거림 없이 앉는가. 인서트가 똑바로 박히는가
+- **Servo:** Does the HD-1910 horn fit the 4 holes in `hip` and `yaw2roll`, and do the M2 screws go in straight?
+- **Bearings:** Do the 16×22×4 bearings press snugly by hand into their seats in `hip` and `yaw2roll`, and does the 10×15×3 bearing go into `ankle_left`?
+- **Foot:** When you hook the heel groove of `foot_left` onto the ankle wedge and raise the front, does it seat without rattling? Do the inserts go in straight?
 
-뻑뻑하면 나머지를 뽑기 전에 유량 비율을 다시 맞추세요. 그래도 작으면 `X-Y 구멍 보정`을 +0.05 mm씩 올려 다시 시험합니다(이 메뉴 이름은 확인하지 못했습니다).
+If the fit is tight, tune the flow ratio again before printing the rest. If the holes are still too small, raise `X-Y hole compensation` by +0.05 mm at a time and test again (we could not confirm this menu name).
 
-## 발과 밑창
+## Feet and soles
 
-Pollen과 같은 구조입니다. **단단한 발(PLA+)에 말랑한 밑창(TPU)** 을 끼웁니다.
+The structure is the same as Pollen's: a **soft sole (TPU)** fits over a **hard foot (PLA+)**.
 
-- **모양:** 밑창과 발 옆면은 Pollen 원본의 바깥면을 그대로 썼습니다(표본을 재면 차이 0.06 mm 이하). kryakva의 밑창은 옆이 더 곧아서 최대 2 mm 달랐습니다. 안쪽 살과 발목 결합부는 우리 서보에 맞는 kryakva 것입니다.
-- **밑창 끼우기:** 가장자리의 받침을 떼고 다듬은 뒤, 발을 앞쪽부터 넣고 둘레를 벌려 끝까지 누릅니다. 손으로 당겨 빠지면 안쪽 둘레에 얇은 양면테이프를 붙입니다.
-- **발 달기:** 뒤꿈치 홈을 발목 쐐기에 걸고 → 앞을 5~10° 내린 채 올려 맞추고 → 발끝을 M2×6 접시머리 나사 1개로 조입니다. 발끝 구멍에는 미리 M2×4×Ø3 인서트를 박습니다.
-- **벗기기:** 전원을 끄고 발끝 나사를 풀어 거꾸로 합니다. 발목과 서보는 건드리지 않습니다. 나중에 롤러도 같은 자리에 답니다.
-- 시뮬레이션에서 걷기 70번과 일어서기 80번이 모두 성공했고, 이전 밑창보다 조금 빨랐습니다(0.19~0.20 m/s). TPU의 말랑함은 계산에 넣지 않았습니다.
+- **Shape:** The soles and the sides of the feet use the outer surface of the Pollen source as is (difference of 0.06 mm or less at the points we sampled). kryakva's sole has straighter sides and differed by up to 2 mm. The inner material and the ankle joint are kryakva's, which fit our servos.
+- **Fitting the sole:** Remove the supports on the rim and trim it. Then insert the foot front first, spread the rim, and press it all the way in. If you can pull it off by hand, put thin double-sided tape around the inside.
+- **Attaching the foot:** Hook the heel groove onto the ankle wedge → with the front lowered 5 to 10°, raise it into place → tighten the toe with one M2×6 countersunk screw. Set an M2×4×Ø3 insert in the toe hole beforehand.
+- **Removing it:** Turn the power off, undo the toe screw and work in reverse. Do not touch the ankle or servo. Later, the rollers attach in the same place.
+- In simulation, all 70 walking runs and all 80 standing-up runs succeeded, and it was slightly faster than with the previous sole (0.19 to 0.20 m/s). The softness of the TPU was not included in the calculation.
 
-### TPU 뽑기
+### Printing the TPU
 
-[`a1/soles_A1_TPU90A.3mf`](a1/soles_A1_TPU90A.3mf)에 밑창 2개가 있습니다. 약 16 g, 1시간 35분이고, Bambu Studio의 `Bambu TPU 90A @BBL A1` 설정으로 경고 없이 잘렸습니다.
+[`a1/soles_A1_TPU90A.3mf`](a1/soles_A1_TPU90A.3mf) contains the 2 soles. They take about 16 g and 1 h 35 min, and sliced without warnings with the `Bambu TPU 90A @BBL A1` profile in Bambu Studio.
 
-- **TPU 90A**가 원본 저자가 0.4 mm 노즐에서 쓴 단단함입니다. 다른 회사 TPU면 그 제품의 온도로 바꾸세요. 95A는 뽑기 쉽지만 덜 말랑합니다. 85A는 A1용 설정이 없습니다.
-- **AMS lite에 넣지 말고** 바깥 스풀 걸이에서 바로 넣습니다.
-- 뽑기 전에 필라멘트를 말립니다. 젖으면 실이 생깁니다. Bambu Studio의 이 설정에는 건조기에서 65~75 °C, 18시간으로 되어 있습니다. 다른 회사 것은 그 제품의 온도를 따르세요. 말린 TPU는 부풀 수 있으니 스풀이 잘 풀리는지 손으로 돌려 봅니다.
-- **덮개(판다쉘터 등)를 씌우지 않습니다.** 이 설정은 챔버를 쓰지 않고 팬 100 %로 식힙니다. Bambu Lab은 A1을 덮는 것을 권하지 않으며, 안이 더워지면 노즐이 막히기 쉽습니다. 대신 방을 환기하세요.
-- 베드는 프로젝트에 45 °C로 되어 있습니다. [Bambu의 A1용 TPU 90A 안내](https://wiki.bambulab.com/en/filament-acc/filament/tpu-85a-90a-printing-guide-for-a-series)는 30~35 °C를 권하므로, 첫 층이 퍼지거나 잘 안 떨어지면 35 °C로 낮춥니다.
-- 출력할 때 **유량 동적 보정(Flow Dynamics Calibration)은 끕니다**(같은 안내).
-- 둥근 가장자리 밑에 높이 1.6 mm의 얇은 받침이 생깁니다. 칼로 다듬으세요.
+- **TPU 90A** is the hardness the original author used with a 0.4 mm nozzle. For another brand of TPU, change to that product's temperatures. 95A is easier to print but less soft. 85A has no A1 profile.
+- **Do not load it in the AMS lite.** Feed it directly from the external spool holder.
+- Dry the filament before printing. Wet filament causes stringing. This Bambu Studio profile says 65 to 75 °C for 18 hours in a dryer. For other brands, follow that product's temperature. Dried TPU can swell, so turn the spool by hand to check that it unwinds easily.
+- **Do not put a cover on the printer (such as a Panda Shelter).** This profile does not use a chamber and cools with the fan at 100 %. Bambu Lab does not recommend covering the A1, and the nozzle clogs easily if it gets hot inside. Ventilate the room instead.
+- The bed is set to 45 °C in the project. [Bambu's TPU 90A guide for the A1](https://wiki.bambulab.com/en/filament-acc/filament/tpu-85a-90a-printing-guide-for-a-series) recommends 30 to 35 °C, so if the first layer spreads or the part is hard to remove, lower it to 35 °C.
+- When printing, **turn Flow Dynamics Calibration off** (same guide).
+- Thin supports 1.6 mm high form under the rounded rim. Trim them with a knife.
 
-TPU를 쓰지 않으려면 [EVA 신발](eva-shoe/README.md)을 대신 달 수 있습니다.
+If you do not want to use TPU, you can fit the [EVA shoes](eva-shoe/README.md) instead.
 
-## 부리 (연질 부품 대신)
+## Beak (instead of soft parts)
 
-원본의 연질 부품 2개를 빼면 아랫부리는 여전히 끝까지 닫힙니다. 딱딱한 테두리끼리 만나는 멈춤도 그대로고 드러나는 나사도 없습니다. 하지만 안쪽에 **높이 약 9 mm의 빈 공간**이 생겨, 작은 물건은 물리지 않고 그 안에 들어갑니다.
+Without the source's 2 soft parts, the lower beak still closes all the way. It still stops where the hard rims meet, and there are no exposed screws. But inside there is an **empty space about 9 mm high**, so small objects are not gripped and slip into it.
 
-그래서 아래는 PLA+ 받침(4.8 mm)에 폼 B1을, 위는 얕은 홈에 폼 B2를 붙입니다. 닫힌 간격이 원본과 같은 **0.5 mm**가 됩니다. 폼만 여러 겹 쌓지 않은 이유는 2 mm 단위로는 이 간격을 맞출 수 없기 때문입니다.
+So on the bottom we glue foam B1 to a PLA+ spacer (4.8 mm), and on top we glue foam B2 into a shallow recess. The closed gap becomes **0.5 mm**, the same as the source. We did not simply stack several layers of foam because this gap cannot be matched in 2 mm steps.
 
-- 받침은 원본처럼 양면테이프로 붙입니다.
-- 폼은 TPU보다 무르고 빨리 닳습니다. 가벼운 물건을 집는 용도로 보고, 집는 힘은 시험하지 않았습니다.
+- Attach the spacer with double-sided tape, as in the source.
+- Foam is softer than TPU and wears out faster. Treat it as good for picking up light objects. We have not tested the grip strength.
 
-## 원본에서 빠지거나 바뀐 구매 부품
+## Purchased parts removed or changed from the source
 
-- **빠짐:** ASA. 롤러를 안 하면 MR126ZZ 베어링 8개와 M2.5×14 나사 4개도 필요 없습니다.
-- **추가:** EVA 폼 2 mm(부리와 배터리 모서리용, A4 한 장), 얇은 양면테이프
-- **M2×4×Ø3 인서트:** 본체 9개 + 발 2개 = 11개, 롤러를 하면 +2개
+- **Removed:** ASA. If you skip the rollers, you also do not need the 8 MR126ZZ bearings and 4 M2.5×14 screws.
+- **Added:** EVA foam 2 mm (for the beak and battery corners, one A4 sheet), thin double-sided tape
+- **M2×4×Ø3 inserts:** body 9 + feet 2 = 11, plus 2 if you do the rollers
 
-## 나중에: 롤러
+## Later: rollers
 
-[`roller-later/`](roller-later/README.md)에 있습니다. 같은 발목 조인트를 쓰므로 발목은 바꾸지 않습니다.
+They are in [`roller-later/`](roller-later/README.md). They use the same ankle joint, so you do not change the ankles.
 
-## 파일을 만든 방법
+## How the files were made
 
-[`tools/`](tools/README.md)에 스크립트가 있습니다. 모든 STL은 닫힌 솔리드(watertight)임을 확인했고, 원본 부품의 종류, 수량, 부피는 원본 `assembly.step`과 `parts.md`에 맞는지 대조했습니다.
+The scripts are in [`tools/`](tools/README.md). We checked that every STL is a closed solid (watertight), and compared the types, quantities and volumes of the source parts against the source `assembly.step` and `parts.md`.
 
-발은 원본과 같은 방향(발목 쪽이 베드)으로 놓았습니다. 원본의 손으로 칠한 서포트는 자동 서포트로 바뀌었으니, 슬라이스 후 `미리보기`에서 발 아래쪽을 한번 보세요.
+The feet are placed in the same orientation as the source (ankle side on the bed). The source's hand-painted supports were replaced with automatic supports, so after slicing, look at the underside of the feet in `Preview`.

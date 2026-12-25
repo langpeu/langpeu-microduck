@@ -1,62 +1,64 @@
-# 메인보드 선택
+**English** | [한국어](compute-board.ko.md)
 
-확인일은 2026-12-23이다. 가격은 모두 검색 결과에 나온 값이고 결제 화면은 확인하지 못했다.
+# Choosing the main board
 
-## 결론
+Checked on 2026-12-23. All prices are values shown in search results. We did not confirm any checkout page.
 
-**Radxa ZERO 3W, RAM 2GB, eMMC 없음, 40핀 헤더가 납땜된 것**을 산다.
+## Conclusion
 
-- Pollen의 공식 설치 문서가 지정한 보드이고, HD-1910으로 실제로 걷는 복제품 두 곳(kryakva, microduck-replica)도 이 보드를 쓴다.
-- 판매처의 "2GB with GPIO" 옵션을 고른다. 부품번호 표기는 판매처마다 달라 정확한 문자열을 확인하지 못했으니 위 네 조건으로 고른다.
-- 1GB도 된다. 원본이 1GB이고, microduck-replica의 실측에서 카메라 없이 175MB를 썼다. 2GB가 품절이면 1GB를 사도 된다.
-- "Radxa Zero 4W"라는 제품은 검색에서 나오지 않았다. ZERO 3W를 말한 것으로 보고 정리했다.
+Buy the **Radxa ZERO 3W, RAM 2GB, no eMMC, with the 40-pin header soldered on**.
 
-## 비교
+- It is the board named in Pollen's official install document, and two clones that actually walk with the HD-1910 (kryakva, microduck-replica) also use it.
+- Pick the seller's "2GB with GPIO" option. Part numbers are written differently by each seller and we could not confirm the exact string, so choose by the four conditions above.
+- 1GB also works. The source has 1GB, and microduck-replica measured 175MB in use without a camera. If 2GB is out of stock, you can buy 1GB.
+- Our search found no product called "Radxa Zero 4W". We assumed it meant the ZERO 3W and wrote this on that basis.
+
+## Comparison
 
 | | Raspberry Pi Zero 2 W | **Radxa ZERO 3W** | Orange Pi Zero 3W | Radxa Cubie A7Z |
 |---|---|---|---|---|
-| 칩 | Cortex-A53 4코어 | RK3566, A55 4코어 | Allwinner A733, A76 2 + A55 6 | Allwinner A733 |
-| RAM | 512MB | 1~8GB | 1~16GB | 1~16GB |
-| NPU | 없음 | 있음 | 3 TOPS | 3 TOPS |
-| Pollen 공식 설치 | 안 됨 | **됨** | 안 됨 | 안 됨 |
-| 쓸 수 있는 이미지 | AI-FanGe판 (Python, XL330 + OpenRB-150) | Armbian + Pollen/kryakva, microduck-replica 이미지 | BoBoMaker 이미지, microduck-replica R2 시험판 | A7Z RC1 시험판 |
-| 걷기 확인 수준 | 저자의 실물 과정 공개 | 여러 곳에서 실물 확인 | BoBoMaker는 이 보드용으로 배포. R2는 실물 확인 안 됨 | 저자 확인. microduck-replica의 최종 검증 전 |
-| 카메라 | CSI | CSI. IMX219 확인 | CSI. R2에서는 미확인 | IMX219 시험판 |
-| 서보 통신 | USB로 OpenRB-150 | 40핀 UART2 (/dev/ttyS2) | UART0, 별도 적용 | /dev/ttyS2 |
-| 검색 가격 | 27,500원, 품절 | $45.79~74.98, 대부분 품절 | $25부터 | $46.99~63.35 |
+| Chip | Cortex-A53, 4 cores | RK3566, A55, 4 cores | Allwinner A733, A76 2 + A55 6 | Allwinner A733 |
+| RAM | 512MB | 1 to 8GB | 1 to 16GB | 1 to 16GB |
+| NPU | No | Yes | 3 TOPS | 3 TOPS |
+| Pollen official install | No | **Yes** | No | No |
+| Available images | AI-FanGe version (Python, XL330 + OpenRB-150) | Armbian + Pollen/kryakva, microduck-replica image | BoBoMaker image, microduck-replica R2 test build | A7Z RC1 test build |
+| How far walking is confirmed | Author published the process on real hardware | Confirmed on real hardware in several places | BoBoMaker releases for this board. R2 not confirmed on real hardware | Confirmed by the author. Before final verification by microduck-replica |
+| Camera | CSI | CSI. IMX219 confirmed | CSI. Not confirmed on R2 | IMX219 test build |
+| Servo communication | OpenRB-150 over USB | 40-pin UART2 (/dev/ttyS2) | UART0, applied separately | /dev/ttyS2 |
+| Search price | 27,500 KRW, out of stock | $45.79 to 74.98, mostly out of stock | From $25 | $46.99 to 63.35 |
 
-RAM 512MB와 칩 정보처럼 Raspberry Pi Zero 2 W 행의 일부는 널리 알려진 사양을 적은 것이다.
+Some entries in the Raspberry Pi Zero 2 W row, such as 512MB RAM and the chip details, are widely known specs.
 
-보드 크기와 핀 배열이 비슷해도 이미지는 서로 바꿔 쓸 수 없다. 특히 "Zero 3W"라는 이름은 Radxa와 Orange Pi가 함께 쓰므로 제조사를 꼭 확인한다.
+Even when board size and pin layout are similar, images are not interchangeable. In particular, both Radxa and Orange Pi use the name "Zero 3W", so always check the manufacturer.
 
-## Pollen robotd가 요구하는 것
+## What Pollen robotd requires
 
-- 64비트 ARM 리눅스. 공식 문서는 Radxa Zero 3용 **Armbian 26.2.1 Minimal**을 지정한다. kryakva는 26.8.1(커널 6.1.115 vendor)을 쓴다.
-- 1Mbps 반이중 서보 버스를 연결할 UART.
-- ONNX Runtime. 걷기 모델은 CPU로 돌아가므로 NPU는 걷는 데 필요 없다.
-- 원본은 Dynamixel XL330 전용이다. HD-1910을 쓰려면 Feetech 패치가 들어간 kryakva 또는 microduck-replica 버전을 써야 한다.
+- 64-bit ARM Linux. The official document specifies **Armbian 26.2.1 Minimal** for the Radxa Zero 3. kryakva uses 26.8.1 (kernel 6.1.115 vendor).
+- A UART to connect the 1Mbps half-duplex servo bus.
+- ONNX Runtime. The walking model runs on the CPU, so the NPU is not needed to walk.
+- The source supports only the Dynamixel XL330. To use the HD-1910, you must use the kryakva or microduck-replica version, which includes the Feetech patch.
 
-Raspberry Pi Zero 2 W는 Pollen 소프트웨어를 쓰지 않을 때만 후보가 된다. 그 경로는 XL330과 OpenRB-150을 쓰고, 최신 코드가 예전 걷기 모델을 거부해 모델을 다시 학습해야 할 수 있다.
+The Raspberry Pi Zero 2 W is a candidate only if you do not use Pollen's software. That route uses the XL330 and OpenRB-150, and you may have to retrain the model because the latest code rejects the older walking model.
 
-## 살 때와 켤 때의 함정
+## Pitfalls when buying and booting
 
-1. **ZERO 3E는 Wi-Fi가 없다.** 3W인지 확인한다.
-2. **V1.12 보드의 부팅 문제.** 2024년 11월 이후의 V1.12는 순정 Armbian 26.2.1과 26.8.1에서 멈춘 사례가 있다. Radxa의 부트로더로 바꿔 해결했고, V1.12J는 장치 트리까지 바꿔야 했다. kryakva 저자는 순정 26.8.1로 성공했으므로 보드마다 다르다. microduck-replica의 `tools/radxa/`에 카드 제작 스크립트가 있다.
-3. **공유기 설정.** V1.12의 Wi-Fi 칩은 WPA3 혼합 모드에 접속하지 못한 사례가 있다. WPA2로 바꾸면 된다.
-4. **eMMC 포함형은 살 필요가 없다.** 32GB microSD로 충분하다. 실측 사용량은 3.3GB였다.
-5. **헤더 없는 제품**을 사면 40핀을 직접 납땜해야 한다.
-6. **전원.** 보드에는 UBEC나 HAT이 만든 5V만 넣는다. 5V 핀과 USB-C 전원을 동시에 연결하지 않는다.
+1. **The ZERO 3E has no Wi-Fi.** Check that it is the 3W.
+2. **Boot problem on V1.12 boards.** There are cases where V1.12, from November 2024 onward, hangs on stock Armbian 26.2.1 and 26.8.1. Switching to Radxa's bootloader fixed it, and V1.12J also needed a different device tree. The kryakva author succeeded with stock 26.8.1, so it varies from board to board. `tools/radxa/` in microduck-replica has a script for making the card.
+3. **Router settings.** There are cases where the Wi-Fi chip on V1.12 could not connect in WPA3 mixed mode. Changing to WPA2 fixes it.
+4. **There is no need to buy a version with eMMC.** A 32GB microSD is enough. Measured use was 3.3GB.
+5. If you buy a **version without the header**, you have to solder the 40 pins yourself.
+6. **Power.** Feed the board only the 5V made by the UBEC or HAT. Do not connect the 5V pin and USB-C power at the same time.
 
-## 품절일 때
+## If it is out of stock
 
-1. ZERO 3W 1GB(헤더 포함). ALLNET 검색 결과에 $48.99로 나왔고 품절 표시는 없었다.
-2. ZERO 3W 2GB에 16GB eMMC가 달린 것. 더 비싸지만 쓸 수 있다.
-3. Orange Pi Zero 3W와 BoBoMaker 이미지. 이때는 HAT과 IMU도 BoBoMaker 구성으로 사야 하며 이 저장소의 배선과 다르다.
+1. ZERO 3W 1GB (with header). It appeared in the ALLNET search results at $48.99 with no out-of-stock mark.
+2. ZERO 3W 2GB with 16GB eMMC. It costs more but works.
+3. Orange Pi Zero 3W with the BoBoMaker image. In this case you must also buy the HAT and IMU for the BoBoMaker build, and the wiring differs from this repository.
 
-## 출처
+## Sources
 
-- Pollen 설치 문서: [install-dev.md](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/install-dev.md)
+- Pollen install document: [install-dev.md](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/install-dev.md)
 - kryakva: [zero_setup.md](https://github.com/axsystemshq/kryakva/blob/main/software/zero_setup.md)
-- microduck-replica: [보드별 이미지](https://github.com/fanhao375/microduck-replica), 踩坑记录.md(V1.12 문제), docs/电控采购清单.md(메모리 실측)
+- microduck-replica: [images by board](https://github.com/fanhao375/microduck-replica), `踩坑记录.md` (V1.12 problem), `docs/电控采购清单.md` (memory measurement)
 - [BoBoMaker](https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign), [new_microduck](https://github.com/exploreli/new_microduck)
-- 가격: [ALLNET](https://shop.allnetchina.cn/products/copy-of-radxa-zero-3w), [Amazon 가격 추적](https://camelcamelcamel.com/product/B0CZD16K7Q), [디바이스마트 Zero 2 W](https://www.devicemart.co.kr/goods/view?no=14253319), [Cubie A7Z](https://ameridroid.com/products/radxa-cubie-a7z), [Orange Pi Zero 3W](https://www.androidpimp.com/embedded/orange-pi-zero-3w-review/)
+- Prices: [ALLNET](https://shop.allnetchina.cn/products/copy-of-radxa-zero-3w), [Amazon price tracker](https://camelcamelcamel.com/product/B0CZD16K7Q), [Devicemart Zero 2 W](https://www.devicemart.co.kr/goods/view?no=14253319), [Cubie A7Z](https://ameridroid.com/products/radxa-cubie-a7z), [Orange Pi Zero 3W](https://www.androidpimp.com/embedded/orange-pi-zero-3w-review/)
