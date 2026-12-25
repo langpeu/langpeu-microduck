@@ -1,7 +1,9 @@
 # langpeu-microduck
 
 Pollen Robotics의 Microduck을 참고해 집에서 만드는 약 25 cm 두 발 오리 로봇입니다.
-구성: Feetech HD-1910-C001 서보 15개, Radxa Zero 3W, NP-F550 배터리, Bambu Lab A1 + eSUN PLA+, Pollen과 같은 모양의 발과 TPU 밑창.
+판매용이 아닌 **개인 포트폴리오와 연구용** 프로젝트입니다.
+
+구성: Feetech HD-1910-C001 서보 15개, Radxa Zero 3W, NP-F550 배터리, DualSense 게임패드, Bambu Lab A1 + eSUN PLA+, Pollen과 같은 모양의 발과 TPU 밑창.
 
 | 순서 | 문서 |
 |---|---|
